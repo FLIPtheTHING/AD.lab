@@ -1,9 +1,9 @@
-# 브랜드 아이디어 광고 아카이브
+# AD.lab — 브랜드 아이디어 광고 아카이브
 
 15~60초 안에 아이디어 하나를 끝까지 밀어붙인 브랜드 광고를 모아 보고, 메모하고, 다시 꺼내 보는 개인 아카이브입니다.
 빌드 도구도 서버도 필요 없는 **단일 HTML 파일**로 동작합니다.
 
-- **사이트**: https://flipthething.github.io/brand-ad-archive/
+- **사이트**: https://flipthething.github.io/AD.lab/
 - **파일**: `index.html` (GitHub Pages가 이 파일을 서빙합니다) · `brand-ad-archive.html` (같은 파일의 사본, 내려받아 로컬에서 열어도 됩니다)
 
 ## 쓰는 법
