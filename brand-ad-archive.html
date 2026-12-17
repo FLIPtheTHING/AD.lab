@@ -279,11 +279,11 @@
 
   .tools{display:flex;align-items:center;gap:8px;margin-left:auto}
   .search{
-    display:flex;align-items:center;gap:8px;height:36px;width:196px;
+    display:flex;align-items:center;gap:8px;height:36px;width:220px;
     border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--paper-2);
     transition:border-color .16s,width .2s var(--ease),background .16s;
   }
-  .search:focus-within{border-color:var(--ink);width:236px}
+  .search:focus-within{border-color:var(--ink);width:258px}
   .search svg{width:14px;height:14px;color:var(--faint);flex:none}
   .search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13px;letter-spacing:-.01em}
   .search input::placeholder{color:var(--faint)}
@@ -360,10 +360,11 @@
   .card__new{
     position:absolute;left:10px;top:10px;z-index:2;
     display:inline-flex;align-items:center;gap:5px;
-    background:var(--blue);color:#fff;border-radius:999px;padding:4px 8px 4px 6px;
+    background:rgba(255,255,255,.95);color:var(--blue-ink);border-radius:999px;padding:4px 8px 4px 6px;
     font-family:var(--mono);font-size:9px;letter-spacing:.14em;line-height:1;
+    box-shadow:0 1px 5px rgba(0,0,0,.2);
   }
-  .card__new i{width:4px;height:4px;background:#fff;border-radius:50%;display:block}
+  .card__new i{width:4px;height:4px;background:var(--blue);border-radius:50%;display:block}
   .card__time{
     position:absolute;right:10px;bottom:10px;z-index:2;
     background:rgba(12,12,10,.78);color:#fff;border-radius:5px;padding:3px 6px;
@@ -486,7 +487,7 @@
   }
   .stage__close:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
   .stage__close svg{width:13px;height:13px}
-  .player{position:relative;aspect-ratio:16/9;max-height:min(58vh,600px);background:#000;overflow:hidden}
+  .player{position:relative;aspect-ratio:16/9;max-height:min(50vh,540px);background:#000;overflow:hidden}
   .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .player__nav{
     position:absolute;top:50%;transform:translateY(-50%);z-index:3;
@@ -616,9 +617,12 @@
   @media (max-width:680px){
     :root{--head-h:58px}
     .wordmark__sub,.wordmark__slash{display:none}
-    .head__tools .btn{height:36px;padding:0 13px}
+    .head__tools{gap:0}
+    .head__tools .ibtn{width:34px;height:34px}
+    .head__tools .btn{height:34px;padding:0 11px}
     .head__tools .btn__text{display:none}
     .head__tools .btn svg{width:16px;height:16px}
+    .btn--reels .reels__out{display:none}
     .intro__lede{font-size:14px;margin-top:0}
     .ledger__cell{padding-top:10px;padding-bottom:10px;padding-right:8px}
     .ledger__cell + .ledger__cell{padding-left:9px}
@@ -667,7 +671,7 @@
       <button class="ibtn" id="exportBtn" type="button" aria-label="JSON 내보내기" title="JSON 내보내기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
       </button>
-      <a class="btn btn--reels" id="reelsBtn" href="https://www.instagram.com/reels/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 유행 릴스 열기 (새 탑)" title="유행하는 릴스를 새 탑에 열기">
+      <a class="btn btn--reels" id="reelsBtn" href="https://www.instagram.com/reels/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 유행 릴스 열기 (새 탭)" title="유행하는 릴스를 새 탑에 열기">
         <span class="reels__flame" aria-hidden="true">🔥</span>
         <span class="btn__text">유행 릴스</span>
         <svg class="reels__out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M16 8H10M16 8v6"/></svg>
@@ -743,7 +747,7 @@
     <div class="tools">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="search" type="search" placeholder="브랜드 · 제목 · 아이디어 검색 (/)" autocomplete="off" aria-label="검색">
+        <input id="search" type="search" placeholder="브랜드 · 제목 · 아이디어" autocomplete="off" aria-label="브랜드, 제목, 아이디어 검색">
         <button class="search__clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </div>
       <div class="seg" id="countrySeg" role="group" aria-label="국가 필터">
