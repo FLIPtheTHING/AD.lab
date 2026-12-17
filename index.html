@@ -121,14 +121,18 @@
   .btn--sm{height:34px;padding:0 13px;font-size:12.5px}
   .btn--light{background:var(--on-dark);border-color:var(--on-dark);color:#151410}
   .btn--light:hover{background:#fff;border-color:#fff;color:#111}
+  .btn--reels{background:var(--paper-2);border-color:var(--line);gap:7px}
+  .btn--reels:hover{border-color:var(--blue);background:var(--blue-wash);color:var(--blue-ink)}
+  .btn--reels .reels__flame{font-size:14px;line-height:1;transform:translateY(-.5px)}
+  .btn--reels .reels__out{width:10px;height:10px;opacity:.45}
 
   /* ============================================================
      intro
      ============================================================ */
   .intro{
-    display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.72fr);
-    gap:clamp(26px,4vw,64px);align-items:end;
-    padding:clamp(36px,5.4vw,76px) 0 clamp(26px,3.4vw,44px);
+    display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.7fr);
+    gap:clamp(24px,4vw,56px);align-items:end;
+    padding:clamp(36px,5.4vw,76px) 0 clamp(22px,2.6vw,32px);
   }
   .eyebrow{
     display:flex;align-items:center;gap:9px;
@@ -142,16 +146,19 @@
   }
   .intro__title .tick{color:var(--blue)}
   .intro__lede{
-    margin-top:22px;max-width:47ch;font-size:15px;line-height:1.78;color:var(--muted);
+    margin:0 0 6px;max-width:46ch;font-size:15px;line-height:1.78;color:var(--muted);
     word-break:keep-all;
   }
   .intro__lede b{color:var(--ink-soft);font-weight:600}
 
-  .ledger{display:flex;flex-wrap:wrap;border-top:1px solid var(--line)}
-  .ledger__cell{flex:1 1 0;min-width:82px;padding:15px 14px 2px 0}
-  .ledger__cell + .ledger__cell{padding-left:14px;border-left:1px solid var(--line-soft)}
-  .ledger dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-  .ledger dd{font-family:var(--mono);font-size:clamp(22px,2.4vw,30px);line-height:1.25;letter-spacing:-.04em;margin-top:4px}
+  .ledger{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .ledger__cell{padding:11px 14px 12px 0;min-width:0}
+  .ledger__cell + .ledger__cell{padding-left:16px;border-left:1px solid var(--line-soft)}
+  .ledger dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+  .ledger dd{font-family:var(--mono);font-size:clamp(20px,2.1vw,27px);line-height:1.2;letter-spacing:-.04em;margin-top:3px}
   .ledger__cell--accent dd{color:var(--blue)}
   .ledger__cell--accent dt{color:var(--blue-ink)}
 
@@ -191,7 +198,7 @@
   .spotlight__label{
     display:flex;align-items:center;gap:10px;
     font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--on-dark-muted);margin-bottom:auto;
+    color:var(--on-dark-muted);margin-bottom:0;
   }
   .spotlight__label i{display:block;width:26px;height:1px;background:var(--blue);flex:none}
   .spotlight__label b{color:#aeb8ff;font-weight:500;letter-spacing:.16em}
@@ -218,9 +225,9 @@
   }
   .spotlight__media{
     position:relative;border:0;padding:0;background:#000;overflow:hidden;cursor:pointer;display:block;
-    min-height:240px;
+    min-height:240px;height:100%;align-self:stretch;
   }
-  .spotlight__media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .3s;opacity:.94}
+  .spotlight__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .3s;opacity:.94}
   .spotlight__media:hover img{transform:scale(1.03);opacity:1}
   .spotlight__media::after{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -590,10 +597,9 @@
      ============================================================ */
   @media (max-width:1080px){
     .intro{grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
-    .ledger{max-width:640px}
     .spotlight{grid-template-columns:minmax(0,1fr)}
     .spotlight__body{order:2}
-    .spotlight__media{order:1;min-height:0;aspect-ratio:16/9}
+    .spotlight__media{order:1;min-height:0;aspect-ratio:16/9;height:auto}
     .spotlight__label{margin-bottom:0}
     .stage__body{grid-template-columns:minmax(0,1fr)}
     .memo-card textarea{min-height:110px}
@@ -613,9 +619,11 @@
     .head__tools .btn{height:36px;padding:0 13px}
     .head__tools .btn__text{display:none}
     .head__tools .btn svg{width:16px;height:16px}
-    .intro__lede{font-size:14px}
-    .ledger__cell{min-width:72px;padding-top:12px}
-    .ledger dd{font-size:22px}
+    .intro__lede{font-size:14px;margin-top:0}
+    .ledger__cell{padding-top:10px;padding-bottom:10px;padding-right:8px}
+    .ledger__cell + .ledger__cell{padding-left:9px}
+    .ledger dd{font-size:19px}
+    .ledger dt{font-size:8px;letter-spacing:.1em}
     .discover{padding:14px 0}
     .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
     .chips::-webkit-scrollbar{display:none}
@@ -659,6 +667,11 @@
       <button class="ibtn" id="exportBtn" type="button" aria-label="JSON 내보내기" title="JSON 내보내기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
       </button>
+      <a class="btn btn--reels" id="reelsBtn" href="https://www.instagram.com/reels/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 유행 릴스 열기 (새 탑)" title="유행하는 릴스를 새 탑에 열기">
+        <span class="reels__flame" aria-hidden="true">🔥</span>
+        <span class="btn__text">유행 릴스</span>
+        <svg class="reels__out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M16 8H10M16 8v6"/></svg>
+      </a>
       <button class="btn btn--ink" id="addBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span class="btn__text">광고 추가</span>
@@ -680,16 +693,17 @@
     <div>
       <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Vol. 01 — Creative reference / short brand films</p>
       <h1 class="intro__title" id="pageTitle">브랜드 아이디어<br>광고 아카이브<span class="tick">.</span></h1>
-      <p class="intro__lede">15~60초 안에 아이디어 하나를 끝까지 밀어붙인 광고들. 모아 두고, <b>안 본 광고는 표시해 두고</b>, 메모하며 다시 꺼내 보세요. 모든 영상은 실제 유튜브 주소로 연결됩니다.</p>
     </div>
-    <dl class="ledger" aria-label="아카이브 현황">
-      <div class="ledger__cell"><dt>전체</dt><dd id="statTotal">0</dd></div>
-      <div class="ledger__cell"><dt>국내</dt><dd id="statKr">0</dd></div>
-      <div class="ledger__cell"><dt>해외</dt><dd id="statGlobal">0</dd></div>
-      <div class="ledger__cell ledger__cell--accent"><dt>미열람</dt><dd id="statUnseen">0</dd></div>
-      <div class="ledger__cell"><dt>저장</dt><dd id="statBm">0</dd></div>
-    </dl>
+    <p class="intro__lede">15~60초 안에 아이디어 하나를 끝까지 밀어붙인 광고들. 모아 두고, <b>안 본 광고는 표시해 두고</b>, 메모하며 다시 꺼내 보세요. 모든 영상은 실제 유튜브 주소로 연결됩니다.</p>
   </section>
+
+  <dl class="ledger" aria-label="아카이브 현황">
+    <div class="ledger__cell"><dt>전체</dt><dd id="statTotal">0</dd></div>
+    <div class="ledger__cell"><dt>국내</dt><dd id="statKr">0</dd></div>
+    <div class="ledger__cell"><dt>해외</dt><dd id="statGlobal">0</dd></div>
+    <div class="ledger__cell ledger__cell--accent"><dt>미열람</dt><dd id="statUnseen">0</dd></div>
+    <div class="ledger__cell"><dt>저장</dt><dd id="statBm">0</dd></div>
+  </dl>
 
   <section class="discover" aria-labelledby="discoverTitle">
     <p class="discover__label" id="discoverTitle">
@@ -1006,6 +1020,7 @@
     { label: '칸 라이언즈 수상작', q: '칸 라이언즈 수상작 광고' },
     { label: '브랜드 숏폼 광고', q: '브랜드 숏폼 광고' },
     { label: '국내 TVCF 30초', q: 'TVCF 30초 국내 광고' },
+    { label: '릴스형 숏폼 광고', q: '릴스 광고 15초' },
     { label: '아이디어 광고 모음', q: '아이디어 광고 모음' }
   ];
 
