@@ -47,6 +47,7 @@
     --shadow:0 18px 40px rgba(40,30,15,.16);
   }
   *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
@@ -710,7 +711,7 @@
     var c = counts();
     $('#statTotal').textContent = c.total;
     $('#statKr').textContent = c.kr;
-    $('#statGlobal').textContent = c.gl;
+    $('#statGlobal').textContent = c.global;
     $('#statBm').textContent = c.bm;
   }
 
