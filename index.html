@@ -799,7 +799,7 @@
   <div class="shell foot__in">
     <p>영상과 썸네일의 저작권은 각 브랜드·제작사에 있습니다. 이 페이지는 감상과 기록을 위한 개인 아카이브이며, YouTube에 공개된 영상을 링크로 보여줍니다. 목록·북마크·메모·열람 기록은 이 브라우저의 localStorage에만 저장되고, <b>가져오기는 기존 광고를 지우지 않고 더합니다.</b></p>
     <div class="foot__tools">
-      <button class="linkish" id="resetBtn" type="button">기본 16편으로 되돌리기</button>
+      <button class="linkish" id="resetBtn" type="button">기본 목록으로 되돌리기</button>
       <span id="storeState" class="store-warn" hidden>저장이 제한된 브라우저입니다</span>
     </div>
   </div>
@@ -1016,6 +1016,24 @@
       country: '해외', category: '비주얼·아이디어', duration: '35초', year: 2026, addedAt: SEED_DATE,
       insight: '네 가지 색과 화면을 리듬감 있는 컷과 사운드만으로 각인 — 설명 대신 감각으로 설득하는 제품 필름.',
       criticComment: '설명을 지우고 색과 리듬만 남긴 제품 필름. 스펙 대신 감각을 팔아 온 애플의 문법을 네 가지 색으로 압축했다.'
+    },
+    {
+      id: 'UVmqu5mlyUc', brand: '당근마켓', title: '혹시 아니면 어떡하나, "당근이세요?" (49초)',
+      country: '국내', category: '위트·유머', duration: '49초', year: 2021, addedAt: '2026-12-18',
+      insight: '중고거래 직전의 초조함을 뮤지컬 솔로 넘버로 불러, 거래 인사말 한마디를 브랜드의 밈으로 승격시켰다.',
+      criticComment: '‘혹시… 당근이세요?’라는 한 문장에 걸린 긴장·설렘·불안을 뮤지컬 방백과 솔로곡으로 부풀린 뒤, 마지막에 ‘당근!’ 효과음 한 번으로 현실로 떨어뜨린다. 결정적인 건 이 이야기가 광고팀의 창작이 아니라 유저가 이미 퍼뜨린 경험담(아내가 맡긴 종이봉투를 든 두 남편)이라는 점 — 브랜드가 밈의 발명자가 아니라 채록자가 되어, 광고가 유행어의 원본이 아니라 확인서가 된다.'
+    },
+    {
+      id: 'zw2oaXUBNTM', brand: '무신사', title: '무진장 마켓 with 뉴진스 — 수산물 편 (32초)',
+      country: '국내', category: '패러디·밈', duration: '32초', year: 2023, addedAt: '2026-12-18',
+      insight: '연말 할인전을 ‘무진장 마켓’이라는 가상의 동네 시장으로 세우고, 생선 손질 소리로 시작해 옷을 파는 시장임을 밝히는 32초 한 편에 메시지 하나만 담았다.',
+      criticComment: '할인율 숫자 대신 ‘무진장’이라는 단어의 스케일을 공간으로 번역했다. 수산 시장의 칼질 소리와 비닐봉지, 값을 흥정하는 리듬을 패션 커머스에 이식해, 프로모션 기간이라는 사실 하나만 남기고 나머지를 상황 코미디로 지운다. 세 편이 기간·선착순·상품군을 하나씩만 맡는 분업 구조 — 30초 안에서 메시지 하나를 끝까지 지키는 가장 정직한 설계다.'
+    },
+    {
+      id: 'b6aK3cVX2Ts', brand: 'Specsavers', title: "Should've Gone to Specsavers — Out of Order (31초)",
+      country: '해외', category: '위트·유머', duration: '31초', year: 2022, addedAt: '2026-12-18',
+      insight: '고장 난 엘리베이터 대신 계단으로 큰 택배를 지고 오른 배달기사 — 그 고생의 원인이 주소를 잘못 읽은 시력이라는 걸 마지막 한 문장으로 밝힌다.',
+      criticComment: '20년째 같은 마지막 한 문장을 쓰는 캠페인의 2022년판. 육체노동의 고생을 짧은 컷의 빠른 편집으로 쌓아 올린 뒤, “블록 2는 저쪽이에요”라는 한마디로 그 모든 고생을 시력 탓으로 되돌린다. 제품 효익을 보여 주지 않고 브랜드 이름을 농담의 펀치라인에 놓는 방식 — 아이디어를 한 번 만들고 20년을 쓰는, 가장 오래 검증된 소유의 기술.'
     }
   ];
 
@@ -1032,7 +1050,7 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  var state = { items: [], bookmarks: {}, memos: {}, watched: {}, theme: 'light', fileNoticeDismissed: false };
+  var state = { items: [], bookmarks: {}, memos: {}, watched: {}, dropped: {}, theme: 'light', fileNoticeDismissed: false };
   var storageOk = true;
   var view = { q: '', country: '전체', category: '전체', bookmarkOnly: false, unseenOnly: false, sort: 'added-desc' };
   var current = null;
@@ -1076,6 +1094,15 @@
   function cloneSeed() {
     return SEED.map(function (it) { return Object.assign({}, it); });
   }
+  /* 새로 추가된 광고를 이미 저장된 목록에도 누적한다(사용자가 직접 지운 항목은 되살리지 않는다). */
+  function syncSeed() {
+    var present = {}, added = 0;
+    state.items.forEach(function (it) { if (it && it.id) present[it.id] = true; });
+    SEED.forEach(function (s) {
+      if (!present[s.id] && !state.dropped[s.id]) { state.items.push(Object.assign({}, s)); added++; }
+    });
+    if (added) save();
+  }
   function safeGet() {
     try { return localStorage.getItem(STORE_KEY); } catch (e) { storageOk = false; return null; }
   }
@@ -1088,6 +1115,7 @@
         bookmarks: state.bookmarks,
         memos: state.memos,
         watched: state.watched,
+        dropped: state.dropped,
         theme: state.theme,
         fileNoticeDismissed: state.fileNoticeDismissed
       }));
@@ -1108,13 +1136,16 @@
       state.bookmarks = (parsed.bookmarks && typeof parsed.bookmarks === 'object') ? parsed.bookmarks : {};
       state.memos = (parsed.memos && typeof parsed.memos === 'object') ? parsed.memos : {};
       state.watched = (parsed.watched && typeof parsed.watched === 'object') ? parsed.watched : {};
+      state.dropped = (parsed.dropped && typeof parsed.dropped === 'object') ? parsed.dropped : {};
       state.theme = parsed.theme === 'dark' ? 'dark' : 'light';
       state.fileNoticeDismissed = !!parsed.fileNoticeDismissed;
       if (!state.items.length) state.items = cloneSeed();
     } else {
       state.items = cloneSeed();
+      state.dropped = {};
       state.theme = 'light';
     }
+    syncSeed();
     if (!storageOk) {
       var warn2 = $('#storeState');
       if (warn2) warn2.hidden = false;
@@ -1950,12 +1981,13 @@
 
   /* ---------- reset ---------- */
   function resetAll() {
-    var ok = window.confirm('기본 16편으로 되돌립니다. 추가한 광고, 북마크, 메모, 열람 기록이 모두 지워집니다. 계속할까요?');
+    var ok = window.confirm('기본 ' + SEED.length + '편으로 되돌립니다. 추가한 광고, 북마크, 메모, 열람 기록이 모두 지워집니다. 계속할까요?');
     if (!ok) return;
     state.items = cloneSeed();
     state.bookmarks = {};
     state.memos = {};
     state.watched = {};
+    state.dropped = {};
     save();
     view = { q: '', country: '전체', category: '전체', bookmarkOnly: false, unseenOnly: false, sort: 'added-desc' };
     $('#search').value = '';
@@ -2093,6 +2125,7 @@
       delete state.bookmarks[it.id];
       delete state.memos[it.id];
       delete state.watched[it.id];
+      state.dropped[it.id] = 1;
       save();
       closePlayer();
       renderAll();
