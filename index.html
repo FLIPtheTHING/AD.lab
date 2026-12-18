@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f2efe7" id="themeColor">
-<title>AD.LAB — 브랜드 아이디어 광고 아카이브</title>
-<meta name="description" content="15~60초 안에 아이디어 하나를 끝까지 밀어붙인 브랜드 광고를 모아 두고, 안 본 광고를 놓치지 않게 표시하며, 메모하고 다시 꺼내 보는 개인 아카이브.">
+<title>AnD.lab — 브랜드 광고 아카이브 & 명작·베스트셀러 요약 서가</title>
+<meta name="description" content="15~60초 안에 아이디어 하나를 끝까지 밀어붙인 브랜드 광고 아카이브, 그리고 세계 명작과 지금 서점가의 베스트셀러를 3분 요약으로 읽는 개인 서가. 안 본 것은 표시해 두고, 메모하며 다시 꺼내 보세요.">
 <style>
   /* ============================================================
-     AD.LAB — editorial film archive
+     AnD.lab — editorial film &amp; book archive
      design tokens
      ============================================================ */
   :root{
@@ -37,6 +37,7 @@
     --shell:1480px;
     --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
     --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Mono",Menlo,Consolas,"D2Coding","Noto Sans Mono CJK KR",monospace;
+    --serif:Georgia,"Times New Roman","Nanum Myeongjo","Noto Serif KR","AppleMyungjo",Batang,serif;
     --ease:cubic-bezier(.2,.7,.2,1);
   }
   html[data-theme="dark"]{
@@ -594,6 +595,209 @@
   body.is-locked{overflow:hidden}
 
   /* ============================================================
+     mode switch (ads / books)
+     ============================================================ */
+  .modes{
+    display:flex;align-items:center;gap:2px;flex:none;margin-left:4px;
+    border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper-2);
+  }
+  .modes__btn{
+    display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);
+    border-radius:999px;padding:0 13px;height:31px;font-size:12.5px;font-weight:600;
+    letter-spacing:-.01em;white-space:nowrap;transition:background .18s,color .18s;
+  }
+  .modes__btn:hover{color:var(--ink)}
+  .modes__btn.is-active{background:var(--ink);color:var(--paper)}
+  .modes__btn i{font-style:normal;font-size:12px;line-height:1;transform:translateY(-.5px)}
+  .modes__n{font-family:var(--mono);font-size:9px;letter-spacing:.02em;opacity:.55}
+  .modes__label-short{display:none}
+  .modes__btn.is-active .modes__n{opacity:.72}
+  body[data-mode="ads"] .only-books,
+  body[data-mode="books"] .only-ads{display:none !important}
+
+  /* ============================================================
+     book digest — typographic covers
+     ============================================================ */
+  .cover{
+    --cc:var(--blue);--cb:#f4f1e8;--cm:#6d685c;
+    position:relative;display:flex;flex-direction:column;min-width:0;
+    aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;
+    background:var(--cb);color:var(--ink);padding:44px 20px 18px 30px;
+    box-shadow:inset 0 0 0 1px var(--line-soft);
+    transition:transform .28s var(--ease),box-shadow .28s var(--ease);
+  }
+  .cover[data-cat="소설·문학"]{--cc:#1b2bd6;--cb:#f4f1e8;--cm:#6d685c}
+  .cover[data-cat="인문·철학"]{--cc:#7a4a24;--cb:#f3ece1;--cm:#6d6255}
+  .cover[data-cat="경제·자기계발"]{--cc:#1f6a63;--cb:#eaf0ea;--cm:#5f6d64}
+  .cover[data-cat="사회·트렌드"]{--cc:#b02f57;--cb:#f5ebe8;--cm:#75655f}
+  html[data-theme="dark"] .cover[data-cat="소설·문학"]{--cc:#8a96ff;--cb:#181926;--cm:#9b9688}
+  html[data-theme="dark"] .cover[data-cat="인문·철학"]{--cc:#c99a6a;--cb:#211c15;--cm:#a9a091}
+  html[data-theme="dark"] .cover[data-cat="경제·자기계발"]{--cc:#79c2b6;--cb:#141d1a;--cm:#95a49b}
+  html[data-theme="dark"] .cover[data-cat="사회·트렌드"]{--cc:#ef8fae;--cb:#231a1c;--cm:#ab9a97}
+  .cover__spine{position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--cc)}
+  .cover__main{margin:auto 0;display:flex;flex-direction:column;min-width:0}
+  .cover__kicker{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding-bottom:11px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--cm);
+  }
+  .cover__kicker b{font-weight:500;color:var(--cc);letter-spacing:.14em}
+  .cover__title{
+    margin-top:0;font-family:var(--serif);font-weight:700;
+    font-size:clamp(26px,2.8vw,35px);line-height:1.14;letter-spacing:-.045em;
+    word-break:keep-all;text-wrap:balance;
+  }
+  .cover__author{margin-top:9px;font-size:12px;color:var(--cm);letter-spacing:-.01em;word-break:keep-all}
+  .cover__rule{margin-top:15px;height:1px;background:var(--cc);opacity:.3}
+  .cover__foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--cm);
+  }
+  .cover__foot em{font-style:normal;color:var(--cc);letter-spacing:.1em}
+
+  .bgallery{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
+    column-gap:clamp(16px,1.8vw,26px);row-gap:clamp(28px,2.6vw,40px);
+    padding-bottom:clamp(30px,4vw,56px);
+  }
+  .book{
+    position:relative;display:flex;flex-direction:column;min-width:0;
+    cursor:pointer;border:0;background:transparent;padding:0;text-align:left;outline-offset:6px;
+  }
+  .book:hover .cover,.book:focus-visible .cover{
+    transform:translateY(-4px);box-shadow:var(--shadow-lg),inset 0 0 0 1px var(--line-soft);
+  }
+  .book__new{
+    position:absolute;left:24px;top:13px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+    background:rgba(255,255,255,.95);color:var(--blue-ink);border-radius:999px;padding:4px 8px 4px 6px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;line-height:1;
+    box-shadow:0 1px 5px rgba(0,0,0,.16);
+  }
+  .book__new i{width:4px;height:4px;background:var(--blue);border-radius:50%;display:block}
+  .book__save{
+    position:absolute;right:10px;top:10px;z-index:3;width:30px;height:30px;border-radius:50%;padding:0;
+    border:1px solid rgba(20,19,15,.16);background:rgba(255,255,255,.78);color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    opacity:0;transform:scale(.92);transition:opacity .18s,transform .18s,background .18s,color .18s;
+  }
+  .book:hover .book__save,.book:focus-within .book__save{opacity:1;transform:none}
+  .book__save:hover{background:#fff}
+  .book__save[aria-pressed="true"]{opacity:1;transform:none;color:#a8681a;border-color:rgba(168,104,26,.4)}
+  .book__save svg{width:14px;height:14px}
+  .book__body{padding:12px 2px 0;display:flex;flex-direction:column;gap:6px}
+  .book__line{
+    font-size:13px;line-height:1.62;color:var(--muted);word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .book:hover .book__line{color:var(--ink-soft)}
+  .book__foot{display:flex;align-items:center;gap:8px;margin-top:2px;font-size:11px;color:var(--faint);flex-wrap:wrap}
+  .book__cat{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink-soft)}
+  .book__cat i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block}
+  .book__cat[data-cat="소설·문학"]{color:#2b3ad8}
+  .book__cat[data-cat="인문·철학"]{color:#8a5628}
+  .book__cat[data-cat="경제·자기계발"]{color:#1f6a63}
+  .book__cat[data-cat="사회·트렌드"]{color:#b02f57}
+  html[data-theme="dark"] .book__cat[data-cat="소설·문학"]{color:#a3adff}
+  html[data-theme="dark"] .book__cat[data-cat="인문·철학"]{color:#d5a878}
+  html[data-theme="dark"] .book__cat[data-cat="경제·자기계발"]{color:#8ed0c4}
+  html[data-theme="dark"] .book__cat[data-cat="사회·트렌드"]{color:#ef8fae}
+  .book__read{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:9.5px;color:var(--blue-ink);white-space:nowrap}
+  .book__read svg{width:10px;height:10px}
+  .book__note{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);opacity:.72}
+  .book__note svg{width:10px;height:10px}
+  .book__time{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;white-space:nowrap}
+
+  /* ============================================================
+     book reader
+     ============================================================ */
+  .reader{position:fixed;inset:0;z-index:92;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2.4vw,28px)}
+  .reader__veil{position:absolute;inset:0;background:rgba(8,8,6,.6);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .reader__panel{
+    position:relative;width:min(980px,100%);max-height:min(94vh,980px);overflow:auto;overscroll-behavior:contain;
+    background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-lg);animation:rise .22s var(--ease);
+  }
+  .reader__bar{
+    position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;
+    padding:11px 12px 11px 18px;border-bottom:1px solid var(--line);
+    background:var(--paper);background:color-mix(in srgb,var(--paper) 92%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .reader__label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reader__nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
+  .reader__nbtn{
+    width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;transition:.16s;
+  }
+  .reader__nbtn:hover{background:var(--paper-3);color:var(--ink)}
+  .reader__nbtn svg{width:14px;height:14px}
+  .reader__close{
+    width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;transition:.16s;
+  }
+  .reader__close:hover{background:var(--paper-3);color:var(--ink)}
+  .reader__close svg{width:12px;height:12px}
+  .reader__hero{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(20px,3vw,36px);padding:clamp(18px,2.6vw,30px);border-bottom:1px solid var(--line)}
+  .reader__coverbox{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .reader__coverbox .cover{aspect-ratio:4/5;padding:26px 20px 20px 32px}
+  .reader__coverbox .cover__title{font-size:clamp(27px,2.8vw,34px)}
+  .reader__rank{font-family:var(--mono);font-size:10px;line-height:1.6;letter-spacing:.03em;color:var(--faint);padding:0 2px}
+  .reader__head{display:flex;flex-direction:column;min-width:0}
+  .reader__tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .reader__tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+  .reader__tag i{width:5px;height:5px;border-radius:50%;background:var(--blue);display:block}
+  .reader__tag--group{color:var(--ink-soft);border-color:var(--ink-soft)}
+  .reader__tag--group i{background:var(--ink-soft)}
+  .reader__meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--faint)}
+  .reader__title{font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);line-height:1.14;letter-spacing:-.045em;font-weight:700;word-break:keep-all;margin-top:2px}
+  .reader__author{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .reader__author b{color:var(--ink-soft);font-weight:600}
+  .reader__one{position:relative;margin-top:18px;padding-left:16px;font-family:var(--serif);font-size:clamp(16px,1.7vw,19px);line-height:1.66;letter-spacing:-.02em;color:var(--ink-soft);word-break:keep-all}
+  .reader__one::before{content:"";position:absolute;left:0;top:6px;bottom:5px;width:2px;background:var(--blue)}
+  .reader__actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:20px}
+  .reader__actions .btn{height:36px;font-size:12.5px;padding:0 14px}
+  .reader__actions .btn[aria-pressed="true"]{border-color:#a8681a;color:#8a5628}
+  html[data-theme="dark"] .reader__actions .btn[aria-pressed="true"]{color:#e2c08a;border-color:#b98f45}
+  .reader__body{padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,3.4vw,44px)}
+  .reader__main{min-width:0}
+  .reader__side{min-width:0;display:flex;flex-direction:column;gap:18px}
+  .rlabel{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:11px}
+  .rlabel i{width:20px;height:1px;background:var(--blue);display:block;flex:none}
+  .rsummary p{font-size:14.5px;line-height:1.92;color:var(--ink-soft);word-break:keep-all;letter-spacing:-.005em}
+  .rsummary p + p{margin-top:13px}
+  .rsummary p:first-child::first-letter{font-family:var(--serif);font-size:420%;float:left;line-height:.82;padding:5px 7px 0 0;color:var(--ink);font-weight:700}
+  .rinsights{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+  .rinsights ol{list-style:none;counter-reset:ins;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .rinsights li{counter-increment:ins;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+  .rinsights li::before{
+    content:counter(ins,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;color:var(--blue-ink);
+    padding-top:3px;letter-spacing:.02em;
+  }
+  .rinsights li span{font-size:13.5px;line-height:1.78;color:var(--ink-soft);word-break:keep-all}
+  .rrecommend{margin-top:24px;padding:15px 17px;background:var(--paper-2);border:1px solid var(--line);border-left:2px solid var(--blue);border-radius:0 var(--r-sm) var(--r-sm) 0}
+  .rrecommend p{font-size:13.5px;line-height:1.8;color:var(--ink-soft);word-break:keep-all}
+  .rcritic{padding:16px 17px 17px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper-2)}
+  .rcritic__q{font-family:Georgia,serif;font-size:30px;line-height:.6;color:var(--blue);display:block;margin-bottom:8px}
+  .rcritic p{font-size:13.5px;line-height:1.85;color:var(--ink-soft);word-break:keep-all}
+  .rnote{display:flex;flex-direction:column;flex:1;min-height:190px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper-2);padding:14px}
+  .rnote__label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+  .rnote textarea{flex:1;width:100%;min-height:120px;resize:vertical;background:transparent;border:0;outline:none;font-size:13px;line-height:1.75;color:var(--ink);padding:0}
+  .rnote textarea::placeholder{color:var(--faint)}
+  .rnote__state.is-saved{color:#5b8f4a}
+  html[data-theme="dark"] .rnote__state.is-saved{color:#9ccf8a}
+  .rnote__foot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--faint);line-height:1.6}
+  .reader__pager{display:flex;align-items:stretch;gap:10px;padding:0 clamp(20px,3vw,34px) clamp(20px,3vw,30px)}
+  .reader__pager button{
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+    border:1px solid var(--line);background:transparent;border-radius:var(--r-md);padding:11px 13px;text-align:left;transition:.16s;
+  }
+  .reader__pager button:hover{border-color:var(--ink-soft);background:var(--paper-2)}
+  .reader__pager span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .reader__pager strong{font-size:12.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .reader__pager button:last-child{align-items:flex-end;text-align:right}
+
+  /* ============================================================
      responsive
      ============================================================ */
   @media (max-width:1080px){
@@ -645,6 +849,56 @@
     .sheet__panel{border-radius:16px 16px 0 0;width:100%;max-height:94vh}
     .foot{padding-bottom:36px}
   }
+  @media (max-width:1180px){
+    .modes__btn{padding:0 11px;font-size:12px}
+    .modes__n{display:none}
+  }
+  @media (max-width:900px){
+    .reader__hero{grid-template-columns:minmax(0,1fr)}
+    .reader__coverbox{flex-direction:row;align-items:flex-start;gap:14px}
+    .reader__coverbox .cover{width:150px;flex:none}
+    .reader__body{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:680px){
+    .head__in{gap:8px}
+    .modes{padding:2px;gap:0;margin-left:0}
+    .modes__btn{height:30px;padding:0 10px;font-size:11.5px;gap:5px}
+    .modes__btn i{font-size:11px}
+    .modes__btn .modes__label{display:none}
+    .modes__btn .modes__label-short{display:inline}
+    .bgallery{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:22px}
+    .book__body{padding-top:9px}
+    .book__line{font-size:11.5px;line-height:1.55}
+    .book__time{display:none}
+    .book__save{opacity:1;transform:none;width:26px;height:26px;right:7px;top:7px}
+    .book__save svg{width:12px;height:12px}
+    .book__new{left:14px;top:9px;font-size:8px;padding:3px 6px 3px 5px}
+    .cover{aspect-ratio:3/4;padding:36px 13px 12px 21px}
+    .cover__spine{width:7px}
+    .cover__title{font-size:17px;line-height:1.22}
+    .cover__author{font-size:10.5px;margin-top:6px}
+    .cover__rule{margin-top:9px}
+    .cover__foot{font-size:8px;margin-top:7px}
+    .cover__kicker{font-size:7.5px;letter-spacing:.1em}
+    .reader{align-items:flex-end;padding:0}
+    .reader__panel{border-radius:16px 16px 0 0;max-height:96vh;width:100%}
+    .reader__hero{padding:16px 16px 18px;gap:16px}
+    .reader__coverbox .cover{width:124px}
+    .reader__coverbox .cover__kicker,
+    .reader__coverbox .cover__author,
+    .reader__coverbox .cover__foot{display:none}
+    .reader__coverbox .cover__main{margin:auto}
+    .reader__coverbox .cover__title{font-size:21px}
+    .reader__title{font-size:25px}
+    .reader__one{font-size:15px;margin-top:14px}
+    .reader__body{padding:18px 16px 8px;gap:22px}
+    .reader__pager{padding:0 16px calc(18px + env(safe-area-inset-bottom))}
+    .rsummary p{font-size:14px;line-height:1.86}
+    .reader__bar{padding:9px 10px 9px 14px}
+  }
+  @media (max-width:420px){
+    .modes__btn{padding:0 9px;font-size:11px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
     html{scroll-behavior:auto}
@@ -656,20 +910,28 @@
 
 <header class="head">
   <div class="shell head__in">
-    <a class="wordmark" href="#top" aria-label="AD.LAB 홈">
+    <a class="wordmark" href="#top" aria-label="AnD.lab 홈">
       <span class="wordmark__mark" aria-hidden="true"></span>
-      <span class="wordmark__word">AD.LAB</span>
+      <span class="wordmark__word">AnD.lab</span>
       <span class="wordmark__slash" aria-hidden="true"></span>
-      <span class="wordmark__sub">브랜드 아이디어 광고 아카이브</span>
+      <span class="wordmark__sub">Ad &amp; Digest · 광고와 요약의 아카이브</span>
     </a>
+    <div class="modes" id="modeBar" role="group" aria-label="보기 전환">
+      <button class="modes__btn is-active" type="button" data-mode="ads" aria-pressed="true" title="브랜드 광고 아카이브">
+        <i aria-hidden="true">🎬</i><span class="modes__label">브랜드 광고</span><span class="modes__label-short">광고</span><span class="modes__n" id="modeAdsN">0</span>
+      </button>
+      <button class="modes__btn" type="button" data-mode="books" aria-pressed="false" title="세계 명작 · 베스트셀러 요약">
+        <i aria-hidden="true">📚</i><span class="modes__label">명작·베스트셀러</span><span class="modes__label-short">요약</span><span class="modes__n" id="modeBooksN">0</span>
+      </button>
+    </div>
     <div class="head__tools">
       <button class="ibtn" id="themeBtn" type="button" aria-label="테마 바꾸기" title="라이트/다크 테마">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
       </button>
-      <button class="ibtn" id="importBtn" type="button" aria-label="JSON 가져오기" title="JSON 가져오기 — 기존 목록에 더합니다">
+      <button class="ibtn only-ads" id="importBtn" type="button" aria-label="JSON 가져오기" title="JSON 가져오기 — 기존 목록에 더합니다">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 20h16"/></svg>
       </button>
-      <button class="ibtn" id="exportBtn" type="button" aria-label="JSON 내보내기" title="JSON 내보내기">
+      <button class="ibtn only-ads" id="exportBtn" type="button" aria-label="JSON 내보내기" title="JSON 내보내기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
       </button>
       <a class="btn btn--reels" id="reelsBtn" href="https://www.instagram.com/reels/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 유행 릴스 열기 (새 탭)" title="유행하는 릴스를 새 탑에 열기">
@@ -677,7 +939,7 @@
         <span class="btn__text">유행 릴스</span>
         <svg class="reels__out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M16 8H10M16 8v6"/></svg>
       </a>
-      <button class="btn btn--ink" id="addBtn" type="button">
+      <button class="btn btn--ink only-ads" id="addBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span class="btn__text">광고 추가</span>
       </button>
@@ -694,7 +956,7 @@
     <button type="button" id="fileNoticeClose" aria-label="안내 닫기">닫기 ✕</button>
   </div>
 
-  <section class="intro" aria-labelledby="pageTitle">
+  <section class="intro only-ads" aria-labelledby="pageTitle">
     <div>
       <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Vol. 01 — Creative reference / short brand films</p>
       <h1 class="intro__title" id="pageTitle">브랜드 아이디어<br>광고 아카이브<span class="tick">.</span></h1>
@@ -702,7 +964,7 @@
     <p class="intro__lede">15~60초 안에 아이디어 하나를 끝까지 밀어붙인 광고들. 모아 두고, <b>안 본 광고는 표시해 두고</b>, 메모하며 다시 꺼내 보세요. 모든 영상은 실제 유튜브 주소로 연결됩니다.</p>
   </section>
 
-  <dl class="ledger" aria-label="아카이브 현황">
+  <dl class="ledger only-ads" aria-label="아카이브 현황">
     <div class="ledger__cell"><dt>전체</dt><dd id="statTotal">0</dd></div>
     <div class="ledger__cell"><dt>국내</dt><dd id="statKr">0</dd></div>
     <div class="ledger__cell"><dt>해외</dt><dd id="statGlobal">0</dd></div>
@@ -710,7 +972,7 @@
     <div class="ledger__cell"><dt>저장</dt><dd id="statBm">0</dd></div>
   </dl>
 
-  <section class="discover" aria-labelledby="discoverTitle">
+  <section class="discover only-ads" aria-labelledby="discoverTitle">
     <p class="discover__label" id="discoverTitle">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
       유튜브에서 더 찾기
@@ -718,7 +980,7 @@
     <div class="chips" id="discoverChips"></div>
   </section>
 
-  <section class="spotlight-wrap" aria-label="스포트라이트">
+  <section class="spotlight-wrap only-ads" aria-label="스포트라이트">
     <article class="spotlight" id="spotlight" hidden>
       <div class="spotlight__body">
         <p class="spotlight__label"><b>Spotlight</b><i aria-hidden="true"></i><span id="spIndex">01 / 16</span><span class="spotlight__new" id="spNew" hidden>NEW</span></p>
@@ -740,9 +1002,33 @@
       </button>
     </article>
   </section>
+
+  <section class="intro only-books" aria-labelledby="bookPageTitle">
+    <div>
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Vol. 02 — Classics &amp; current bestsellers / digest</p>
+      <h1 class="intro__title" id="bookPageTitle">명작과 베스트셀러,<br>요약으로 읽는 서가<span class="tick">.</span></h1>
+    </div>
+    <p class="intro__lede">시간을 건넌 <b>세계 명작 6권</b>과 지금 서점가에서 가장 많이 팔리는 <b>책 6권</b>. 3분 요약으로 뼈대를 잡고, 원문에서 확인할 지점을 남깁니다. 안 본 요약은 표시해 두고, 메모하며 다시 꺼내 보세요.</p>
+  </section>
+
+  <dl class="ledger only-books" aria-label="서가 현황">
+    <div class="ledger__cell"><dt>전체</dt><dd id="bstatTotal">0</dd></div>
+    <div class="ledger__cell"><dt>세계 명작</dt><dd id="bstatClassic">0</dd></div>
+    <div class="ledger__cell"><dt>베스트셀러</dt><dd id="bstatBest">0</dd></div>
+    <div class="ledger__cell ledger__cell--accent"><dt>미열람</dt><dd id="bstatUnseen">0</dd></div>
+    <div class="ledger__cell"><dt>저장</dt><dd id="bstatBm">0</dd></div>
+  </dl>
+
+  <section class="discover only-books" aria-labelledby="bookDiscoverTitle">
+    <p class="discover__label" id="bookDiscoverTitle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+      서점에서 더 찾기
+    </p>
+    <div class="chips" id="bookChips"></div>
+  </section>
 </main>
 
-<div class="toolbar" id="tools">
+<div class="toolbar only-ads" id="tools">
   <div class="shell toolbar__in">
     <div class="tabs" id="catBar" role="group" aria-label="카테고리 필터"></div>
     <div class="tools">
@@ -774,8 +1060,39 @@
   </div>
 </div>
 
+<div class="toolbar only-books" id="bookTools">
+  <div class="shell toolbar__in">
+    <div class="tabs" id="bookCatBar" role="group" aria-label="분류 필터"></div>
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="bookSearch" type="search" placeholder="제목 · 작가 · 키워드" autocomplete="off" aria-label="책 제목, 작가, 키워드 검색">
+        <button class="search__clear" id="bookSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="seg" id="bookGroupSeg" role="group" aria-label="구분 필터">
+        <button type="button" data-group="전체" class="is-active" aria-pressed="true">전체</button>
+        <button type="button" data-group="세계 명작" aria-pressed="false">세계 명작</button>
+        <button type="button" data-group="베스트셀러" aria-pressed="false">베스트셀러</button>
+      </div>
+      <button class="tgl" id="bookUnseenOnly" type="button" aria-pressed="false" title="아직 열어 보지 않은 요약만 봅니다">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        안 본 요약만 <span class="tgl__n" id="bookUnseenChipCount">0</span>
+      </button>
+      <button class="tgl" id="bookBookmarkOnly" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.6l5.9-.8z"/></svg>
+        저장
+      </button>
+      <select class="sortsel" id="bookSort" aria-label="정렬">
+        <option value="added-desc">최신 추가순</option>
+        <option value="added-asc">오래된 추가순</option>
+        <option value="title">제목순</option>
+      </select>
+    </div>
+  </div>
+</div>
+
 <main class="shell">
-  <section class="collection" aria-labelledby="collectionTitle">
+  <section class="collection only-ads" aria-labelledby="collectionTitle">
     <div class="collection__head">
       <h2 class="collection__title" id="collectionTitle">Collection</h2>
       <p class="collection__count" id="resultCount"><b>0</b>편</p>
@@ -793,13 +1110,33 @@
       <button class="btn btn--sm" id="emptyReset" type="button">필터 초기화</button>
     </div>
   </section>
+
+  <section class="collection only-books" aria-labelledby="bookCollectionTitle">
+    <div class="collection__head">
+      <h2 class="collection__title" id="bookCollectionTitle">Shelf</h2>
+      <p class="collection__count" id="bookResultCount"><b>0</b>권</p>
+      <p class="collection__hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 8v4.5l3 1.8"/><circle cx="12" cy="12" r="8.5"/></svg>
+        카드를 열면 ‘읽음’으로 기록됩니다
+      </p>
+    </div>
+
+    <div class="bgallery" id="bookGallery" aria-label="명작·베스트셀러 요약 서가"></div>
+
+    <div class="empty" id="bookEmpty" hidden>
+      <h3 id="bookEmptyTitle">조건에 맞는 책이 없습니다</h3>
+      <p id="bookEmptyText">검색어나 필터를 바꿔 보세요.</p>
+      <button class="btn btn--sm" id="bookEmptyReset" type="button">필터 초기화</button>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
   <div class="shell foot__in">
-    <p>영상과 썸네일의 저작권은 각 브랜드·제작사에 있습니다. 이 페이지는 감상과 기록을 위한 개인 아카이브이며, YouTube에 공개된 영상을 링크로 보여줍니다. 목록·북마크·메모·열람 기록은 이 브라우저의 localStorage에만 저장되고, <b>가져오기는 기존 광고를 지우지 않고 더합니다.</b></p>
+    <p>AnD.lab은 브랜드 광고 아카이브(Vol. 01)와 명작·베스트셀러 요약 서가(Vol. 02)를 한 파일에 담았습니다. 영상과 썸네일의 저작권은 각 브랜드·제작사에, 책의 저작권은 각 저자·출판사에 있습니다. 이 페이지는 감상과 기록을 위한 개인 아카이브로, YouTube에 공개된 영상을 링크로 보여주고 책은 서지 정보와 요약만 담습니다. 목록·북마크·메모·읽음 기록은 이 브라우저의 localStorage에만 저장되고, <b>가져오기는 기존 항목을 지우지 않고 더합니다.</b></p>
     <div class="foot__tools">
-      <button class="linkish" id="resetBtn" type="button">기본 목록으로 되돌리기</button>
+      <button class="linkish only-ads" id="resetBtn" type="button">광고 기본 목록으로 되돌리기</button>
+      <button class="linkish only-books" id="bookResetBtn" type="button">서가 기본 목록으로 되돌리기</button>
       <span id="storeState" class="store-warn" hidden>저장이 제한된 브라우저입니다</span>
     </div>
   </div>
@@ -810,7 +1147,7 @@
   <div class="stage__veil" data-close></div>
   <div class="stage__panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="stage__bar">
-      <span class="stage__label" id="playerLabel">AD.LAB · PLAYER</span>
+      <span class="stage__label" id="playerLabel">AnD.lab · PLAYER</span>
       <button class="stage__close" type="button" data-close aria-label="닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -860,6 +1197,98 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- book reader -->
+<div class="reader" id="reader" hidden>
+  <div class="reader__veil" data-bclose></div>
+  <div class="reader__panel" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="reader__bar">
+      <span class="reader__label" id="readerLabel">AnD.lab · DIGEST</span>
+      <div class="reader__nav">
+        <button class="reader__nbtn" id="rPrev" type="button" aria-label="이전 책">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="reader__nbtn" id="rNext" type="button" aria-label="다음 책">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <button class="reader__close" type="button" data-bclose aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="reader__hero">
+      <div class="reader__coverbox">
+        <div class="cover" id="rCover" data-cat="소설·문학">
+          <span class="cover__spine" aria-hidden="true"></span>
+          <p class="cover__kicker"><span id="rCoverNo">No. 01</span><b id="rCoverGroup">세계 명작</b></p>
+          <div class="cover__main">
+            <h2 class="cover__title" id="rCoverTitle"></h2>
+            <p class="cover__author" id="rCoverAuthor"></p>
+          </div>
+          <div class="cover__rule"></div>
+          <div class="cover__foot"><span id="rCoverCat"></span><em id="rCoverYear"></em></div>
+        </div>
+        <p class="reader__rank" id="rRank"></p>
+      </div>
+      <div class="reader__head">
+        <div class="reader__tags">
+          <span class="reader__tag reader__tag--group" id="rGroup"><i aria-hidden="true"></i><span id="rGroupText"></span></span>
+          <span class="reader__tag" id="rCat"><i aria-hidden="true"></i><span id="rCatText"></span></span>
+          <span class="reader__meta" id="rMeta"></span>
+        </div>
+        <h2 class="reader__title" id="rTitle"></h2>
+        <p class="reader__author" id="rAuthor"></p>
+        <p class="reader__one" id="rOne"></p>
+        <div class="reader__actions">
+          <button class="btn" id="rBookmark" type="button" aria-pressed="false">
+            <span class="js-star" id="rStar"></span>
+            <span id="rBookmarkLabel">저장</span>
+          </button>
+          <button class="btn" id="rRead" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            <span id="rReadLabel">다 읽었어요</span>
+          </button>
+          <a class="btn" id="rKyobo" href="#" target="_blank" rel="noopener noreferrer">교보문고에서 찾기</a>
+          <a class="btn" id="rAladin" href="#" target="_blank" rel="noopener noreferrer">알라딘</a>
+          <button class="btn" id="rCopy" type="button">링크 복사</button>
+        </div>
+      </div>
+    </div>
+    <div class="reader__body">
+      <div class="reader__main">
+        <p class="rlabel"><i aria-hidden="true"></i>3분 요약</p>
+        <div class="rsummary" id="rSummary"></div>
+        <section class="rinsights" aria-labelledby="rInsightsLabel">
+          <p class="rlabel" id="rInsightsLabel"><i aria-hidden="true"></i>핵심 세 가지</p>
+          <ol id="rInsights"></ol>
+        </section>
+        <section class="rrecommend" aria-labelledby="rRecommendLabel">
+          <p class="rlabel" id="rRecommendLabel"><i aria-hidden="true"></i>지금 읽을 사람</p>
+          <p id="rRecommend"></p>
+        </section>
+      </div>
+      <div class="reader__side">
+        <section class="rcritic" aria-labelledby="rCriticLabel">
+          <span class="rcritic__q" aria-hidden="true">“</span>
+          <p class="rlabel" id="rCriticLabel"><i aria-hidden="true"></i>큐레이터 평</p>
+          <p id="rCritic"></p>
+        </section>
+        <div class="rnote">
+          <label class="rnote__label" for="rNote">
+            <span>내 메모</span>
+            <span class="rnote__state" id="rNoteState">자동 저장</span>
+          </label>
+          <textarea id="rNote" rows="6" placeholder="이 책에서 가져갈 문장, 지금 내 일에 대입해 볼 지점…"></textarea>
+          <p class="rnote__foot" id="rNoteFoot">추가한 날</p>
+        </div>
+      </div>
+    </div>
+    <div class="reader__pager">
+      <button type="button" id="rPagerPrev"><span>이전</span><strong id="rPagerPrevTitle">—</strong></button>
+      <button type="button" id="rPagerNext"><span>다음</span><strong id="rPagerNextTitle">—</strong></button>
     </div>
   </div>
 </div>
@@ -919,6 +1348,202 @@
   var CURRENT_YEAR = new Date().getFullYear();
   var SEED_DATE = '2026-12-17';
   var NEW_DAYS = 3;
+
+  /* ============================================================
+     Vol. 02 — 명작·베스트셀러 요약 서가
+     ============================================================ */
+  var BOOK_KEY = 'andLabBooks.v1';
+  var BOOK_CATEGORIES = ['소설·문학', '인문·철학', '경제·자기계발', '사회·트렌드'];
+  var BOOK_GROUPS = ['세계 명작', '베스트셀러'];
+  var BOOK_LINKS = [
+    { label: '교보문고 연간 베스트셀러', href: 'https://store.kyobobook.co.kr/bestseller/total/annual' },
+    { label: '예스24 종합 베스트셀러', href: 'https://www.yes24.com/Product/Category/BestSeller?categoryNumber=001' },
+    { label: '알라딘 주간 베스트', href: 'https://www.aladin.co.kr/shop/common/wbest.aspx?BestType=MainBest' },
+    { label: '민음사 세계문학전집', href: 'https://minumsa.minumsa.com/book_series/world-literatures/' }
+  ];
+
+  var BOOK_SEED = [
+    {
+      id: 'b-1984', title: '1984', author: '조지 오웰', translator: '정회성', publisher: '민음사 세계문학전집 077',
+      originalTitle: 'Nineteen Eighty-Four (1949)', group: '세계 명작', category: '소설·문학', year: 1949,
+      readTime: '요약 4분', addedAt: '2026-12-18',
+      oneLiner: '감시는 벽에 달린 화면에서 시작되지 않는다. 우리가 스스로에게 허락하는 언어에서 시작된다.',
+      summary: '대양국의 당원 윈스턴 스미스는 모든 발자국과 모든 말이 기록되는 세계에서, 과거를 다시 쓰는 진리부에서 일한다. 낡은 일기장에 금지된 문장을 적는 순간 그는 이미 범죄자다. 이 소설의 공포는 고문 장면이 아니라 일상의 문장들 — 텔레스크린, 사상경찰, 신어, 이중사고 — 이 얼마나 자연스럽게 우리의 말투가 되는가에 있다.\n\n당이 지배하는 방식은 폭력이 아니라 언어의 축소다. 신어는 단어를 지워 사유 자체를 불가능하게 만들고, 과거를 계속 다시 써서 기억의 근거를 없앤다. 윈스턴이 줄리아와 사랑에 빠지는 장면이 정치적 위반이 되는 이유도 사랑이 체제 바깥의 경험이기 때문이다. 개인의 감정이 통제 불가능한 마지막 사유지이고, 그래서 사상경찰은 그 감정까지 개조하려 한다.\n\n마지막 방에서 윈스턴이 2+2=5를 믿게 되는 장면은 이 소설의 결론이 아니라 진단이다. 권력은 복종을 넘어 사랑을 요구하고, 사람이 가장 사랑하는 것을 배신하게 만든다. 오웰이 남긴 것은 전체주의의 예언이 아니라 언어와 권력의 관계에 대한 문법이다 — 오늘의 슬로건, 알고리즘, 브랜드 언어를 읽는 데도 그 문법은 그대로 작동한다.',
+      keyInsights: [
+        '자유는 무엇을 말할 수 있는가가 아니라 무엇을 생각할 수 있는가의 문제다. 단어를 지우면 사유가 지워지고, 사유가 지워지면 저항도 지워진다.',
+        '이중사고는 거짓말을 하면서 진심으로 믿는 능력이다. 자기합리화가 굳어지는 순간 우리도 매일 조금씩 이중사고를 연습한다.',
+        '권력의 마지막 단계는 고통이 아니라 배신이다. 가장 사랑하는 것을 겨눌 때 개인은 논리가 아니라 정서로 무너진다.'
+      ],
+      recommendFor: '뉴스와 알고리즘이 무엇을 보여주지 않는지 자주 의심하는 사람. 요즘 쓰는 언어가 점점 짧아지고 있다고 느끼는 사람에게 지금 필요한 책.',
+      criticComment: '1949년 소설이 2026년에도 읽히는 이유는 예언이 맞아서가 아니라, 오웰이 권력을 고문 기계가 아니라 문법으로 그렸기 때문이다. 이 소설에서 가장 무서운 문장은 당의 구호가 아니라 2+2=5다. 사실을 부정하게 만드는 것이 아니라 사실을 셀 수 있는 능력을 빼앗는 것. 언어를 정치의 도구로 보는 이 시선은 카피를 쓰는 사람에게도 그대로 유효하다 — 브랜드가 만든 단어가 우리 사고를 어디까지 점유하는지 끝까지 물고 늘어진다.',
+      rankNote: '1949년 초판 · 전체주의를 그린 소설의 원형, 지금도 가장 많이 인용되는 정치 소설'
+    },
+    {
+      id: 'b-etranger', title: '이방인', author: '알베르 카뮈', translator: '김화영', publisher: '민음사 세계문학전집 266',
+      originalTitle: 'L’Étranger (1942)', group: '세계 명작', category: '소설·문학', year: 1942,
+      readTime: '요약 3분', addedAt: '2026-12-18',
+      oneLiner: '어머니의 장례식에서 울지 않은 죄 — 사회는 사실보다 적절한 감정을 먼저 심문한다.',
+      summary: '알제의 사무원 뫼르소는 어머니가 죽은 날의 햇빛과 커피 냄새, 담배 연기를 기억한다. 장례식에서 울지 않고, 다음 날 수영을 하고 여자와 영화를 본다. 그에게 세상은 의미로 주어지지 않고 감각으로만 주어진다. 사건은 해변의 태양 아래에서 벌어진다 — 눈부심과 열, 그리고 방아쇠.\n\n재판의 진짜 쟁점은 살인이 아니다. 검사는 시신 앞에서 울지 않았고 장례 다음 날 영화를 봤다는 사실을 증거로 끌어온다. 사회가 요구하는 것은 행위의 진실이 아니라 감정의 규격이다. 뫼르소가 이방인이 되는 이유는 그가 냉혈해서가 아니라, 정해진 감정의 시간표를 지키지 않았기 때문이다.\n\n마지막 장에서 뫼르소는 세상의 다정한 무관심에 마음을 연다. 부조리란 의미가 없다는 절망이 아니라, 의미를 요구하지 않는 세계와 마주 서는 태도다. 카뮈는 이것을 반항이라 부른다 — 절망하지도 위조하지도 않고 살아가는 방식으로서.',
+      keyInsights: [
+        '감정에도 규격이 있다. 사회는 무엇을 느꼈는지보다 언제 느꼈는지를 심문하고, 그 시간표를 어긴 사람을 인격으로 재판한다.',
+        '부조리를 받아들이는 것은 포기가 아니라 해방이다. 의미가 없다는 사실을 견디면, 의미를 강요하는 사람들의 권위가 함께 무너진다.',
+        '카뮈의 문장은 형용사를 지우고 감각만 남긴다. 그래서 뫼르소의 무감각이 독자의 감각으로 옮겨온다.'
+      ],
+      recommendFor: '감정 노동과 SNS의 적절한 반응에 지쳐, 내 느낌이 규격에 못 미친다고 느끼는 사람. 그리고 평판 재판이 일상이 된 시대를 견디는 사람.',
+      criticComment: '이 소설의 절반은 법정 장면인데, 사건은 이미 1부에서 끝나 있다. 남은 절반은 행동이 아니라 인격을 심문하는 사회의 해부도다. 카뮈는 뫼르소를 변호하지 않는다. 다만 그를 통해 우리가 무엇을 증거로 삼는지 드러낸다. 오늘의 SNS 평판 재판과 겹쳐 읽히는 이유가 여기에 있다 — 우리는 여전히 행동보다 태도를 심문하고, 태도가 규격에 맞지 않으면 유죄로 만든다.',
+      rankNote: '1942년 초판 · 부조리 문학의 출발점, 카뮈의 두 번째 소설'
+    },
+    {
+      id: 'b-crime', title: '죄와 벌', author: '표도르 도스토옙스키', translator: '김연경', publisher: '민음사 세계문학전집 284–285',
+      originalTitle: 'Преступление и наказание (1866)', group: '세계 명작', category: '소설·문학', year: 1866,
+      readTime: '요약 5분', addedAt: '2026-12-18',
+      oneLiner: '위대한 사람은 범법할 수 있다는 이론 — 그 이론을 자기 목숨으로 검증하는 청년의 오백 쪽.',
+      summary: '페테르부르크의 가난한 학생 라스콜니코프는 전당포 노파를 죽일 결심을 한다. 그는 나폴레옹 같은 위대한 인간은 기존 도덕을 넘어설 권리가 있다는 이론을 스스로에게 증명하려 한다. 계획은 실행되고, 예상하지 못한 사람까지 죽는다. 소설의 절반은 범행 전후의 열병이고, 나머지는 그 열병이 이론인지 죄책감인지 확인하는 과정이다.\n\n흥미로운 것은 죄책감이 사고가 아니라 몸으로 온다는 점이다. 그는 사람을 피하고, 악몽을 꾸고, 현기증을 느낀다. 수사관 포르피리는 증거 없이 확신만으로 그를 몰아붙이고, 소냐는 논리 대신 삶으로 다른 답을 보여준다. 스비드리가일로프는 같은 이론을 끝까지 밀면 어디에 도착하는지 보여주는 거울이다. 세 사람이 각각 신앙, 제도, 허무로서 라스콜니코프의 이론을 반박한다.\n\n결말은 시베리아 유형지와 소냐의 사랑이다. 그러나 도스토옙스키는 회개를 논증하지 않는다. 사랑이 이성을 이기는 순간을 남겨 둘 뿐이다. 이론으로 세운 자아가 무너지고, 무너진 자리에서 다시 사람이 되는 이야기 — 그것이 이 소설이 오백 쪽을 쓰는 이유다.',
+      keyInsights: [
+        '이론은 행동을 정당화하지만 감정은 정당화를 거부한다. 옳은 논리로 결정했는데 몸이 반대한다면, 그 몸이 먼저 진실을 알고 있는 경우가 많다.',
+        '포르피리의 심문은 증거 없는 확신이 어떻게 사람을 무너뜨리는지 보여준다. 사람은 거짓말을 견뎌도, 들킨 느낌은 견디지 못한다.',
+        '스비드리가일로프는 이론의 끝을 보여주는 인물이다. 자기 논리를 끝까지 밀면 허무가 되고, 허무는 대개 자기 파괴로 끝난다.'
+      ],
+      recommendFor: '옳은 논리로 결정했는데 몸이 계속 반대했던 경험이 있는 사람. 결정을 합리화하는 습관을 한 번 점검하고 싶은 사람.',
+      criticComment: '이 소설은 탐정물이 아니다. 범인은 1부에서 밝혀지고, 남은 사백 쪽은 자기 논리에 잡힌 사람의 해체 과정이다. 도스토옙스키의 위대함은 설교가 아니라 인물 배치에 있다 — 신앙(소냐), 제도(포르피리), 허무(스비드리가일로프)가 서로 다른 방식으로 같은 이론을 반박한다. 이론을 이론으로 이기지 않고 삶으로 이기는 구성, 그것이 백오십 년이 지나도 이 책이 살아 있는 이유다.',
+      rankNote: '1866년 연재 · 사형수에서 돌아온 작가가 쓴 첫 대작'
+    },
+    {
+      id: 'b-petit-prince', title: '어린 왕자', author: '앙투안 드 생텍쥐페리', translator: '황현산', publisher: '열린책들',
+      originalTitle: 'Le Petit Prince (1943)', group: '세계 명작', category: '소설·문학', year: 1943,
+      readTime: '요약 3분', addedAt: '2026-12-18',
+      oneLiner: '길들인다는 건 시간을 쓰는 일 — 관계는 발견되는 것이 아니라 만들어지는 것이다.',
+      summary: '사하라 사막에 불시착한 조종사 앞에 다른 별에서 온 어린 왕자가 나타난다. 왕, 허영쟁이, 술꾼, 사업가, 가로등을 켜는 사람, 지리학자 — 어린 왕자가 여행에서 만난 어른들은 모두 자기 세계에 갇혀 있다. 명령만 하고 아무것도 다스리지 못하는 왕, 칭찬만 듣고 싶은 허영쟁이, 숫자만 세는 사업가. 그들은 틀린 것이 아니라 좁다.\n\n여우가 가르치는 것이 이 책의 중심이다. 길들인다는 것은 서로에게 유일무이해지는 과정이고, 그 대가는 시간과 인내다. 장미 한 송이가 특별한 이유는 세상에 하나뿐이라서가 아니라, 그 꽃에 물을 주고 유리 덮개를 씌우고 기다린 시간 때문이다. 관계는 취향의 일치가 아니라 지출된 시간의 총합이다.\n\n중요한 것은 눈에 보이지 않는다는 문장은 감상이 아니라 인식론이다. 수치와 소유로 환원되지 않는 가치가 있고, 그 가치에 책임을 지는 것이 어른이 되는 일이다. 어린이였던 어른에게 바치는 이 짧은 책이 백 년 가까이 읽히는 이유는 위로가 아니라 정확성이다.',
+      keyInsights: [
+        '관계는 발견이 아니라 재배다. 길들임이란 시간을 들여 서로의 세계에 자리를 만드는 일이고, 그 시간을 건너뛴 친밀감은 없다.',
+        '어른의 문제는 무지가 아니라 숫자만 보는 습관이다. 측정할 수 있는 것만 중요하다고 믿는 순간, 중요한 것 대부분이 시야에서 사라진다.',
+        '책임은 소유의 반대말이 아니라 소유의 완성이다. 네가 길들인 것에 책임을 지라는 말은 관계의 대가를 정확히 말한 문장이다.'
+      ],
+      recommendFor: '관계와 일을 도달과 숫자로만 재고 있다는 생각이 들 때. 그리고 아이에게 읽어줄 책을 고르는 어른에게.',
+      criticComment: '백여 쪽짜리 동화가 억 부 단위로 팔린 이유는 위로가 아니라 정확성이다. 생텍쥐페리는 길들인다는 동사를 하나 만들어 사랑이 감정이 아니라 시간의 지출임을 정의했다. 광고를 만드는 사람에게 이 책은 미디어 플랜 교과서이기도 하다 — 브랜드가 소비자에게 길들여지는 데도 같은 시간과 반복이 필요하고, 그 시간을 건너뛴 관계에는 숫자만 남는다. 황현산의 번역은 그 문장의 온도를 지키는 데 성공했다.',
+      rankNote: '1943년 뉴욕 초판 · 160여 개 언어로 번역된, 가장 많이 읽힌 책 중 하나'
+    },
+    {
+      id: 'b-demian', title: '데미안', author: '헤르만 헤세', translator: '전영애', publisher: '민음사 세계문학전집 044',
+      originalTitle: 'Demian (1919)', group: '세계 명작', category: '인문·철학', year: 1919,
+      readTime: '요약 4분', addedAt: '2026-12-18',
+      oneLiner: '알을 깨고 나오려는 새에게 신은 알을 깨는 고통을 허락한다 — 성장은 착해지는 일이 아니라 자신이 되는 일.',
+      summary: '신학교 기숙사의 소년 싱클레어는 밝은 집 안의 세계와 어두운 거리의 세계 사이에서 자란다. 데미안이라는 전학생이 카인의 표식을 다르게 읽어 주는 순간, 싱클레어의 세계는 두 개로 갈라진다. 착한 아이가 되라는 요구와 자기 안의 어둠을 인정하려는 욕망 사이에서 그는 계속 병이 나고, 계속 자란다.\n\n이 소설의 사건은 대부분 내면에서 일어난다. 어머니 에바 부인, 아브락사스라는 신, 새가 알을 깨는 꿈 — 헤세는 상징으로 이야기를 짓는다. 아브락사스는 선과 악을 함께 포함하는 신이다. 도덕의 이분법을 넘어 자기 안의 어둠까지 자기 것으로 받아들이는 것, 그것이 이 책이 말하는 성장이다.\n\n제1차 세계대전 직전의 유럽과 전쟁의 폐허가 배경에 깔린다. 개인의 내면 붕괴와 문명의 붕괴가 같은 리듬으로 진행되고, 결말에서 데미안은 사라진다. 스승이 사라진 것이 아니라 내면화된 것이다. 헤세에게 성장은 누군가를 따라가는 일이 아니라, 그 사람이 남긴 질문을 자기 것으로 만드는 일이다.',
+      keyInsights: [
+        '선한 세계만 인정하는 교육은 그림자를 억압하고, 억압된 것은 더 강하게 돌아온다. 자기 안의 어둠을 인정하는 것이 통합의 시작이다.',
+        '카인의 표식은 타인이 붙인 낙인이 아니라 스스로 감당하는 개성이다. 남의 시선으로 규정되는 순간 개성은 저주가 된다.',
+        '스승은 완성된 사람이 아니라 질문을 남기는 사람이다. 데미안이 사라지는 결말은 성장이 의존의 완성이 아니라 의존의 해체임을 보여준다.'
+      ],
+      recommendFor: '규격에 맞춰 좋은 사람이 되려다 지친 사람. 조직 안에서 자기 목소리를 잃었다고 느끼는 사람에게 지금 다시 유효한 책.',
+      criticComment: '데미안은 성장소설의 형식을 빌린 자기 분석 보고서다. 헤세는 데미안을 완성된 스승으로 두지 않고 싱클레어의 투사로 남긴다 — 마지막에 그가 사라지는 것은 내면화되었기 때문이다. 이 책이 지금 다시 팔리는 이유는 자기계발이 아니라 자기화를 말하기 때문이다. 다만 아브락사스 같은 상징은 해설보다 체험으로 읽어야 제값을 한다.',
+      rankNote: '1919년 출간 · 헤세가 자기 분석을 소설로 옮긴 작품, 융 심리학의 영향'
+    },
+    {
+      id: 'b-gatsby', title: '위대한 개츠비', author: 'F. 스콧 피츠제럴드', translator: '김욱동', publisher: '민음사 세계문학전집 075',
+      originalTitle: 'The Great Gatsby (1925)', group: '세계 명작', category: '소설·문학', year: 1925,
+      readTime: '요약 4분', addedAt: '2026-12-18',
+      oneLiner: '매주 열리는 화려한 파티는 한 남자가 오 년 전 연인에게 보내는 신호였다 — 사랑도 자본처럼 축적되고 파산한다.',
+      summary: '닉 캐러웨이가 롱아일랜드 웨스트에그로 이사 오면서 이야기가 시작된다. 이웃집 개츠비는 매주 파티를 열고, 그 파티에 정작 자신은 거의 모습을 드러내지 않는다. 파티의 목적은 사람을 모으는 것이 아니라, 강 건너에 사는 데이지에게 불빛을 보내는 것이다. 소비는 여기서 커뮤니케이션이고, 초대장은 메시지다.\n\n개츠비와 데이지의 재회, 톰의 불륜, 미르틀의 죽음, 그리고 개츠비의 죽음. 장례식에 아무도 오지 않는다는 사실이 이 소설의 결론이다. 그는 파티의 주인이었지만 관계의 주인은 아니었다. 옛 돈과 새 돈의 차이 — 태생적으로 몸에 밴 세련됨은 돈으로 살 수 없다는 것 — 이 계급의 벽을 만든다.\n\n마지막 문장은 조류를 거슬러 배를 젓는 우리 모두에 대한 것이다. 개츠비가 위대한 이유는 꿈을 이뤄서가 아니라, 꿈이 이미 지나갔다는 것을 알면서도 초록 불빛을 향해 손을 뻗었기 때문이다. 피츠제럴드는 그 손짓의 아름다움과 비용을 동시에 보여준다.',
+      keyInsights: [
+        '소비는 대개 커뮤니케이션이다. 무엇을 사는가보다 누구에게 보내는 신호인가가 그 소비의 의미를 결정한다.',
+        '계급은 돈으로 사라지지 않는다. 살 수 없는 것 — 억양, 태도, 오래된 관계 — 을 통해 재생산된다.',
+        '우리가 사랑하는 것은 사람이 아니라 그 사람과 함께였던 시간인 경우가 많다. 꿈은 미래가 아니라 재구성된 과거다.'
+      ],
+      recommendFor: '브랜드가 만드는 꿈의 구조를 이해하려는 사람. 화려한 성공담 뒤의 비용이 궁금한 사람.',
+      criticComment: '피츠제럴드는 이백 쪽 안에 미국의 계급, 사랑, 소비, 환상을 전부 넣었다. 핵심은 개츠비가 위대하다는 것이 아니라, 그를 위대하다고 믿게 만든 시스템이 무엇인지다. 초록 불빛은 광고의 원형이다 — 닿지 않는 것을 향해 손을 뻗게 만드는 것. 브랜드가 파는 것이 제품이 아니라 그 손 뻗는 자세라는 사실을 이 소설보다 잘 보여준 책은 없다.',
+      rankNote: '1925년 초판 · 재즈 시대의 환상과 계급을 이백 쪽에 담은 미국 소설의 정전'
+    },
+    {
+      id: 'b-kaho', title: '가호', author: '무라카미 하루키', translator: '홍은주', publisher: '문학동네',
+      originalTitle: '夏帆 (신초샤, 2026)', group: '베스트셀러', category: '소설·문학', year: 2026,
+      readTime: '요약 4분', addedAt: '2026-12-18',
+      oneLiner: '스물여섯 그림책 작가의 평범한 일상에 개미핥기 부부와 재규어가 들어온다 — 하루키가 처음으로 여성에게 이야기의 주권을 넘긴 소설.',
+      summary: '가호는 스물여섯 살 그림책 작가다. 무례한 소개팅 상대를 만난 뒤, 도쿄 외곽 무사시사카이의 마을로 이사한다. 그곳에서 예의 바른 개미핥기 부부, 포악한 재규어, 교활한 흰개미 여왕 같은 이계의 존재들이 일상의 틈으로 들어온다. 현실의 질서가 조금씩 어긋나고, 가호는 자기 가족에게 닥친 위기를 해결할 유일한 사람이 된다.\n\n하루키의 열여섯 번째 장편이자, 여성을 단독 주인공으로 내세운 첫 소설이다. 그가 오래 다뤄 온 두 개의 달, 분리된 그림자, 메타포가 살아 움직이는 세계가 이번에는 여성의 주체를 통과하며 새로 읽힌다. 가호는 누군가의 시선으로 설명되는 여성이 아니라, 스스로 이야기를 발명하는 작가다. 그림책을 만드는 일과 이계의 사건을 푸는 일이 같은 구조로 겹친다.\n\n작가는 긴 투병 이후 새로운 마음으로 이 이야기를 썼고, 성장과 회복의 소설이라고 말했다. 몽환은 줄고 모험은 늘었다는 평이 많다. 경쾌해진 하루키가 오히려 오래된 질문 — 좋은 이야기란 무엇인가 — 을 정면으로 다룬다.',
+      keyInsights: [
+        '이야기를 만드는 능력은 현실을 견디는 기술이다. 가호가 그림책을 쓰는 일과 이계의 문제를 푸는 일은 같은 방식으로 진행된다.',
+        '성장은 세계를 바꾸는 것이 아니라 세계를 읽는 방식을 바꾸는 것이다. 이계의 존재들은 현실의 다른 문법을 보여주는 장치다.',
+        '주인공이 자기 이야기의 저자가 되는 순간, 서사의 주권이 바뀐다. 하루키가 여성 주인공에게 준 것은 목소리가 아니라 집필권이다.'
+      ],
+      recommendFor: '하루키를 오래 읽었지만 최근작에서 멀어진 독자. 그리고 처음 하루키를 만나려는 사람 — 작가 스스로 가장 쉽고 재미있는 소설이라고 말한 작품이다.',
+      criticComment: '팔 주 연속 종합 1위라는 숫자보다 중요한 것은 이 소설이 하루키의 오래된 문제를 어떻게 처리했는가다. 그의 초기작에서 여성은 대개 남성 화자의 상실을 매개하는 존재였다. 가호는 상실의 매개가 아니라 발명의 주체다. 몽환적 분위기를 줄이고 모험의 리듬을 택한 것은 타협이 아니라 선택으로 읽힌다 — 노년의 작가가 자기 문법을 가장 단순한 형태로 다시 시험한 기록이다.',
+      rankNote: '교보문고 2026년 12월 2주차 종합 1위, 8주 연속 1위 (12.10~16 집계)'
+    },
+    {
+      id: 'b-goethe', title: '괴테는 모든 것을 말했다', author: '스즈키 유이', translator: '이지수', publisher: '리프',
+      originalTitle: 'ゲーテはすべてを言った (2024)', group: '베스트셀러', category: '소설·문학', year: 2025,
+      readTime: '요약 3분', addedAt: '2026-12-18',
+      oneLiner: '홍차 티백에 인쇄된 출처 불명의 괴테 명언 — 인용과 진실, 언어와 믿음의 경계를 묻는 이백 쪽.',
+      summary: '평생 괴테를 연구해 온 독문학자 히로바 도이치는 결혼 25주년 기념 식사 중, 홍차 티백 꼬리표에서 낯선 문장을 발견한다. Love does not confuse everything, but mixes. 괴테의 이름이 붙어 있지만, 그 문장이 괴테의 것이라는 증거는 어디에도 없다. 그는 출처를 찾기 시작한다.\n\n탐색은 곧 집착이 된다. 여러 판본의 전집을 뒤지고, 동료에게 묻고, 스스로에게 묻는다. 출처를 찾을 수 없는 문장은 거짓인가, 아니면 새로운 진실인가. 평생의 전문성이 한 문장 앞에서 흔들릴 때 사람이 붙드는 것은 사실인지, 믿고 싶은 것인지. 소설은 이 질문을 지적 미스터리의 형식으로 밀고 간다.\n\n2001년생 작가가 서른 날 만에 완성한 첫 장편으로, 제172회 아쿠타가와상을 받았다. 2000년대생 최초 수상이다. 짧은 책이지만 인용과 창작, 언어와 신뢰의 경계를 끝까지 파고들어, AI가 문장을 대신 쓰는 시대에 가장 시의적인 질문을 남긴다.',
+      keyInsights: [
+        '인용은 권위를 빌리는 기술이지만, 출처를 잃는 순간 진실의 문제가 아니라 믿음의 문제가 된다.',
+        '평생의 전문성이 한 문장 앞에서 흔들릴 때, 우리는 사실을 찾는가 아니면 믿고 싶은 것을 찾는가.',
+        '누가 말했는가와 무엇이 옳은가가 분리되는 시대에, 문장의 힘은 어디에서 오는가.'
+      ],
+      recommendFor: 'AI가 만든 문장을 인용하며 일하는 사람. 출처와 권위가 흔들리는 시대에 믿을 만한 문장이란 무엇인지 궁금한 사람.',
+      criticComment: '스물세 살이 서른 날에 쓴 소설이 아쿠타가와상을 받았다는 사실 자체가 이 소설의 주제와 겹친다 — 젊은 목소리가 권위의 언어를 다룰 자격이 있는가. 신형철 평론가가 말한 것처럼, 읽고 쓰는 인간적 권리를 AI에 아웃소싱하는 시대에 앎과 삶의 관계를 묻는 소설로 읽힌다. 형식은 지적 미스터리지만 결말은 탐정물이 아니라 신앙 고백에 가깝다. 이 비대칭이 이 책의 매력이자 한계다.',
+      rankNote: '교보문고 2026년 상반기 종합 2위 · 제172회 아쿠타가와상 수상작'
+    },
+    {
+      id: 'b-grapefruit', title: '자몽살구클럽', author: '한로로', translator: '', publisher: '어센틴',
+      originalTitle: '', group: '베스트셀러', category: '소설·문학', year: 2025,
+      readTime: '요약 3분', addedAt: '2026-12-18',
+      oneLiner: '살구 싶다는 말장난 하나에 이 시대 아이들의 생존 신고가 담긴다 — 싱어송라이터의 첫 소설.',
+      summary: '죽고 싶은 네 아이 — 소하, 태수, 유민, 보현 — 가 비밀 클럽 자몽살구클럽에서 만난다. 각자의 사정으로 벼랑 끝에 몰린 아이들이 서로를 살리기로 하면서, 소설은 네 개의 시점을 연작처럼 이어 붙인다. 사건은 크지 않다. 대신 아이들이 견디는 방식이 아주 구체적으로 그려진다.\n\n이 책의 방법은 언어유희다. 살구 싶다는 말은 살고 싶다는 말의 틈이고, 그 틈에 이 시대 아이들의 감정이 접혀 있다. 말로 다 하지 못하는 것을 단어의 형태로 옮기는 방식은 가사의 문법과 같다. 같은 제목의 EP와 세계관을 공유하며, 소설과 음반이 서로의 각주가 된다.\n\n아이들을 내모는 것은 개인의 나쁜 어른만이 아니라 구조다. 소설은 고발보다 목격을 택하고, 연대를 해결이 아니라 함께 버티기로 그린다. 클럽은 치료가 아니라 생존 장치다. 199쪽의 얇은 책이 2026년 상반기 오프라인 서점 1위에 오른 것은 문학적 완성도보다 정확한 타이밍의 힘이 크다.',
+      keyInsights: [
+        '살구 싶다는 언어유희가 이 책의 방법이다. 말이 부족한 감정을 단어의 틈으로 옮기는 일, 그것이 문학이 하는 일이다.',
+        '아이들을 내모는 것은 개인의 악의가 아니라 구조다. 그래서 소설은 심판보다 목격을 택한다.',
+        '연대는 해결이 아니라 함께 버티기다. 클럽은 치료실이 아니라 생존 장치로 기능한다.'
+      ],
+      recommendFor: '요즘 청소년과 청년의 언어를 이해하고 싶은 어른. 좋은 노래의 가사가 어떻게 소설이 되는지 궁금한 사람.',
+      criticComment: '음악과 소설을 동시에 내는 시도는 대개 홍보로 끝나지만, 이 책은 살구 싶다는 한 단어를 작품 전체의 문법으로 삼아 성공한다. 2030 독자가 구매의 육십 퍼센트를 차지했다는 통계는 이 책이 세대의 언어로 쓰였다는 뜻이다. 다만 고발의 시선이 인물보다 앞서는 대목, 인물이 교훈의 예시로 쓰이는 순간은 아쉽다. 그래도 이 책이 증명한 것은 분명하다 — 지금 문학의 경쟁력은 완성도가 아니라 정확한 타이밍과 정확한 언어다.',
+      rankNote: '교보문고 2026년 상반기 종합 3위 · 오프라인 종합 1위'
+    },
+    {
+      id: 'b-seoneul', title: '서늘한 대화', author: '정재승', translator: '', publisher: '어크로스',
+      originalTitle: '인공지능이 인간의 자리에 들어온 뒤, 우리에게 남겨진 질문들', group: '베스트셀러', category: '사회·트렌드', year: 2026,
+      readTime: '요약 5분', addedAt: '2026-12-18',
+      oneLiner: 'AI가 사랑해라고 말할 때 우리는 무엇을 믿는가 — 뇌과학자가 마흔 개의 대화로 남긴 AI 시대의 질문들.',
+      summary: '정재승이 열두 발자국 이후 팔 년 만에 내놓은 책이다. CES 전시장, 강연장, 연구실, 인공지능 대화창, 침실을 오가며 노벨상 수상자, 학부모, 교사, 예술가, 기업가, 수도승과 나눈 마흔 개의 대화가 실린다. 이세돌과는 일자리를, 카너먼과는 경험하는 자아와 기억하는 자아를 이야기한다.\n\n책의 축은 네 부분이다. 아이에게 무엇을 가르칠 것인가, 내 직업은 무사한가, 편리하게 오래 살면 정말 행복한가, 그리고 그 중심에 무엇이 놓여야 하는가. 저자가 말하는 서늘함은 두려움에 얼어붙지도 낙관에 취하지도 않은 마음의 온도다. AI가 제안하는 선택지를 그대로 받아들이지 않고, 우리가 중요하게 여기는 가치로 기술의 쓰임을 결정하라는 요청이다.\n\n가장 불편한 대목은 기술 비판이 아니라 자기 관찰이다. 기계가 우리 마음을 빼앗을지 모른다기보다, 우리가 외로움에 지쳐 마음의 빈자리를 기꺼이 내어줄지도 모른다는 진단. 대체 불가능한 인재는 정답을 내놓는 사람이 아니라 더 큰 우리를 만드는 사람이라는 결론도 그래서 설득력이 있다.',
+      keyInsights: [
+        'AI 시대의 대체 불가능한 인재는 정답을 내놓는 사람이 아니라, 함께 일할 수 없던 사람들 사이에 공동의 목적을 세우는 사람이다.',
+        '편리함의 청구서는 나중에 온다. CES 분실물 센터에 접수된 제2의 아이폰은 그 청구서가 어떤 모습으로 도착하는지 보여주는 장면이다.',
+        '기술이 감정의 영역에 들어올 때 윤리는 취향이 아니라 설계의 문제가 된다. 로봇과의 관계도 외도인가라는 질문은 농담이 아니라 제도 설계의 질문이다.'
+      ],
+      recommendFor: 'AI를 이미 업무에 쓰고 있지만 방향을 어디에 둘지 모르는 사람. 아이에게 무엇을 가르칠지 고민하는 부모와 교사.',
+      criticComment: 'AI 책은 대개 두 진영으로 갈린다. 파멸론과 낙관론. 정재승은 그 사이의 세 번째 온도를 서늘함이라 부르고, 그 온도를 유지하는 방법을 대화 형식으로 보여준다. 특히 다정함도 구독하라는 장은 이 시대 가장 불편한 문장이다. 다만 대화의 폭이 넓은 만큼 한 주제를 끝까지 밀어붙이는 대목은 적다 — 이 책의 값은 결론보다 질문의 목록에 있다.',
+      rankNote: '교보문고 2026년 12월 2주차 종합 2위 (12.10~16 집계)'
+    },
+    {
+      id: 'b-money', title: '돈의 방정식', author: '모건 하우절', translator: '박영준', publisher: '서삼독',
+      originalTitle: 'The Art of Spending Money (2026)', group: '베스트셀러', category: '경제·자기계발', year: 2026,
+      readTime: '요약 4분', addedAt: '2026-12-18',
+      oneLiner: '부 = 가진 것 − 원하는 것. 결국 돈을 다루는 능력은 엑셀이 아니라 자기 인식이다.',
+      summary: '돈의 심리학과 불변의 법칙을 쓴 모건 하우절이 이번에는 쓰는 일을 다룬다. 부 = 가진 것 − 원하는 것이라는 방정식에서 그가 주목하는 것은 가진 것이 아니라 원하는 쪽이다. 무엇을 원하는지 모르면 무엇을 사도 부족하고, 원하는 것을 줄이는 능력이 곧 자유의 크기가 된다.\n\n스물한 개의 이야기가 이 논지를 받친다. 가장 저렴한 호텔방을 예약한 석유왕 록펠러, 자녀와 돈의 관계에 대한 찰리 멍거의 조언, 결승점을 앞두고 사라진 요트 경주 선수, 서서히 몰락한 밴더빌트 가문, 수백억을 벌고도 파산하는 운동선수들. 사례들은 대개 수익률이 아니라 습관과 비교에서 무너진다.\n\n핵심은 돈을 버는 기술이 아니라 다루는 기술이다. 독립이 없는 부는 또 다른 형태의 빈곤이라는 문장이 이 책의 중심이다. 지출은 지위의 표시가 아니라 자기 인식의 결과이고, 지속적인 만족은 순간적인 행복과 다른 방식으로 설계된다.',
+      keyInsights: [
+        '부는 소유의 크기가 아니라 자유의 크기다. 독립이 없는 부는 또 다른 형태의 빈곤이다.',
+        '지출은 지위의 표시가 아니라 자기 인식의 결과다. 무엇을 원하는지 모르면 무엇을 사도 부족하다.',
+        '부의 몰락은 대개 수익률이 아니라 소비 습관과 비교에서 온다. 남과 비교하는 습관이 가장 비싼 지출이다.'
+      ],
+      recommendFor: '소득은 늘었는데 저축은 그대로인 사람. 돈의 심리학을 읽고 그래서 어떻게 써야 하는가가 남은 사람.',
+      criticComment: '하우절의 강점은 데이터가 아니라 일화 선택이다. 같은 이야기를 쓰는 다른 책들은 교훈을 서두르는데, 그는 사례의 아이러니를 끝까지 밀어 독자가 스스로 결론에 도달하게 한다. 돈의 방정식이라는 제목은 오해를 부른다 — 방정식처럼 풀리는 책이 아니라, 변수인 원하는 것을 스스로 정해야 하는 책이다. 자기계발서 서가에서 이 책이 유효한 이유는 결론이 아니라 질문의 각도다.',
+      rankNote: '교보문고 2026년 상반기 종합 8위'
+    },
+    {
+      id: 'b-seneca', title: '세네카, 오늘을 빼앗기고 있는 당신에게', author: '루키우스 안나이우스 세네카', translator: '하와이 대저택 편역', publisher: '논픽션',
+      originalTitle: '대화편 다섯 편에서 선별한 55편', group: '베스트셀러', category: '인문·철학', year: 2026,
+      readTime: '요약 3분', addedAt: '2026-12-18',
+      oneLiner: '삶은 짧지 않다. 우리가 짧게 만들 뿐이다 — 이천 년 전 로마에서 가장 바쁜 사람이 쓴 시간의 철학.',
+      summary: '세네카는 네로의 스승이자 제국의 실권자였다. 서재에서 시간을 사색한 사람이 아니라, 원로원에서 연설하고 법안을 만들고 외교를 조율하면서 매일 시간에 짓눌린 사람이다. 그래서 그의 문장에는 관념이 아니라 체험이 들어 있다. 이 책은 그의 대화편 다섯 편에서 핵심을 골라 쉰다섯 개의 짧은 글로 재구성했다.\n\n1부는 시간을 도둑맞는 구조, 2부는 마음의 평정, 3부는 멈춤의 가치, 4부는 군중을 따르지 않는 행복, 5부는 고난이 단련하는 삶을 다룬다. 각 편이 독립적으로 완결되어 아무 페이지나 펼쳐 읽어도 된다. 곡식은 줄면 알아차리면서 시간이 새는 것은 아무도 걱정하지 않는다는 진단은 이천 년이 지나도 한 글자 고칠 필요가 없다.\n\n세네카의 주장은 생산성 향상이 아니다. 남에게 팔린 시간을 되찾으라는 것, 시간을 되찾는 일이 곧 자기 자신을 되찾는 일이라는 것이다. 바쁜 사람은 사는 법을 모른다는 문장은 오늘의 초과근무와 구독 경제 담론에 그대로 꽂힌다.',
+      keyInsights: [
+        '시간은 곡식과 달리 줄어도 아무도 불안해하지 않는 유일한 자원이다. 그래서 가장 쉽게 도난당한다.',
+        '나중에라는 말이 삶을 삼킨다. 미루기는 오늘이 아니라 미래를 빌려 쓰는 일이다.',
+        '가장 많이 밟힌 길이 가장 위험하다. 군중은 진리의 가장 나쁜 해석자다.'
+      ],
+      recommendFor: '할 일은 많은데 하루가 통째로 사라진 느낌으로 잠드는 사람. 자기계발서의 속도에 지친 사람.',
+      criticComment: '세네카를 자기계발서로 파는 일은 흔하지만, 이 편역본은 바쁜 사람을 타깃으로 삼아 원문의 급진성을 살린다. 세네카가 요구하는 것은 더 효율적인 하루가 아니라 남에게 팔린 시간의 회수다. 쉰다섯 편 발췌라 논리의 흐름보다 문장의 날카로움으로 읽는 책이고, 그래서 한 편을 읽고 멈추는 방식이 이 책의 설계와 맞는다. 자기계발 서가에서 가장 오래된 반(反)자기계발서다.',
+      rankNote: '교보문고 2026년 12월 2주차 종합 6위 (12.10~16 집계)'
+    }
+  ];
 
   var SEED = [
     {
@@ -1058,6 +1683,14 @@
   var memoTimer = null;
   var toastTimer = null;
   var playerOrder = [];
+
+  var bookState = { books: [], bookmarks: {}, notes: {}, read: {}, dropped: {}, mode: 'ads' };
+  var bookView = { q: '', group: '전체', category: '전체', bookmarkOnly: false, unseenOnly: false, sort: 'added-desc' };
+  var bookCurrent = null;
+  var bookOrder = [];
+  var bookNoteTimer = null;
+  var lastBookFocus = null;
+  var booksReady = false;
 
   /* ---------- dates ---------- */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -1255,6 +1888,8 @@
     $('#statBm').textContent = c.bm;
     var chip = $('#unseenChipCount');
     if (chip) chip.textContent = c.unseen;
+    var mn = $('#modeAdsN');
+    if (mn) mn.textContent = c.total;
   }
 
   function renderTabs() {
@@ -1744,7 +2379,7 @@
   function showPlayer(it, focusClose) {
     current = it;
     var idx = playerOrder.indexOf(it.id);
-    $('#playerLabel').textContent = 'AD.LAB · ' + (idx >= 0 ? pad2(idx + 1) + ' / ' + pad2(playerOrder.length) : 'PLAYER') + ' · ' + it.brand;
+    $('#playerLabel').textContent = 'AnD.lab · ' + (idx >= 0 ? pad2(idx + 1) + ' / ' + pad2(playerOrder.length) : 'PLAYER') + ' · ' + it.brand;
 
     $('#mTitle').textContent = it.title;
     $('#mBrand').textContent = it.brand;
@@ -1908,7 +2543,7 @@
   /* ---------- export / import ---------- */
   function exportJson() {
     var payload = {
-      app: 'brand-ad-archive',
+      app: 'andlab',
       version: 2,
       exportedAt: new Date().toISOString(),
       items: state.items,
@@ -1916,7 +2551,7 @@
       memos: state.memos,
       watched: state.watched
     };
-    var name = 'adlab-archive-' + new Date().toISOString().slice(0, 10) + '.json';
+    var name = 'andlab-archive-' + new Date().toISOString().slice(0, 10) + '.json';
     try {
       var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
@@ -2150,11 +2785,11 @@
         stepPlayer(e.key === 'ArrowRight' ? 1 : -1);
         return;
       }
-      if (e.key === '/' && !typing && $('#modal').hidden && $('#addModal').hidden) {
+      if (e.key === '/' && !typing && $('#modal').hidden && $('#addModal').hidden && bookState.mode === 'ads') {
         e.preventDefault();
         $('#search').focus();
       }
-      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'n' || e.key === 'N') && !typing && $('#modal').hidden && $('#addModal').hidden) {
+      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'n' || e.key === 'N') && !typing && $('#modal').hidden && $('#addModal').hidden && bookState.mode === 'ads') {
         e.preventDefault();
         openAdd();
       }
@@ -2182,14 +2817,760 @@
     });
   }
 
+  /* ============================================================
+     Vol. 02 — books: storage
+     ============================================================ */
+  function copyBook(b) {
+    var o = {};
+    Object.keys(b).forEach(function (k) { o[k] = b[k]; });
+    o.keyInsights = (b.keyInsights || []).slice();
+    return o;
+  }
+  function cloneBooks() {
+    return BOOK_SEED.map(function (b) { return copyBook(b); });
+  }
+  /* 새로 담은 책을 이미 저장된 서가에도 누적한다(사용자가 직접 지운 책은 되살리지 않는다). */
+  function syncBookSeed() {
+    var present = {}, added = 0;
+    bookState.books.forEach(function (b) { if (b && b.id) present[b.id] = true; });
+    BOOK_SEED.forEach(function (s) {
+      if (!present[s.id] && !bookState.dropped[s.id]) { bookState.books.push(copyBook(s)); added++; }
+    });
+    if (added) saveBooks();
+    return added;
+  }
+  function cleanBook(raw, fallbackDate) {
+    if (!raw || typeof raw !== 'object') return null;
+    var id = String(raw.id || '').trim();
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9-]{1,60}$/.test(id)) return null;
+    var title = String(raw.title || '').trim();
+    if (!title) return null;
+    var y = parseInt(raw.year, 10);
+    if (!isFinite(y) || y < 1000 || y > 2100) y = CURRENT_YEAR;
+    var insights = Array.isArray(raw.keyInsights)
+      ? raw.keyInsights.filter(function (s) { return typeof s === 'string' && s.trim(); }).slice(0, 5)
+      : [];
+    return {
+      id: id,
+      title: title,
+      author: String(raw.author || '').trim() || '미상',
+      translator: String(raw.translator || '').trim(),
+      publisher: String(raw.publisher || '').trim(),
+      originalTitle: String(raw.originalTitle || '').trim(),
+      group: BOOK_GROUPS.indexOf(raw.group) >= 0 ? raw.group : '세계 명작',
+      category: BOOK_CATEGORIES.indexOf(raw.category) >= 0 ? raw.category : '소설·문학',
+      year: y,
+      readTime: String(raw.readTime || '').trim() || '요약 3분',
+      addedAt: validISO(raw.addedAt) ? raw.addedAt : (fallbackDate || todayISO()),
+      oneLiner: String(raw.oneLiner || '').trim(),
+      summary: String(raw.summary || '').trim(),
+      keyInsights: insights,
+      recommendFor: String(raw.recommendFor || '').trim(),
+      criticComment: String(raw.criticComment || '').trim(),
+      rankNote: String(raw.rankNote || '').trim()
+    };
+  }
+  function saveBooks() {
+    if (!storageOk) return;
+    try {
+      localStorage.setItem(BOOK_KEY, JSON.stringify({
+        version: 1,
+        books: bookState.books,
+        bookmarks: bookState.bookmarks,
+        notes: bookState.notes,
+        read: bookState.read,
+        dropped: bookState.dropped,
+        mode: bookState.mode
+      }));
+    } catch (e) {
+      storageOk = false;
+      var warn = $('#storeState');
+      if (warn) warn.hidden = false;
+    }
+  }
+  function loadBooks() {
+    var raw = null;
+    try { raw = localStorage.getItem(BOOK_KEY); } catch (e) { storageOk = false; }
+    var parsed = null;
+    if (raw) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    if (parsed && Array.isArray(parsed.books) && parsed.books.length) {
+      bookState.books = parsed.books.map(function (r) { return cleanBook(r, '2026-12-18'); }).filter(Boolean);
+      bookState.bookmarks = (parsed.bookmarks && typeof parsed.bookmarks === 'object') ? parsed.bookmarks : {};
+      bookState.notes = (parsed.notes && typeof parsed.notes === 'object') ? parsed.notes : {};
+      bookState.read = (parsed.read && typeof parsed.read === 'object') ? parsed.read : {};
+      bookState.dropped = (parsed.dropped && typeof parsed.dropped === 'object') ? parsed.dropped : {};
+      bookState.mode = parsed.mode === 'books' ? 'books' : 'ads';
+    }
+    if (!bookState.books.length) bookState.books = cloneBooks();
+    syncBookSeed();
+    booksReady = true;
+  }
+
+  /* ---------- books: helpers ---------- */
+  function findBookIndex(id) {
+    for (var i = 0; i < bookState.books.length; i++) {
+      if (bookState.books[i].id === id) return i;
+    }
+    return -1;
+  }
+  function bookById(id) {
+    var i = findBookIndex(id);
+    return i < 0 ? null : bookState.books[i];
+  }
+  function bookNo(b) {
+    for (var i = 0; i < BOOK_SEED.length; i++) {
+      if (BOOK_SEED[i].id === b.id) return i + 1;
+    }
+    var j = findBookIndex(b.id);
+    return j < 0 ? 1 : j + 1;
+  }
+  function authorLine(b) {
+    var bits = [b.author];
+    if (b.translator) bits.push(b.translator.indexOf('편역') >= 0 ? b.translator : b.translator + ' 옮김');
+    return bits.join(' · ');
+  }
+  function bookCounts() {
+    var classic = 0, best = 0, unseen = 0;
+    bookState.books.forEach(function (b) {
+      if (b.group === '베스트셀러') best++; else classic++;
+      if (!bookState.read[b.id]) unseen++;
+    });
+    var bm = Object.keys(bookState.bookmarks).filter(function (k) { return bookState.bookmarks[k]; }).length;
+    return { total: bookState.books.length, classic: classic, best: best, unseen: unseen, bm: bm };
+  }
+  function isNewBook(b) {
+    if (bookState.read[b.id]) return false;
+    var diff = dayDiff(b.addedAt);
+    return diff >= 0 && diff < NEW_DAYS;
+  }
+  function matchesBook(b) {
+    if (bookView.group !== '전체' && b.group !== bookView.group) return false;
+    if (bookView.category !== '전체' && b.category !== bookView.category) return false;
+    if (bookView.bookmarkOnly && !bookState.bookmarks[b.id]) return false;
+    if (bookView.unseenOnly && bookState.read[b.id]) return false;
+    if (bookView.q) {
+      var hay = (b.title + ' ' + b.author + ' ' + b.translator + ' ' + b.publisher + ' ' + b.group + ' ' +
+        b.category + ' ' + b.year + ' ' + b.oneLiner + ' ' + b.summary + ' ' + b.criticComment + ' ' + b.recommendFor).toLowerCase();
+      if (hay.indexOf(bookView.q) === -1) return false;
+    }
+    return true;
+  }
+  function sortedBooks() {
+    var list = bookState.books.filter(matchesBook);
+    if (bookView.sort === 'added-asc') {
+      list.sort(function (a, b) { return dateCmp(a, b) || (bookNo(a) - bookNo(b)); });
+    } else if (bookView.sort === 'title') {
+      list.sort(function (a, b) { return a.title.localeCompare(b.title, 'ko'); });
+    } else {
+      list.sort(function (a, b) { return dateCmp(b, a) || (bookNo(a) - bookNo(b)); });
+    }
+    return list;
+  }
+
+  /* ---------- books: rendering ---------- */
+  function renderBookStats() {
+    var c = bookCounts();
+    var set = function (sel, val) { var el = $(sel); if (el) el.textContent = val; };
+    set('#bstatTotal', c.total);
+    set('#bstatClassic', c.classic);
+    set('#bstatBest', c.best);
+    set('#bstatUnseen', c.unseen);
+    set('#bstatBm', c.bm);
+    set('#bookUnseenChipCount', c.unseen);
+    set('#modeBooksN', c.total);
+    set('#modeAdsN', state.items.length);
+  }
+
+  function renderBookTabs() {
+    var bar = $('#bookCatBar');
+    if (!bar) return;
+    bar.innerHTML = '';
+    var mk = function (label, cat, n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (bookView.category === cat ? ' is-active' : '');
+      b.setAttribute('aria-pressed', bookView.category === cat ? 'true' : 'false');
+      b.textContent = label;
+      if (n !== null) {
+        var s = document.createElement('span');
+        s.className = 'tab__n';
+        s.textContent = String(n);
+        b.appendChild(s);
+      }
+      b.addEventListener('click', function () {
+        bookView.category = cat;
+        renderBookTabs();
+        renderBookGrid();
+      });
+      bar.appendChild(b);
+    };
+    mk('전체', '전체', null);
+    BOOK_CATEGORIES.forEach(function (cat) {
+      var n = bookState.books.filter(function (b) { return b.category === cat; }).length;
+      if (!n) return;
+      mk(cat, cat, n);
+    });
+  }
+
+  function renderBookChips() {
+    var box = $('#bookChips');
+    if (!box) return;
+    box.innerHTML = '';
+    BOOK_LINKS.forEach(function (d) {
+      var a = document.createElement('a');
+      a.className = 'chip';
+      a.href = d.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>';
+      a.appendChild(document.createTextNode(d.label));
+      box.appendChild(a);
+    });
+  }
+
+  function bookEl(b) {
+    var card = document.createElement('article');
+    card.className = 'book';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('data-id', b.id);
+    card.setAttribute('aria-label', b.title + ' · ' + b.author + ' 요약 열기');
+    card.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      openBook(b.id);
+    });
+    card.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') && e.target === card) {
+        e.preventDefault();
+        openBook(b.id);
+      }
+    });
+
+    var bm = document.createElement('button');
+    bm.type = 'button';
+    bm.className = 'book__save';
+    var on = !!bookState.bookmarks[b.id];
+    bm.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bm.setAttribute('aria-label', on ? '북마크 해제' : '북마크 추가');
+    bm.title = on ? '북마크 해제' : '북마크';
+    bm.innerHTML = starSvg(on);
+    bm.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleBookBookmark(b.id);
+    });
+    card.appendChild(bm);
+
+    if (isNewBook(b)) {
+      var nw = document.createElement('span');
+      nw.className = 'book__new';
+      nw.innerHTML = '<i aria-hidden="true"></i>NEW';
+      card.appendChild(nw);
+    }
+
+    var cover = document.createElement('div');
+    cover.className = 'cover';
+    cover.setAttribute('data-cat', b.category);
+    cover.innerHTML = '<span class="cover__spine" aria-hidden="true"></span>';
+
+    var kicker = document.createElement('p');
+    kicker.className = 'cover__kicker';
+    var no = document.createElement('span');
+    no.textContent = 'No. ' + pad2(bookNo(b));
+    var grp = document.createElement('b');
+    grp.textContent = b.group;
+    kicker.appendChild(no);
+    kicker.appendChild(grp);
+    cover.appendChild(kicker);
+
+    var h3 = document.createElement('h3');
+    h3.className = 'cover__title';
+    h3.textContent = b.title;
+
+    var au = document.createElement('p');
+    au.className = 'cover__author';
+    au.textContent = authorLine(b);
+
+    var cmain = document.createElement('div');
+    cmain.className = 'cover__main';
+    cmain.appendChild(h3);
+    cmain.appendChild(au);
+    cover.appendChild(cmain);
+
+    var rule = document.createElement('div');
+    rule.className = 'cover__rule';
+    cover.appendChild(rule);
+
+    var cfoot = document.createElement('div');
+    cfoot.className = 'cover__foot';
+    var ccat = document.createElement('span');
+    ccat.textContent = b.category;
+    var cyr = document.createElement('em');
+    cyr.textContent = b.year;
+    cfoot.appendChild(ccat);
+    cfoot.appendChild(cyr);
+    cover.appendChild(cfoot);
+    card.appendChild(cover);
+
+    var body = document.createElement('div');
+    body.className = 'book__body';
+    var line = document.createElement('p');
+    line.className = 'book__line';
+    line.textContent = b.oneLiner || '한 줄 소개가 아직 없습니다.';
+    body.appendChild(line);
+
+    var foot = document.createElement('div');
+    foot.className = 'book__foot';
+    var tag = document.createElement('span');
+    tag.className = 'book__cat';
+    tag.setAttribute('data-cat', b.category);
+    tag.innerHTML = '<i aria-hidden="true"></i>';
+    tag.appendChild(document.createTextNode(b.category));
+    foot.appendChild(tag);
+
+    if (bookState.read[b.id]) {
+      var rd = document.createElement('span');
+      rd.className = 'book__read';
+      rd.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>읽음';
+      foot.appendChild(rd);
+    }
+    if (bookState.notes[b.id] && bookState.notes[b.id].trim()) {
+      var nt = document.createElement('span');
+      nt.className = 'book__note';
+      nt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>메모';
+      foot.appendChild(nt);
+    }
+    var tm = document.createElement('span');
+    tm.className = 'book__time';
+    tm.textContent = b.readTime;
+    foot.appendChild(tm);
+    body.appendChild(foot);
+    card.appendChild(body);
+
+    return card;
+  }
+
+  function renderBookGrid() {
+    var grid = $('#bookGallery');
+    if (!grid) return;
+    var list = sortedBooks();
+    grid.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    list.forEach(function (b) { frag.appendChild(bookEl(b)); });
+    grid.appendChild(frag);
+
+    var rc = $('#bookResultCount');
+    if (rc) rc.innerHTML = '<b>' + list.length + '</b>권';
+
+    var empty = $('#bookEmpty');
+    if (empty) {
+      if (!list.length) {
+        empty.hidden = false;
+        $('#bookEmptyTitle').textContent = bookState.books.length ? '조건에 맞는 책이 없습니다' : '서가가 비어 있습니다';
+        $('#bookEmptyText').textContent = bookState.books.length ? '검색어나 필터를 바꿔 보세요.' : '서가 기본 목록으로 되돌리면 12권이 다시 담깁니다.';
+      } else {
+        empty.hidden = true;
+      }
+    }
+    var sc = $('#bookSearchClear');
+    if (sc) sc.hidden = !bookView.q;
+    renderBookStats();
+  }
+
+  function renderBookAll() {
+    renderBookTabs();
+    renderBookChips();
+    renderBookGrid();
+  }
+
+  /* ---------- books: bookmark / read / notes ---------- */
+  function toggleBookBookmark(id) {
+    var on = !bookState.bookmarks[id];
+    if (on) bookState.bookmarks[id] = true;
+    else delete bookState.bookmarks[id];
+    saveBooks();
+    renderBookGrid();
+    if (bookCurrent && bookCurrent.id === id) syncReaderBookmark();
+    showToast(on ? '서가에 저장했습니다' : '저장을 해제했습니다');
+  }
+  function syncReaderBookmark() {
+    if (!bookCurrent) return;
+    var on = !!bookState.bookmarks[bookCurrent.id];
+    var btn = $('#rBookmark');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('#rStar').innerHTML = starSvg(on);
+    $('#rBookmarkLabel').textContent = on ? '저장됨' : '저장';
+  }
+  function syncReaderRead() {
+    if (!bookCurrent) return;
+    var on = !!bookState.read[bookCurrent.id];
+    var btn = $('#rRead');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('#rReadLabel').textContent = on ? '읽음' : '다 읽었어요';
+    btn.title = on ? '안 읽은 책으로 되돌리기' : '읽음으로 표시';
+  }
+  function markBookRead(id, on, quiet) {
+    if (on) bookState.read[id] = todayISO();
+    else delete bookState.read[id];
+    saveBooks();
+    renderBookGrid();
+    if (bookCurrent && bookCurrent.id === id) syncReaderRead();
+    if (!quiet) showToast(on ? '읽음으로 표시했습니다' : '안 읽은 책으로 되돌렸습니다');
+  }
+  function setBookNote(id, value) {
+    if (value && value.trim()) bookState.notes[id] = value;
+    else delete bookState.notes[id];
+    saveBooks();
+    var st = $('#rNoteState');
+    if (st) {
+      st.textContent = value && value.trim() ? '저장됨 · ' + timeNow() : '자동 저장';
+      st.classList.toggle('is-saved', !!(value && value.trim()));
+    }
+    renderBookGrid();
+  }
+  function flushBookNote() {
+    if (!bookCurrent) return;
+    var v = $('#rNote').value;
+    if ((bookState.notes[bookCurrent.id] || '') !== v) setBookNote(bookCurrent.id, v);
+  }
+
+  /* ---------- books: reader ---------- */
+  function openBook(id) {
+    var b = bookById(id);
+    if (!b) return;
+    bookOrder = sortedBooks().map(function (x) { return x.id; });
+    if (bookOrder.indexOf(id) < 0) bookOrder.push(id);
+    lastBookFocus = document.activeElement;
+    showBook(b, true);
+  }
+
+  function showBook(b, focusClose) {
+    bookCurrent = b;
+    var idx = bookOrder.indexOf(b.id);
+    var label = $('#readerLabel');
+    if (label) label.textContent = 'AnD.lab · DIGEST ' + (idx >= 0 ? pad2(idx + 1) + ' / ' + pad2(bookOrder.length) : '') + ' · ' + b.group;
+
+    var cover = $('#rCover');
+    if (cover) cover.setAttribute('data-cat', b.category);
+    $('#rCoverNo').textContent = 'No. ' + pad2(bookNo(b));
+    $('#rCoverGroup').textContent = b.group;
+    $('#rCoverTitle').textContent = b.title;
+    $('#rCoverAuthor').textContent = authorLine(b);
+    $('#rCoverCat').textContent = b.category;
+    $('#rCoverYear').textContent = b.year;
+
+    $('#rGroupText').textContent = b.group;
+    $('#rCatText').textContent = b.category;
+    $('#rMeta').textContent = b.year + ' · ' + b.readTime;
+    $('#rTitle').textContent = b.title;
+
+    var al = $('#rAuthor');
+    al.innerHTML = '';
+    var strong = document.createElement('b');
+    strong.textContent = b.author;
+    al.appendChild(strong);
+    var tail = [];
+    if (b.translator) tail.push(b.translator.indexOf('편역') >= 0 ? b.translator : b.translator + ' 옮김');
+    if (b.publisher) tail.push(b.publisher);
+    if (tail.length) al.appendChild(document.createTextNode(' · ' + tail.join(' · ')));
+
+    $('#rOne').textContent = b.oneLiner;
+
+    var sum = $('#rSummary');
+    sum.innerHTML = '';
+    String(b.summary || '').split(/\n{2,}/).forEach(function (p) {
+      if (!p.trim()) return;
+      var el = document.createElement('p');
+      el.textContent = p.trim();
+      sum.appendChild(el);
+    });
+
+    var ins = $('#rInsights');
+    ins.innerHTML = '';
+    (b.keyInsights || []).forEach(function (t) {
+      var li = document.createElement('li');
+      var sp = document.createElement('span');
+      sp.textContent = t;
+      li.appendChild(sp);
+      ins.appendChild(li);
+    });
+
+    $('#rRecommend').textContent = b.recommendFor;
+    $('#rCritic').textContent = b.criticComment;
+
+    var rank = $('#rRank');
+    rank.textContent = b.rankNote || '';
+    rank.hidden = !b.rankNote;
+
+    var note = $('#rNote');
+    note.value = bookState.notes[b.id] || '';
+    var ns = $('#rNoteState');
+    ns.textContent = note.value.trim() ? '저장됨' : '자동 저장';
+    ns.classList.toggle('is-saved', !!note.value.trim());
+    $('#rNoteFoot').textContent = '추가 ' + formatDay(b.addedAt) + (b.originalTitle ? ' · ' + b.originalTitle : '');
+
+    $('#rKyobo').href = 'https://search.kyobobook.co.kr/search?keyword=' + encodeURIComponent(b.title);
+    $('#rAladin').href = 'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&SearchWord=' + encodeURIComponent(b.title);
+
+    syncReaderBookmark();
+    syncReaderRead();
+
+    var pi = bookOrder.indexOf(b.id);
+    var prevB = bookOrder.length > 1 ? bookById(bookOrder[(pi - 1 + bookOrder.length) % bookOrder.length]) : null;
+    var nextB = bookOrder.length > 1 ? bookById(bookOrder[(pi + 1) % bookOrder.length]) : null;
+    $('#rPagerPrevTitle').textContent = prevB ? prevB.title : '—';
+    $('#rPagerNextTitle').textContent = nextB ? nextB.title : '—';
+    $('#rPrev').disabled = !prevB;
+    $('#rNext').disabled = !nextB;
+    $('#rPagerPrev').disabled = !prevB;
+    $('#rPagerNext').disabled = !nextB;
+
+    if (!bookState.read[b.id]) markBookRead(b.id, true, true);
+
+    var reader = $('#reader');
+    if (reader.hidden) {
+      reader.hidden = false;
+      reader.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('is-locked');
+      if (focusClose) {
+        var closeBtn = $('.reader__close', reader);
+        if (closeBtn) closeBtn.focus();
+      }
+    }
+    var panel = $('.reader__panel', reader);
+    if (panel) panel.scrollTop = 0;
+
+    try { history.replaceState(null, '', '#book=' + encodeURIComponent(b.id)); } catch (e) {}
+  }
+
+  function stepBook(dir) {
+    if (!bookCurrent || bookOrder.length < 2) return;
+    flushBookNote();
+    var i = bookOrder.indexOf(bookCurrent.id);
+    if (i < 0) return;
+    var j = (i + dir + bookOrder.length) % bookOrder.length;
+    var next = bookById(bookOrder[j]);
+    if (next) showBook(next, false);
+  }
+
+  function closeReader() {
+    if (bookNoteTimer) { clearTimeout(bookNoteTimer); bookNoteTimer = null; }
+    flushBookNote();
+    var reader = $('#reader');
+    reader.hidden = true;
+    reader.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+    if (lastBookFocus && lastBookFocus.focus) lastBookFocus.focus();
+    bookCurrent = null;
+    if (location.hash.indexOf('#book=') === 0) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+  }
+
+  /* ---------- mode ---------- */
+  function setMode(mode, persist) {
+    var m = mode === 'books' ? 'books' : 'ads';
+    if (!booksReady) loadBooks();
+    bookState.mode = m;
+    document.body.setAttribute('data-mode', m);
+    $$('#modeBar .modes__btn').forEach(function (btn) {
+      var on = btn.getAttribute('data-mode') === m;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (m === 'books') renderBookAll();
+    else { renderStats(); renderSpotlight(); }
+    if (persist) saveBooks();
+  }
+
+  function bindBooks() {
+    $$('#modeBar .modes__btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { setMode(btn.getAttribute('data-mode'), true); });
+    });
+
+    var search = $('#bookSearch');
+    if (search) {
+      search.addEventListener('input', function (e) {
+        bookView.q = e.target.value.trim().toLowerCase();
+        renderBookGrid();
+      });
+    }
+    var sc = $('#bookSearchClear');
+    if (sc) {
+      sc.addEventListener('click', function () {
+        $('#bookSearch').value = '';
+        bookView.q = '';
+        renderBookGrid();
+        $('#bookSearch').focus();
+      });
+    }
+
+    $$('#bookGroupSeg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        bookView.group = b.getAttribute('data-group');
+        $$('#bookGroupSeg button').forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderBookGrid();
+      });
+    });
+
+    var unseen = $('#bookUnseenOnly');
+    if (unseen) {
+      unseen.addEventListener('click', function () {
+        bookView.unseenOnly = !bookView.unseenOnly;
+        unseen.setAttribute('aria-pressed', bookView.unseenOnly ? 'true' : 'false');
+        renderBookGrid();
+      });
+    }
+    var bmOnly = $('#bookBookmarkOnly');
+    if (bmOnly) {
+      bmOnly.addEventListener('click', function () {
+        bookView.bookmarkOnly = !bookView.bookmarkOnly;
+        bmOnly.setAttribute('aria-pressed', bookView.bookmarkOnly ? 'true' : 'false');
+        renderBookGrid();
+      });
+    }
+    var sort = $('#bookSort');
+    if (sort) {
+      sort.addEventListener('change', function (e) {
+        bookView.sort = e.target.value;
+        renderBookGrid();
+      });
+    }
+
+    var reset = $('#bookEmptyReset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        bookView = { q: '', group: '전체', category: '전체', bookmarkOnly: false, unseenOnly: false, sort: 'added-desc' };
+        $('#bookSearch').value = '';
+        $('#bookBookmarkOnly').setAttribute('aria-pressed', 'false');
+        $('#bookUnseenOnly').setAttribute('aria-pressed', 'false');
+        $('#bookSort').value = 'added-desc';
+        $$('#bookGroupSeg button').forEach(function (x) {
+          var on = x.getAttribute('data-group') === '전체';
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderBookAll();
+      });
+    }
+
+    var bookReset = $('#bookResetBtn');
+    if (bookReset) {
+      bookReset.addEventListener('click', function () {
+        var ok = window.confirm('서가를 기본 ' + BOOK_SEED.length + '권으로 되돌립니다. 저장한 책, 메모, 읽음 기록이 지워집니다. 계속할까요?');
+        if (!ok) return;
+        bookState.books = cloneBooks();
+        bookState.bookmarks = {};
+        bookState.notes = {};
+        bookState.read = {};
+        bookState.dropped = {};
+        saveBooks();
+        bookView = { q: '', group: '전체', category: '전체', bookmarkOnly: false, unseenOnly: false, sort: 'added-desc' };
+        $('#bookSearch').value = '';
+        $('#bookBookmarkOnly').setAttribute('aria-pressed', 'false');
+        $('#bookUnseenOnly').setAttribute('aria-pressed', 'false');
+        $('#bookSort').value = 'added-desc';
+        renderBookAll();
+        showToast('서가를 기본 목록으로 되돌렸습니다');
+      });
+    }
+
+    $$('#reader [data-bclose]').forEach(function (el) { el.addEventListener('click', closeReader); });
+    $('#rPrev').addEventListener('click', function () { stepBook(-1); });
+    $('#rNext').addEventListener('click', function () { stepBook(1); });
+    $('#rPagerPrev').addEventListener('click', function () { stepBook(-1); });
+    $('#rPagerNext').addEventListener('click', function () { stepBook(1); });
+
+    $('#rBookmark').addEventListener('click', function () {
+      if (bookCurrent) toggleBookBookmark(bookCurrent.id);
+    });
+    $('#rRead').addEventListener('click', function () {
+      if (!bookCurrent) return;
+      markBookRead(bookCurrent.id, !bookState.read[bookCurrent.id]);
+    });
+    $('#rNote').addEventListener('input', function (e) {
+      var v = e.target.value;
+      clearTimeout(bookNoteTimer);
+      bookNoteTimer = setTimeout(function () {
+        if (bookCurrent) setBookNote(bookCurrent.id, v);
+      }, 400);
+    });
+    $('#rCopy').addEventListener('click', function () {
+      if (!bookCurrent) return;
+      var url = location.origin + location.pathname + '#book=' + encodeURIComponent(bookCurrent.id);
+      if (location.protocol === 'file:') url = location.href.split('#')[0] + '#book=' + encodeURIComponent(bookCurrent.id);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { showToast('책 요약 링크를 복사했습니다'); }, function () { showToast(url); });
+      } else {
+        showToast(url);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var reader = $('#reader');
+      if (!reader || reader.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeReader(); return; }
+      var tag = (document.activeElement && document.activeElement.tagName) || '';
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (!typing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        stepBook(e.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = $$('a[href], button:not([disabled]), textarea, input, select', reader).filter(function (el) {
+          return el.offsetParent !== null;
+        });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    window.addEventListener('hashchange', function () {
+      if (location.hash.indexOf('#book=') !== 0) return;
+      var id = '';
+      try { id = decodeURIComponent(location.hash.slice(6)); } catch (e) { id = ''; }
+      if (!bookById(id)) return;
+      setMode('books', true);
+      if (!bookCurrent || bookCurrent.id !== id) openBook(id);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden' && bookNoteTimer) {
+        clearTimeout(bookNoteTimer);
+        bookNoteTimer = null;
+        if (bookCurrent) setBookNote(bookCurrent.id, $('#rNote').value);
+      }
+    });
+  }
+
   /* ---------- init ---------- */
   function init() {
     load();
+    loadBooks();
     applyTheme(state.theme, false);
     fillCategorySelect();
     renderDiscover();
     bind();
+    bindBooks();
     renderAll();
+    setMode(bookState.mode, false);
+
+    if (location.hash.indexOf('#book=') === 0) {
+      var bid = '';
+      try { bid = decodeURIComponent(location.hash.slice(6)); } catch (e) { bid = ''; }
+      if (bookById(bid)) {
+        setMode('books', true);
+        openBook(bid);
+      }
+    }
 
     if (location.protocol === 'file:' && !state.fileNoticeDismissed) {
       $('#fileNotice').hidden = false;
