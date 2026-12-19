@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="light" class="intro-on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1196,9 +1196,96 @@
     .admin-btn__text{display:none}
   }
 
-</style>
+
+  /* ============================================================
+     intro gate — white studio front page
+     ============================================================ */
+  .gate{
+    position:fixed; inset:0; z-index:210;
+    display:flex; align-items:center; justify-content:center;
+    padding:max(24px,env(safe-area-inset-top)) clamp(16px,5vw,48px) max(24px,env(safe-area-inset-bottom));
+    background:#ffffff; color:#111111;
+    opacity:1; transition:opacity .62s var(--ease);
+  }
+  html:not(.intro-on) .gate{display:none !important}
+  html.intro-on, html.intro-on body{overflow:hidden}
+  .gate.is-leaving{opacity:0; pointer-events:none}
+  .gate__inner{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:clamp(30px,5.2vh,54px); max-width:100%;
+    animation:gateRise .95s var(--ease) both;
+  }
+  .gate__logo{
+    display:block; width:min(74vw,820px); max-width:100%; height:auto;
+    color:#111111; flex:none;
+  }
+  .gate__enter{
+    display:inline-flex; align-items:center; gap:13px;
+    margin:0; padding:9px 6px 11px 8px;
+    border:0; border-bottom:1px solid rgba(17,17,17,.22); border-radius:0;
+    background:transparent; color:#111111;
+    font-family:var(--mono); font-size:12px; font-weight:500;
+    letter-spacing:.36em; text-transform:uppercase; line-height:1;
+    transition:border-color .3s var(--ease);
+  }
+  .gate__enter:hover{border-bottom-color:#111111}
+  .gate__arrow{
+    width:30px; height:11px; flex:none; display:block;
+    transition:transform .38s cubic-bezier(.2,.7,.2,1);
+  }
+  .gate__enter:hover .gate__arrow,
+  .gate__enter:focus-visible .gate__arrow{transform:translateX(6px)}
+  .gate__enter:focus-visible{outline:1px solid #111111; outline-offset:6px}
+  #top:focus{outline:none}
+  @keyframes gateRise{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+  @media (max-width:680px){
+    .gate__logo{width:min(82vw,420px)}
+    .gate__inner{gap:36px}
+    .gate__enter{font-size:11px; letter-spacing:.32em; gap:11px; padding:8px 5px 10px 7px}
+    .gate__arrow{width:26px; height:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gate, .gate__arrow, .gate__enter{transition:none !important}
+    .gate__inner{animation:none !important}
+  }
+  </style>
+  <noscript><style>.gate{display:none !important}html.intro-on,html.intro-on body{overflow:auto !important}</style></noscript>
+  <script>
+  /* intro gate: skip on Kakao OAuth redirect or once entered in this tab session */
+  (function () {
+    try {
+      var root = document.documentElement;
+      var search = location.search || '';
+      var hash = location.hash || '';
+      var oauthBack = /[?&](code|error)=/.test(search) || /[?&]state=kakao(&|$)/.test(search);
+      var deepBook = hash.indexOf('#book=') === 0;
+      var entered = false;
+      try { entered = sessionStorage.getItem('andlabIntroEntered') === '1'; } catch (e) {}
+      if (oauthBack) { try { sessionStorage.setItem('andlabIntroEntered', '1'); } catch (e) {} }
+      if (oauthBack || entered || deepBook) root.classList.remove('intro-on');
+    } catch (e) {}
+  })();
+  </script>
 </head>
 <body>
+<section class="gate" id="introGate" aria-label="AnD.lab 입장">
+  <div class="gate__inner">
+    <svg class="gate__logo" viewBox="0 0 256 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="AnD.lab cursive logo">
+      <path d="M16 51 C 22 41 29 24 35 11 C 37 7 42 7 44 11 C 49 23 54 38 57 49"/>
+      <path d="M26 37 C 36 33 49 34 62 36"/>
+      <path d="M57 49 C 62 46 65 36 68 27 C 70 32 71 40 71 47 C 73 39 77 27 82 27 C 87 26 88 36 88 44 C 88 50 93 49 98 42"/>
+      <path d="M100 48 C 104 42 108 25 113 13 C 119 8 133 8 139 16 C 147 26 145 44 131 52 C 121 57 109 54 105 48 C 103 45 108 43 114 45"/>
+      <circle cx="154" cy="48.5" r="1.8" fill="currentColor" stroke="none"/>
+      <path d="M164 47 C 168 35 173 18 178 9 C 181 4 185 7 183 14 C 180 24 172 38 171 47 C 170 52 176 51 182 42"/>
+      <path d="M198 35 C 192 32 184 37 184 44 C 184 50 191 51 196 47 C 200 44 201 38 199 34 C 198 42 198 49 202 50 C 207 51 211 46 214 41"/>
+      <path d="M214 43 C 217 32 221 16 226 8 C 229 3 233 6 231 13 C 228 23 221 35 220 48 C 220 54 229 54 235 48 C 241 42 240 32 232 31 C 226 31 222 38 225 46 C 228 52 236 52 244 44 C 247 41 250 39 253 37"/>
+    </svg>
+    <button class="gate__enter" id="introEnter" type="button" aria-label="AnD.lab 입장">
+      <span>Enter</span>
+      <svg class="gate__arrow" viewBox="0 0 32 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h29M25.5 1.5L30 6l-4.5 4.5"/></svg>
+    </button>
+  </div>
+</section>
 <a class="skip" href="#gallery">본문으로 건너뛰기</a>
 
 <header class="head">
@@ -1264,7 +1351,7 @@
   </div>
 </header>
 
-<main id="top" class="shell">
+<main id="top" class="shell" tabindex="-1">
   <div class="notice" id="fileNotice" hidden>
     <div>
       <strong>지금은 로컬 파일(file://)로 열려 있습니다</strong>
@@ -5782,6 +5869,72 @@
     adminEventsBound = true;
   }
 
+  /* ---------- intro gate ---------- */
+  var INTRO_KEY = 'andlabIntroEntered';
+  var introBusy = false;
+  var introTimer = null;
+
+  function introIsOpen() {
+    return document.documentElement.classList.contains('intro-on');
+  }
+  function introRemember(on) {
+    try {
+      if (on) sessionStorage.setItem(INTRO_KEY, '1');
+      else sessionStorage.removeItem(INTRO_KEY);
+    } catch (e) {}
+  }
+  function enterSite() {
+    if (!introIsOpen() || introBusy) return;
+    introBusy = true;
+    introRemember(true);
+    var gate = $('#introGate');
+    if (gate) gate.classList.add('is-leaving');
+    introTimer = window.setTimeout(function () {
+      introTimer = null;
+      if (gate) gate.classList.remove('is-leaving');
+      document.documentElement.classList.remove('intro-on');
+      introBusy = false;
+      try { window.scrollTo(0, 0); } catch (e) {}
+      var main = $('#top');
+      if (main) { try { main.focus({ preventScroll: true }); } catch (e) {} }
+    }, 640);
+  }
+  function openIntro() {
+    if (introIsOpen()) return;
+    if (introTimer) { window.clearTimeout(introTimer); introTimer = null; }
+    introBusy = false;
+    introRemember(false);
+    var gate = $('#introGate');
+    if (!gate) return;
+    gate.classList.remove('is-leaving');
+    var inner = gate.querySelector('.gate__inner');
+    if (inner) { inner.style.animation = 'none'; void inner.offsetWidth; inner.style.animation = ''; }
+    try { window.scrollTo(0, 0); } catch (e) {}
+    document.documentElement.classList.add('intro-on');
+  }
+  function initIntro() {
+    var gate = $('#introGate');
+    var btn = $('#introEnter');
+    if (!gate) return;
+    if (btn) btn.addEventListener('click', enterSite);
+    document.addEventListener('keydown', function (e) {
+      if (!introIsOpen() || introBusy) return;
+      var k = e.key || '';
+      var isEnter = k === 'Enter' || e.keyCode === 13;
+      var isSpace = k === ' ' || k === 'Spacebar' || e.keyCode === 32;
+      if (!isEnter && !isSpace) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      enterSite();
+    });
+    var brand = document.querySelector('.wordmark');
+    if (brand) brand.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openIntro();
+    });
+  }
+
   /* ---------- init ---------- */
   function init() {
     load();
@@ -5796,6 +5949,7 @@
     setMode(bookState.mode, false);
     initAdminMode();
     initAuth();
+    initIntro();
 
     if (location.hash.indexOf('#book=') === 0) {
       var bid = '';
