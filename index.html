@@ -1163,6 +1163,20 @@
   .admin-cover span{font-family:var(--mono);font-size:7px;letter-spacing:.08em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .admin-member__sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
   .admin-member__mail{font-family:var(--mono);font-size:10px;color:var(--muted);word-break:break-all}
+  .admin-member__meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.01em;color:var(--faint)}
+  .admin-member__meta b{font-weight:500;color:var(--muted)}
+  .admin-member__sep{color:var(--line)}
+  .admin-tag--off{color:var(--faint);border-style:dashed}
+  .admin-search{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .admin-search__field{position:relative;flex:1;min-width:180px;display:block}
+  .admin-search__field svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:12px;height:12px;color:var(--faint);pointer-events:none}
+  .admin-search__input{width:100%;height:34px;padding:0 13px 0 32px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:12px;letter-spacing:-.01em;outline:none;-webkit-appearance:none;appearance:none}
+  .admin-search__input:focus{border-color:var(--ink)}
+  .admin-search__input::placeholder{color:var(--faint)}
+  .admin-filters{display:flex;gap:5px;flex-wrap:wrap}
+  .admin-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);font-size:10.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;line-height:1;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+  .admin-chip:hover{border-color:var(--ink);color:var(--ink)}
+  .admin-chip.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   @media (max-width:880px){
     .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .admin-cols{grid-template-columns:minmax(0,1fr);gap:22px}
@@ -4717,9 +4731,12 @@
      Admin mode — comforter365@gmail.com (Google, email verified)
      ============================================================ */
   var ADMIN_EMAIL = 'comforter365@gmail.com';
+  var ADMIN_USERS_API = 'https://andlab-kakao-auth.vercel.app/api/admin-users';
   var adminState = {
     tab: 'dash',
     members: null, membersLoading: false, membersError: '',
+    authLoaded: false, authError: '', authTotal: 0, authFetchedAtMs: 0,
+    membersQuery: '', membersFilter: 'all',
     editing: null, addOpen: { ad: false, book: false },
     busy: false, catError: ''
   };
@@ -4964,11 +4981,24 @@
     if (isNaN(d.getTime())) return '—';
     return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
+  function adminProviderKey(p) {
+    if (p === 'google.com' || p === 'google') return 'google';
+    if (p === 'password' || p === 'email') return 'email';
+    if (p === 'kakao' || p === 'custom' || p === 'firebase') return 'kakao';
+    return 'other';
+  }
   function adminProviderLabel(p) {
-    if (p === 'google.com') return 'Google';
-    if (p === 'password') return '이메일';
-    if (p === 'kakao' || p === 'custom' || p === 'firebase') return '카카오';
+    var k = adminProviderKey(p);
+    if (k === 'google') return 'Google';
+    if (k === 'email') return '이메일';
+    if (k === 'kakao') return '카카오';
     return p || '기타';
+  }
+  function adminMemberActivityMs(m) {
+    if (!m) return 0;
+    var seen = adminMemberLastSeenMs(m);
+    var login = (typeof m.lastLoginAt === 'number' && m.lastLoginAt > 0) ? m.lastLoginAt : 0;
+    return Math.max(seen, login);
   }
   function adminAggregate(members) {
     var aw = {}, ab = {}, br = {}, bb = {};
@@ -5044,22 +5074,130 @@
     if ($('#authModal').hidden && $('#addModal').hidden && $('#modal').hidden && $('#reader').hidden) document.body.classList.remove('is-locked');
   }
 
+  /* Firebase Auth 실 가입 인원 (Vercel /api/admin-users → 관리자 ID 토큰 Bearer 검증) */
+  function fetchAuthMembers() {
+    var cu = cloud.auth && cloud.auth.currentUser;
+    if (!cu || typeof cu.getIdToken !== 'function') {
+      adminState.authError = 'not_signed_in';
+      return Promise.resolve(null);
+    }
+    return cu.getIdToken().then(function (token) {
+      return fetch(ADMIN_USERS_API, {
+        method: 'GET',
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!res.ok || !data || !Array.isArray(data.users)) {
+          adminState.authError = (data && data.error) ? String(data.error) : ('http_' + res.status);
+          return null;
+        }
+        adminState.authError = '';
+        adminState.authTotal = data.users.length;
+        adminState.authFetchedAtMs = Date.now();
+        return data.users;
+      });
+    }).catch(function () {
+      adminState.authError = 'network_error';
+      return null;
+    });
+  }
+
+  /* Firebase Auth 계정(실 가입 인원)과 Firestore users/{uid} 요약을 uid 기준으로 병합 */
+  function mergeAdminMembers(summaries, authUsers) {
+    var sumMap = {};
+    (summaries || []).forEach(function (s) { if (s && s.uid) sumMap[s.uid] = s; });
+    var list = [];
+    if (authUsers) {
+      authUsers.forEach(function (a) {
+        if (!a || !a.uid) return;
+        var s = sumMap[a.uid] || null;
+        var hasSummary = !!s;
+        var email = a.email || (s && s.email) || '';
+        var name = a.displayName || (s && s.displayName) || (email ? String(email).split('@')[0] : '');
+        var provider = a.provider || (s && s.provider) || '';
+        list.push({
+          uid: a.uid,
+          hasAuth: true, hasSummary: hasSummary,
+          email: email,
+          displayName: name,
+          photoURL: a.photoUrl || (s && s.photoURL) || '',
+          provider: provider,
+          createdAt: (typeof a.createdAt === 'number' && a.createdAt > 0) ? a.createdAt : 0,
+          lastLoginAt: (typeof a.lastLoginAt === 'number' && a.lastLoginAt > 0) ? a.lastLoginAt : 0,
+          emailVerified: a.emailVerified === true,
+          disabled: a.disabled === true,
+          lastSeenAtMs: hasSummary ? adminMemberLastSeenMs(s) : 0,
+          adsWatchedCount: hasSummary ? (s.adsWatchedCount || 0) : null,
+          adsBookmarksCount: hasSummary ? (s.adsBookmarksCount || 0) : null,
+          booksReadCount: hasSummary ? (s.booksReadCount || 0) : null,
+          booksBookmarksCount: hasSummary ? (s.booksBookmarksCount || 0) : null,
+          watchedIds: hasSummary && Array.isArray(s.watchedIds) ? s.watchedIds : [],
+          adBookmarkIds: hasSummary && Array.isArray(s.adBookmarkIds) ? s.adBookmarkIds : [],
+          bookReadIds: hasSummary && Array.isArray(s.bookReadIds) ? s.bookReadIds : [],
+          bookBookmarkIds: hasSummary && Array.isArray(s.bookBookmarkIds) ? s.bookBookmarkIds : []
+        });
+      });
+    } else {
+      /* Auth 목록을 못 불러오면 Firestore 요약 문서만으로 표시 */
+      (summaries || []).forEach(function (s) {
+        if (!s || !s.uid) return;
+        var email = s.email || '';
+        list.push({
+          uid: s.uid,
+          hasAuth: false, hasSummary: true,
+          email: email,
+          displayName: s.displayName || (email ? String(email).split('@')[0] : ''),
+          photoURL: s.photoURL || '',
+          provider: s.provider || '',
+          createdAt: 0, lastLoginAt: 0,
+          emailVerified: false, disabled: false,
+          lastSeenAtMs: adminMemberLastSeenMs(s),
+          adsWatchedCount: s.adsWatchedCount || 0,
+          adsBookmarksCount: s.adsBookmarksCount || 0,
+          booksReadCount: s.booksReadCount || 0,
+          booksBookmarksCount: s.booksBookmarksCount || 0,
+          watchedIds: Array.isArray(s.watchedIds) ? s.watchedIds : [],
+          adBookmarkIds: Array.isArray(s.adBookmarkIds) ? s.adBookmarkIds : [],
+          bookReadIds: Array.isArray(s.bookReadIds) ? s.bookReadIds : [],
+          bookBookmarkIds: Array.isArray(s.bookBookmarkIds) ? s.bookBookmarkIds : []
+        });
+      });
+    }
+    list.sort(function (a, b) {
+      return adminMemberActivityMs(b) - adminMemberActivityMs(a) || (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    return list;
+  }
+
   function loadAdminMembers() {
     if (!cloud.ready || !cloud.db || !isAdminUser()) return Promise.resolve();
     if (adminState.membersLoading) return Promise.resolve();
     adminState.membersLoading = true;
     adminState.membersError = '';
+    adminState.authError = '';
     var modal = $('#adminModal');
     if (modal && !modal.hidden) renderAdminPane();
-    return cloud.db.collection('users').get().then(function (qs) {
+    var summariesP = cloud.db.collection('users').get().then(function (qs) {
       var list = [];
       qs.forEach(function (doc) {
         var d = doc.data() || {};
         d.uid = d.uid || doc.id;
         list.push(d);
       });
-      list.sort(function (a, b) { return adminMemberLastSeenMs(b) - adminMemberLastSeenMs(a); });
-      adminState.members = list;
+      return list;
+    }).catch(function (err) {
+      adminState.membersError = (err && err.code) || 'error';
+      return null;
+    });
+    var authP = fetchAuthMembers().then(function (users) {
+      if (users) adminState.authLoaded = true;
+      return users;
+    });
+    return Promise.all([summariesP, authP]).then(function (res) {
+      var summaries = res[0] || [];
+      var authUsers = res[1] || null;
+      adminState.members = mergeAdminMembers(summaries, authUsers);
       adminState.membersLoading = false;
       var m2 = $('#adminModal');
       if (m2 && !m2.hidden) renderAdminPane();
@@ -5110,14 +5248,22 @@
     var bkVisible = bookRecs.filter(function (r) { return !r.hidden; }).length;
     var bkAdded = bookRecs.filter(function (r) { return !r.isSeed; }).length;
     var html = '';
-    if (adminState.membersError) html += '<p class="admin-note admin-note--err">회원 목록을 불러오지 못했습니다 (' + adminEsc(adminState.membersError) + ').</p>';
+    if (adminState.membersError) html += '<p class="admin-note admin-note--err">회원 요약 목록을 불러오지 못했습니다 (' + adminEsc(adminState.membersError) + ').</p>';
+    if (adminState.authError) html += '<p class="admin-note admin-note--err">Firebase Auth 실 가입 인원을 불러오지 못했습니다 (' + adminEsc(adminState.authError) + ')' + (members ? ' · 요약 기록 기준으로 표시합니다.' : '.') + '</p>';
     if (adminState.catError) html += '<p class="admin-note admin-note--err">' + adminEsc(adminState.catError) + '</p>';
-    var total = members ? members.length : '—';
+    var authCount = members ? members.filter(function (m) { return m.hasAuth; }).length : 0;
+    var sumCount = members ? members.filter(function (m) { return m.hasSummary; }).length : 0;
+    var total = '—';
+    var totalSub = '불러오는 중…';
+    if (members) {
+      total = adminState.authLoaded ? authCount : members.length;
+      totalSub = adminState.authLoaded ? ('Firebase Auth 기준 · 요약 기록 ' + sumCount + '명') : 'Firebase Auth 연결 전 · 요약 기록 기준';
+    }
     var weekAgo = Date.now() - 7 * 86400000;
-    var active = members ? members.filter(function (m) { return adminMemberLastSeenMs(m) >= weekAgo; }).length : '—';
+    var active = members ? members.filter(function (m) { return adminMemberActivityMs(m) >= weekAgo; }).length : '—';
     html += '<div class="admin-stats">';
-    html += adminStatCell('총 가입 회원', total, members ? '누적 가입 계정' : '불러오는 중…');
-    html += adminStatCell('최근 7일 활성 회원', active, '최근 7일 내 접속');
+    html += adminStatCell('총 실 가입 인원', total, totalSub);
+    html += adminStatCell('최근 7일 활성', active, '최근 7일 내 로그인·활동');
     html += adminStatCell('공용 광고', adVisible, '기본 ' + SEED.length + ' · 추가 ' + adAdded + ' · 숨김 ' + (adsRecs.length - adVisible));
     html += adminStatCell('공용 책', bkVisible, '기본 ' + BOOK_SEED.length + ' · 추가 ' + bkAdded + ' · 숨김 ' + (bookRecs.length - bkVisible));
     html += '</div>';
@@ -5275,34 +5421,85 @@
     return html;
   }
 
-  /* ---------- admin: members list ---------- */
+  /* ---------- admin: members list (실 가입 인원 = Firebase Auth) ---------- */
+  function adminMemberMatches(m, q, filterKey) {
+    if (!m) return false;
+    if (filterKey && filterKey !== 'all' && adminProviderKey(m.provider) !== filterKey) return false;
+    if (!q) return true;
+    var hay = [m.displayName || '', m.email || '', m.uid || ''].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+  function adminMemberInfoText() {
+    var members = adminState.members || [];
+    var authCount = members.filter(function (m) { return m.hasAuth; }).length;
+    var base = adminState.authLoaded ? ('실 가입 인원 ' + authCount + '명') : ('가입 회원 ' + members.length + '명 (요약 기록 기준)');
+    var q = String(adminState.membersQuery || '').trim().toLowerCase();
+    if (q || adminState.membersFilter !== 'all') {
+      var shown = members.filter(function (m) { return adminMemberMatches(m, q, adminState.membersFilter); }).length;
+      base += ' · 표시 ' + shown + '명';
+    }
+    return base;
+  }
+  function adminMemberRowHtml(m) {
+    var key = adminProviderKey(m.provider);
+    var name = m.displayName || (m.email ? String(m.email).split('@')[0] : '') || (key === 'kakao' ? '카카오 회원' : '회원');
+    var avatar = m.photoURL ? '<img src="' + adminEsc(m.photoURL) + '" alt="" referrerpolicy="no-referrer">' : adminEsc(String(name).trim().charAt(0).toUpperCase() || 'A');
+    var mailText = m.email ? m.email : (key === 'kakao' ? (m.uid || '이메일 없음') : '이메일 없음');
+    var count = function (v) { return (v === null || v === undefined) ? '—' : String(v); };
+    var offCls = m.hasSummary ? '' : ' admin-tag--off';
+    var html = '';
+    html += '<li class="admin-row admin-member" data-adm-row="member" data-id="' + adminEsc(m.uid || '') + '">';
+    html += '<span class="admin-avatar">' + avatar + '</span>';
+    html += '<div class="admin-row__main"><div class="admin-row__t">' + adminEsc(name) + (m.disabled ? ' <span class="admin-tag admin-tag--warn">중지됨</span>' : '') + '</div>';
+    html += '<div class="admin-member__sub"><span class="admin-member__mail">' + adminEsc(mailText) + '</span><span class="admin-tag">' + adminEsc(adminProviderLabel(m.provider)) + '</span></div>';
+    html += '<div class="admin-member__meta"><span>가입 <b>' + adminEsc(adminFormatDate(m.createdAt)) + '</b></span><span class="admin-member__sep">·</span><span>최근 로그인 <b>' + adminEsc(adminFormatDate(adminMemberActivityMs(m))) + '</b></span></div>';
+    html += '</div>';
+    html += '<div class="admin-row__acts"><span class="admin-tag' + offCls + '">시청 ' + adminEsc(count(m.adsWatchedCount)) + '</span><span class="admin-tag' + offCls + '">북마크 ' + adminEsc(count(m.adsBookmarksCount)) + '</span><span class="admin-tag' + offCls + '">읽음 ' + adminEsc(count(m.booksReadCount)) + '</span><span class="admin-tag' + offCls + '">책 저장 ' + adminEsc(count(m.booksBookmarksCount)) + '</span></div>';
+    html += '</li>';
+    return html;
+  }
+  function renderAdminMemberRowsHtml() {
+    var members = adminState.members || [];
+    if (!members.length) return '<div class="admin-empty">아직 실제 가입한 회원이 없습니다.</div>';
+    var q = String(adminState.membersQuery || '').trim().toLowerCase();
+    var shown = members.filter(function (m) { return adminMemberMatches(m, q, adminState.membersFilter); });
+    if (!shown.length) return '<div class="admin-empty">검색 조건에 맞는 회원이 없습니다.</div>';
+    var html = '<ul class="admin-list">';
+    shown.forEach(function (m) { html += adminMemberRowHtml(m); });
+    html += '</ul>';
+    return html;
+  }
   function renderAdminMembers() {
     var html = '';
-    html += '<div class="admin-toolbar"><span class="admin-toolbar__info">' + (adminState.members ? '가입 회원 ' + adminState.members.length + '명' : '회원 목록') + '</span>';
+    html += '<div class="admin-toolbar"><span class="admin-toolbar__info" id="adminMemberInfo">' + adminEsc(adminState.members ? adminMemberInfoText() : '회원 목록') + '</span>';
     html += '<button class="abtn" type="button" data-adm-action="members-refresh">' + (adminState.membersLoading ? '불러오는 중…' : '새로고침') + '</button></div>';
-    if (adminState.membersError) html += '<p class="admin-note admin-note--err">회원 목록을 불러오지 못했습니다 (' + adminEsc(adminState.membersError) + ')</p>';
+    if (adminState.membersError) html += '<p class="admin-note admin-note--err">회원 요약 목록을 불러오지 못했습니다 (' + adminEsc(adminState.membersError) + ')</p>';
+    if (adminState.authError) html += '<p class="admin-note admin-note--err">Firebase Auth 실 가입 인원을 불러오지 못했습니다 (' + adminEsc(adminState.authError) + ')' + (adminState.members ? ' · 요약 기록 기준으로 표시합니다.' : '') + '</p>';
     if (!adminState.members) {
       html += '<div class="admin-empty">' + (adminState.membersLoading ? '회원 목록을 불러오는 중…' : '회원 목록이 없습니다.') + '</div>';
       return html;
     }
-    if (!adminState.members.length) {
-      html += '<div class="admin-empty">아직 가입한 회원이 없습니다.</div>';
-      return html;
-    }
-    html += '<ul class="admin-list">';
-    adminState.members.forEach(function (m) {
-      var name = m.displayName || (m.email ? String(m.email).split('@')[0] : '회원');
-      var avatar = m.photoURL ? '<img src="' + adminEsc(m.photoURL) + '" alt="" referrerpolicy="no-referrer">' : adminEsc(String(name).trim().charAt(0).toUpperCase() || 'A');
-      html += '<li class="admin-row admin-member" data-adm-row="member" data-id="' + adminEsc(m.uid || '') + '">';
-      html += '<span class="admin-avatar">' + avatar + '</span>';
-      html += '<div class="admin-row__main"><div class="admin-row__t">' + adminEsc(name) + '</div>';
-      html += '<div class="admin-member__sub"><span class="admin-member__mail">' + adminEsc(m.email || '이메일 없음') + '</span><span class="admin-tag">' + adminEsc(adminProviderLabel(m.provider)) + '</span></div>';
-      html += '<div class="admin-row__s">최근 접속 ' + adminEsc(adminFormatDate(adminMemberLastSeenMs(m))) + '</div></div>';
-      html += '<div class="admin-row__acts"><span class="admin-tag">시청 ' + adminEsc(m.adsWatchedCount || 0) + '</span><span class="admin-tag">북마크 ' + adminEsc(m.adsBookmarksCount || 0) + '</span><span class="admin-tag">읽음 ' + adminEsc(m.booksReadCount || 0) + '</span><span class="admin-tag">책 저장 ' + adminEsc(m.booksBookmarksCount || 0) + '</span></div>';
-      html += '</li>';
+    var filters = [['all', '전체'], ['google', 'Google'], ['email', '이메일'], ['kakao', '카카오']];
+    html += '<div class="admin-search"><label class="admin-search__field">';
+    html += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>';
+    html += '<input class="admin-search__input" id="adminMemberSearch" type="search" autocomplete="off" placeholder="이름 · 이메일 · UID 검색" aria-label="회원 검색" value="' + adminEsc(adminState.membersQuery || '') + '"></label>';
+    html += '<div class="admin-filters" role="group" aria-label="로그인 수단 필터">';
+    filters.forEach(function (f) {
+      var on = adminState.membersFilter === f[0];
+      html += '<button class="admin-chip' + (on ? ' is-active' : '') + '" type="button" data-adm-action="member-filter" data-filter="' + f[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + f[1] + '</button>';
     });
-    html += '</ul>';
+    html += '</div></div>';
+    html += '<div id="adminMemberList">' + renderAdminMemberRowsHtml() + '</div>';
     return html;
+  }
+  function onAdminBodyInput(e) {
+    var el = e.target;
+    if (!el || el.id !== 'adminMemberSearch') return;
+    adminState.membersQuery = String(el.value || '');
+    var listEl = $('#adminMemberList');
+    if (listEl) listEl.innerHTML = renderAdminMemberRowsHtml();
+    var infoEl = $('#adminMemberInfo');
+    if (infoEl) infoEl.textContent = adminMemberInfoText();
   }
 
   /* ---------- admin: catalog writes ---------- */
@@ -5551,9 +5748,17 @@
       deleteCatalogAdded(type, id);
     } else if (action === 'reset-edit') {
       resetCatalogEdit(type, id);
+    } else if (action === 'member-filter') {
+      adminState.membersFilter = el.getAttribute('data-filter') || 'all';
+      renderAdminPane();
     } else if (action === 'members-refresh') {
       adminState.members = null;
+      adminState.authLoaded = false;
+      adminState.authTotal = 0;
+      adminState.authError = '';
+      adminState.membersError = '';
       loadAdminMembers();
+      renderAdminPane();
     }
   }
 
@@ -5571,6 +5776,7 @@
       if (body) {
         body.addEventListener('click', onAdminBodyClick);
         body.addEventListener('submit', onAdminBodySubmit);
+        body.addEventListener('input', onAdminBodyInput);
       }
     }
     adminEventsBound = true;
