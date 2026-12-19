@@ -1064,6 +1064,124 @@
     html{scroll-behavior:auto}
   }
 
+  /* ============================================================
+     admin mode — white studio dashboard
+     ============================================================ */
+  .admin-btn{
+    height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+    padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink);
+    font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1;white-space:nowrap;
+    transition:background .16s,border-color .16s,color .16s;
+  }
+  .admin-btn:hover{border-color:var(--ink);background:var(--paper)}
+  .admin-btn svg{width:14px;height:14px;flex:none}
+  .admin-btn[hidden]{display:none}
+  .admin{position:fixed;inset:0;z-index:97;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2.4vw,28px)}
+  .admin[hidden]{display:none}
+  .admin__veil{position:absolute;inset:0;background:rgba(8,8,8,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .admin__panel{
+    position:relative;width:min(1080px,100%);max-height:min(94vh,920px);display:flex;flex-direction:column;overflow:hidden;
+    background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow-lg);
+    animation:rise .22s var(--ease);
+  }
+  .admin__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:clamp(20px,2.6vw,30px) clamp(20px,3vw,36px) 16px;border-bottom:1px solid var(--line)}
+  .admin__eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .admin__title{margin-top:8px;font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:-.035em;line-height:1.2}
+  .admin__sub{margin-top:7px;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .admin__close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none}
+  .admin__close:hover{background:var(--paper-2);color:var(--ink)}
+  .admin__close svg{width:12px;height:12px}
+  .admin__tabs{display:flex;gap:0;padding:0 clamp(20px,3vw,36px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+  .admin__tabs::-webkit-scrollbar{display:none}
+  .admin__tab{position:relative;flex:none;height:46px;padding:0 16px;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+  .admin__tab:first-child{padding-left:0}
+  .admin__tab:hover{color:var(--ink)}
+  .admin__tab.is-active{color:var(--ink);font-weight:600}
+  .admin__tab.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+  .admin__body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:clamp(18px,2.4vw,28px) clamp(20px,3vw,36px) clamp(26px,3vw,38px)}
+  .admin-note{margin:0 0 16px;padding:9px 12px;border:1px solid var(--line);background:var(--paper-2);border-radius:2px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .admin-note--err{color:#b23a25;border-color:#e6c4bd}
+  .admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .admin-stat{padding:16px 18px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+  .admin-stat__k{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-stat__v{margin-top:9px;font-family:var(--mono);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.04em;line-height:1;font-weight:400}
+  .admin-stat__s{margin-top:8px;font-size:10.5px;color:var(--muted);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:26px}
+  .admin-sec{margin-top:26px}
+  .admin-cols .admin-sec{margin-top:0}
+  .admin-sec__h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+  .admin-sec__t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .admin-sec__n{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--faint);white-space:nowrap}
+  .admin-rank{list-style:none;margin:0;padding:0}
+  .admin-rank li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);min-width:0}
+  .admin-rank__no{font-family:var(--mono);font-size:10px;color:var(--faint);width:18px;flex:none}
+  .admin-rank__main{flex:1;min-width:0}
+  .admin-rank__t{font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-rank__s{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-rank__v{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap;flex:none}
+  .admin-empty{padding:26px 0;font-size:12px;color:var(--faint);text-align:center;border-bottom:1px solid var(--line)}
+  .admin-form{border:1px solid var(--line);background:var(--paper-2);border-radius:3px;padding:clamp(16px,2vw,22px);margin-bottom:20px}
+  .admin-form--edit{background:var(--paper);border-color:var(--ink)}
+  .admin-form__h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .admin-form__t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .admin-form__t em{font-style:normal;font-weight:400;font-size:11px;color:var(--faint);margin-left:8px}
+  .admin-form__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+  .admin-form__grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-form .field{margin-bottom:12px}
+  .admin-form .field input,.admin-form .field select,.admin-form .field textarea{padding:9px 11px;font-size:12.5px;background:var(--paper);border-radius:2px}
+  .admin-form .field textarea{min-height:62px}
+  .admin-form__actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+  .admin-form__msg{flex:1;font-size:11.5px;color:#b23a25;min-width:120px}
+  .admin-form .preview{margin:0 0 12px;background:var(--paper)}
+  .admin-form .preview img{width:86px}
+  .abtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:10.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;line-height:1;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+  .abtn:hover{border-color:var(--ink);background:var(--paper-2)}
+  .abtn--ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .abtn--ink:hover{background:var(--ink-soft);border-color:var(--ink-soft);color:var(--paper)}
+  .abtn--danger{color:#b23a25;border-color:#e6c4bd}
+  .abtn--danger:hover{border-color:#b23a25;background:#fdf3f1}
+  .abtn:disabled{opacity:.5;cursor:default}
+  .admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .admin-toolbar__info{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--faint)}
+  .admin-list{list-style:none;margin:0;padding:0}
+  .admin-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+  .admin-row.is-hidden .admin-row__main,.admin-row.is-hidden .admin-thumb,.admin-row.is-hidden .admin-cover{opacity:.4}
+  .admin-thumb{width:88px;aspect-ratio:16/9;flex:none;border-radius:2px;background:var(--paper-3);object-fit:cover;display:block}
+  .admin-row__main{flex:1;min-width:0}
+  .admin-row__t{font-size:13px;font-weight:500;line-height:1.4;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-row__s{margin-top:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-row__badges{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+  .admin-row__acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+  .admin-tag{display:inline-flex;align-items:center;height:19px;padding:0 8px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+  .admin-tag--ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .admin-tag--gold{color:var(--gold);border-color:var(--gold)}
+  .admin-tag--warn{color:#b23a25;border-color:#e6c4bd}
+  .admin-avatar{width:34px;height:34px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;overflow:hidden}
+  .admin-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .admin-cover{width:54px;height:76px;flex:none;border:1px solid var(--line);border-radius:2px;background:var(--paper-2);display:flex;flex-direction:column;justify-content:space-between;padding:7px 6px;overflow:hidden}
+  .admin-cover b{font-family:var(--serif);font-size:9px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .admin-cover span{font-family:var(--mono);font-size:7px;letter-spacing:.08em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-member__sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .admin-member__mail{font-family:var(--mono);font-size:10px;color:var(--muted);word-break:break-all}
+  @media (max-width:880px){
+    .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .admin-cols{grid-template-columns:minmax(0,1fr);gap:22px}
+    .admin-form__grid,.admin-form__grid--2{grid-template-columns:minmax(0,1fr)}
+    .admin-btn{height:32px;padding:0 9px;font-size:10px;gap:4px}
+    .admin-btn svg{width:12px;height:12px}
+    .admin-row{flex-wrap:wrap}
+    .admin-row__acts{width:100%;justify-content:flex-end}
+  }
+  @media (max-width:680px){
+    .admin{padding:0;align-items:flex-end}
+    .admin__panel{width:100%;max-height:94vh;border-radius:10px 10px 0 0}
+    .admin__title{font-size:20px}
+    .admin-thumb{width:70px}
+    .admin__tab{padding:0 12px;font-size:12px}
+    .head__tools .admin-btn{width:32px;padding:0}
+    .admin-btn__text{display:none}
+  }
+
 </style>
 </head>
 <body>
@@ -1111,6 +1229,10 @@
       <button class="btn btn--ink only-ads" id="addBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span class="btn__text">광고 추가</span>
+      </button>
+      <button class="admin-btn" id="adminBtn" type="button" hidden title="관리자 대시보드 열기" aria-label="관리자 대시보드 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 8-7 9.5-4.1-1.5-7-5.1-7-9.5V6z"/><path d="M9 12.2l2.1 2.1L15.2 10"/></svg>
+        <span class="admin-btn__text">관리자</span>
       </button>
       <div class="auth" id="authBox">
         <button class="btn btn--auth" id="authLoginBtn" type="button" title="Google 또는 이메일로 로그인">
@@ -1576,6 +1698,30 @@
   </div>
 </div>
 
+<!-- admin dashboard -->
+<div class="admin" id="adminModal" hidden aria-hidden="true">
+  <div class="admin__veil" data-adminclose></div>
+  <div class="admin__panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin__head">
+      <div>
+        <p class="admin__eyebrow">AnD.lab · Admin Studio</p>
+        <h2 class="admin__title" id="adminTitle">관리자 대시보드</h2>
+        <p class="admin__sub" id="adminSub">공용 광고·책 카탈로그와 가입 회원 현황을 한곳에서 관리합니다.</p>
+      </div>
+      <button class="admin__close" type="button" data-adminclose aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="admin__tabs" role="tablist" aria-label="관리자 메뉴">
+      <button class="admin__tab is-active" type="button" role="tab" aria-selected="true" data-admintab="dash">대시보드</button>
+      <button class="admin__tab" type="button" role="tab" aria-selected="false" data-admintab="ads">공용 광고 관리</button>
+      <button class="admin__tab" type="button" role="tab" aria-selected="false" data-admintab="books">공용 책 관리</button>
+      <button class="admin__tab" type="button" role="tab" aria-selected="false" data-admintab="members">회원 목록</button>
+    </div>
+    <div class="admin__body" id="adminBody" role="tabpanel"></div>
+  </div>
+</div>
+
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1950,6 +2096,13 @@
   var lastBookFocus = null;
   var booksReady = false;
 
+  /* 공용 카탈로그(public/catalog) — 관리자가 게시한 추가·수정·숨김을 모든 방문자에게 병합한다 */
+  var publicCatalog = {
+    loaded: false, key: '',
+    addedAds: [], editedAds: {}, hiddenAdIds: {},
+    addedBooks: [], editedBooks: {}, hiddenBookIds: {}
+  };
+
   /* ---------- dates ---------- */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function todayISO() {
@@ -1990,6 +2143,7 @@
     var present = {}, added = 0;
     state.items.forEach(function (it) { if (it && it.id) present[it.id] = true; });
     SEED.forEach(function (s) {
+      if (publicCatalog.hiddenAdIds[s.id]) return;
       if (!present[s.id] && !state.dropped[s.id]) { state.items.push(Object.assign({}, s)); added++; }
     });
     if (added) save();
@@ -2882,6 +3036,7 @@
     state.memos = {};
     state.watched = {};
     state.dropped = {};
+    if (publicCatalog.loaded) applyPublicCatalogToState();
     save();
     view = { q: '', country: '전체', category: '전체', bookmarkOnly: false, unseenOnly: false, sort: 'added-desc' };
     $('#search').value = '';
@@ -3034,6 +3189,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        if (!$('#adminModal').hidden) { closeAdminModal(); return; }
         if (!$('#authModal').hidden) { closeAuthModal(); return; }
         if (!$('#addModal').hidden) { closeAdd(); return; }
         if (!$('#modal').hidden) { closePlayer(); return; }
@@ -3045,16 +3201,16 @@
         stepPlayer(e.key === 'ArrowRight' ? 1 : -1);
         return;
       }
-      if (e.key === '/' && !typing && $('#modal').hidden && $('#addModal').hidden && $('#authModal').hidden && bookState.mode === 'ads') {
+      if (e.key === '/' && !typing && $('#modal').hidden && $('#addModal').hidden && $('#authModal').hidden && $('#adminModal').hidden && bookState.mode === 'ads') {
         e.preventDefault();
         $('#search').focus();
       }
-      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'n' || e.key === 'N') && !typing && $('#modal').hidden && $('#addModal').hidden && $('#authModal').hidden && bookState.mode === 'ads') {
+      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'n' || e.key === 'N') && !typing && $('#modal').hidden && $('#addModal').hidden && $('#authModal').hidden && $('#adminModal').hidden && bookState.mode === 'ads') {
         e.preventDefault();
         openAdd();
       }
       if (e.key === 'Tab') {
-        var openModal = !$('#authModal').hidden ? $('#authModal') : (!$('#addModal').hidden ? $('#addModal') : (!$('#modal').hidden ? $('#modal') : null));
+        var openModal = !$('#adminModal').hidden ? $('#adminModal') : (!$('#authModal').hidden ? $('#authModal') : (!$('#addModal').hidden ? $('#addModal') : (!$('#modal').hidden ? $('#modal') : null)));
         if (openModal) {
           var focusables = $$('a[href], button:not([disabled]), textarea, input, select', openModal).filter(function (el) {
             return el.offsetParent !== null;
@@ -3094,6 +3250,7 @@
     var present = {}, added = 0;
     bookState.books.forEach(function (b) { if (b && b.id) present[b.id] = true; });
     BOOK_SEED.forEach(function (s) {
+      if (publicCatalog.hiddenBookIds[s.id]) return;
       if (!present[s.id] && !bookState.dropped[s.id]) { bookState.books.push(copyBook(s)); added++; }
     });
     if (added) saveBooks();
@@ -3729,6 +3886,7 @@
         bookState.notes = {};
         bookState.read = {};
         bookState.dropped = {};
+        if (publicCatalog.loaded) applyPublicCatalogToState();
         saveBooks();
         bookView = { q: '', group: '전체', category: '전체', bookmarkOnly: false, unseenOnly: false, sort: 'added-desc' };
         $('#bookSearch').value = '';
@@ -3943,12 +4101,14 @@
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     modal.setAttribute('aria-hidden', 'true');
-    if ($('#addModal').hidden && $('#modal').hidden && $('#reader').hidden) document.body.classList.remove('is-locked');
+    var adminModal = $('#adminModal');
+    if ($('#addModal').hidden && $('#modal').hidden && $('#reader').hidden && (!adminModal || adminModal.hidden)) document.body.classList.remove('is-locked');
     if (authLastFocused && authLastFocused.focus) authLastFocused.focus();
   }
   function renderAuthUI() {
     var loginBtn = $('#authLoginBtn');
     var badge = $('#authBadge');
+    var adminBtnEl = $('#adminBtn');
     if (!loginBtn || !badge) return;
     var user = cloud.user;
     if (user) {
@@ -3975,6 +4135,14 @@
     } else {
       loginBtn.hidden = false;
       badge.hidden = true;
+    }
+    if (adminBtnEl) {
+      var isAdmin = isAdminUser();
+      adminBtnEl.hidden = !isAdmin;
+      if (!isAdmin) {
+        var adminModalEl = $('#adminModal');
+        if (adminModalEl && !adminModalEl.hidden) closeAdminModal();
+      }
     }
   }
   function setAuthStatus(state) {
@@ -4017,6 +4185,7 @@
           if (code && code !== 'auth/cancelled-popup-request' && code !== 'auth/popup-closed-by-user') showAuthError(friendlyAuthError(err));
         });
         renderAuthUI();
+        fetchPublicCatalog().then(function () { watchPublicCatalog(); });
         return true;
       })
       .catch(function () {
@@ -4398,6 +4567,7 @@
       } else {
         showToast(snap.exists ? '로그인했습니다 · 계정 기록과 같습니다' : '로그인했습니다 · 이 브라우저 기록을 계정에 저장합니다');
       }
+      if (publicCatalog.loaded) applyPublicCatalogToState();
       cloud.loading = false;
       return pushCloudNow();
     }).catch(function (err) {
@@ -4416,6 +4586,49 @@
     cloud.pushTimer = setTimeout(pushCloudNow, typeof delay === 'number' ? delay : 900);
   }
 
+  /* ---------- account: member summary (users/{uid}) ---------- */
+  function truthyIds(map) {
+    var out = [];
+    if (!map || typeof map !== 'object') return out;
+    Object.keys(map).forEach(function (k) { if (map[k]) out.push(k); });
+    return out;
+  }
+  function userProviderId(user) {
+    if (!user) return '';
+    if (user.uid && String(user.uid).indexOf('kakao:') === 0) return 'kakao';
+    var pid = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || '';
+    return pid;
+  }
+  function buildMemberSummary(user) {
+    var watchedIds = truthyIds(state.watched);
+    var adBookmarkIds = truthyIds(state.bookmarks);
+    var bookReadIds = truthyIds(bookState.read);
+    var bookBookmarkIds = truthyIds(bookState.bookmarks);
+    var email = user.email || '';
+    var displayName = user.displayName || (email ? email.split('@')[0] : '');
+    return {
+      uid: user.uid,
+      email: email,
+      displayName: displayName,
+      photoURL: user.photoURL || '',
+      provider: userProviderId(user),
+      lastSeenAt: firebase.firestore.FieldValue.serverTimestamp(),
+      lastSeenAtMs: Date.now(),
+      adsWatchedCount: watchedIds.length,
+      adsBookmarksCount: adBookmarkIds.length,
+      booksReadCount: bookReadIds.length,
+      booksBookmarksCount: bookBookmarkIds.length,
+      watchedIds: watchedIds,
+      adBookmarkIds: adBookmarkIds,
+      bookReadIds: bookReadIds,
+      bookBookmarkIds: bookBookmarkIds
+    };
+  }
+  function memberSummaryRef(user) {
+    if (!cloud.db || !user) return null;
+    return cloud.db.collection('users').doc(user.uid);
+  }
+
   function pushCloudNow() {
     if (!cloud.ready || !cloud.user || cloud.loading) return Promise.resolve(false);
     var ref = cloudDocRef();
@@ -4425,7 +4638,12 @@
     cloud.dirty = false;
     setAuthStatus('saving');
     var payload = buildCloudPayload(cloud.user);
-    return ref.set(payload, { merge: true }).then(function () {
+    var writes = [ref.set(payload, { merge: true })];
+    var summaryRef = memberSummaryRef(cloud.user);
+    if (summaryRef) {
+      writes.push(summaryRef.set(buildMemberSummary(cloud.user), { merge: true }).catch(function () { return null; }));
+    }
+    return Promise.all(writes).then(function () {
       cloud.pushing = false;
       cloud.lastError = '';
       setAuthStatus('synced');
@@ -4495,6 +4713,869 @@
     });
   }
 
+  /* ============================================================
+     Admin mode — comforter365@gmail.com (Google, email verified)
+     ============================================================ */
+  var ADMIN_EMAIL = 'comforter365@gmail.com';
+  var adminState = {
+    tab: 'dash',
+    members: null, membersLoading: false, membersError: '',
+    editing: null, addOpen: { ad: false, book: false },
+    busy: false, catError: ''
+  };
+  var adminEventsBound = false;
+
+  function isAdminUser() {
+    var u = cloud.user;
+    return !!(u && u.email === ADMIN_EMAIL && u.emailVerified === true);
+  }
+
+  function adminEsc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+    });
+  }
+
+  /* ---------- public catalog: normalize & apply ---------- */
+  function toIdMap(v) {
+    var out = {};
+    if (Array.isArray(v)) {
+      v.forEach(function (x) { if (x !== null && x !== undefined && String(x)) out[String(x)] = true; });
+    } else if (v && typeof v === 'object') {
+      Object.keys(v).forEach(function (k) { if (v[k]) out[k] = true; });
+    }
+    return out;
+  }
+  function normalizeOverrides(v) {
+    var out = {};
+    if (Array.isArray(v)) {
+      v.forEach(function (o) { if (o && typeof o === 'object' && o.id) out[String(o.id)] = Object.assign({}, o); });
+    } else if (v && typeof v === 'object') {
+      Object.keys(v).forEach(function (k) { if (v[k] && typeof v[k] === 'object') out[k] = Object.assign({}, v[k]); });
+    }
+    return out;
+  }
+  function normalizeCatalog(raw) {
+    raw = (raw && typeof raw === 'object') ? raw : {};
+    var cat = { addedAds: [], editedAds: {}, hiddenAdIds: {}, addedBooks: [], editedBooks: {}, hiddenBookIds: {} };
+    if (Array.isArray(raw.addedAds)) {
+      raw.addedAds.forEach(function (a) { var it = cleanItem(a, todayISO()); if (it) cat.addedAds.push(it); });
+    }
+    cat.editedAds = normalizeOverrides(raw.editedAds);
+    cat.hiddenAdIds = toIdMap(raw.hiddenAdIds);
+    if (Array.isArray(raw.addedBooks)) {
+      raw.addedBooks.forEach(function (b) { var bk = cleanBook(b, todayISO()); if (bk) cat.addedBooks.push(bk); });
+    }
+    cat.editedBooks = normalizeOverrides(raw.editedBooks);
+    cat.hiddenBookIds = toIdMap(raw.hiddenBookIds);
+    return cat;
+  }
+  function stableMap(m) {
+    var out = {};
+    Object.keys(m || {}).filter(function (k) { return m[k]; }).sort().forEach(function (k) {
+      var v = m[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        var o = {};
+        Object.keys(v).sort().forEach(function (kk) { o[kk] = v[kk]; });
+        out[k] = o;
+      } else {
+        out[k] = v;
+      }
+    });
+    return out;
+  }
+  function catalogKey(cat) {
+    return JSON.stringify([
+      cat.addedAds, stableMap(cat.editedAds), Object.keys(cat.hiddenAdIds || {}).filter(function (k) { return cat.hiddenAdIds[k]; }).sort(),
+      cat.addedBooks, stableMap(cat.editedBooks), Object.keys(cat.hiddenBookIds || {}).filter(function (k) { return cat.hiddenBookIds[k]; }).sort()
+    ]);
+  }
+  function catalogToPayload(cat) {
+    var payload = {
+      addedAds: (cat.addedAds || []).map(function (a) { return Object.assign({}, a); }),
+      editedAds: stableMap(cat.editedAds || {}),
+      hiddenAdIds: Object.keys(cat.hiddenAdIds || {}).filter(function (k) { return cat.hiddenAdIds[k]; }).sort(),
+      addedBooks: (cat.addedBooks || []).map(function (b) { return copyBook(b); }),
+      editedBooks: stableMap(cat.editedBooks || {}),
+      hiddenBookIds: Object.keys(cat.hiddenBookIds || {}).filter(function (k) { return cat.hiddenBookIds[k]; }).sort(),
+      updatedAtMs: Date.now(),
+      updatedBy: (cloud.user && cloud.user.email) || ''
+    };
+    return payload;
+  }
+  function catalogBaseAd(id) {
+    for (var i = 0; i < SEED.length; i++) { if (SEED[i].id === id) return SEED[i]; }
+    for (var j = 0; j < publicCatalog.addedAds.length; j++) { if (publicCatalog.addedAds[j].id === id) return publicCatalog.addedAds[j]; }
+    return null;
+  }
+  function catalogBaseBook(id) {
+    for (var i = 0; i < BOOK_SEED.length; i++) { if (BOOK_SEED[i].id === id) return BOOK_SEED[i]; }
+    for (var j = 0; j < publicCatalog.addedBooks.length; j++) { if (publicCatalog.addedBooks[j].id === id) return publicCatalog.addedBooks[j]; }
+    return null;
+  }
+
+  /* 공용 카탈로그(추가·수정·숨김)를 이 브라우저의 목록에 병합한다. SEED/BOOK_SEED 배열 자체는 건드리지 않는다. */
+  function applyPublicCatalogToState() {
+    if (!publicCatalog.loaded) return false;
+    if (!booksReady) loadBooks();
+    var before = JSON.stringify(state.items) + '|' + JSON.stringify(bookState.books);
+    var hiddenAds = publicCatalog.hiddenAdIds || {};
+    var hiddenBooks = publicCatalog.hiddenBookIds || {};
+
+    var ads = [];
+    var seenA = {};
+    state.items.forEach(function (it) {
+      if (it && it.id && !hiddenAds[it.id]) { ads.push(it); seenA[it.id] = true; }
+    });
+    var addBaseAd = function (base) {
+      if (!base || !base.id || seenA[base.id] || hiddenAds[base.id] || state.dropped[base.id]) return;
+      ads.push(Object.assign({}, base));
+      seenA[base.id] = true;
+    };
+    SEED.forEach(addBaseAd);
+    publicCatalog.addedAds.forEach(addBaseAd);
+    state.items = ads.map(function (it) {
+      var base = catalogBaseAd(it.id);
+      var ov = publicCatalog.editedAds[it.id];
+      if (base) return cleanItem(Object.assign({}, base, ov || {}, { id: it.id }), base.addedAt || SEED_DATE) || it;
+      if (ov) return cleanItem(Object.assign({}, it, ov, { id: it.id }), it.addedAt || todayISO()) || it;
+      return it;
+    });
+
+    var books = [];
+    var seenB = {};
+    bookState.books.forEach(function (b) {
+      if (b && b.id && !hiddenBooks[b.id]) { books.push(b); seenB[b.id] = true; }
+    });
+    var addBaseBook = function (base) {
+      if (!base || !base.id || seenB[base.id] || hiddenBooks[base.id] || bookState.dropped[base.id]) return;
+      books.push(copyBook(base));
+      seenB[base.id] = true;
+    };
+    BOOK_SEED.forEach(addBaseBook);
+    publicCatalog.addedBooks.forEach(addBaseBook);
+    bookState.books = books.map(function (b) {
+      var base = catalogBaseBook(b.id);
+      var ov = publicCatalog.editedBooks[b.id];
+      if (base) return cleanBook(Object.assign({}, base, ov || {}, { id: b.id }), base.addedAt || '2026-12-18') || b;
+      if (ov) return cleanBook(Object.assign({}, b, ov, { id: b.id }), b.addedAt || '2026-12-18') || b;
+      return b;
+    });
+
+    var after = JSON.stringify(state.items) + '|' + JSON.stringify(bookState.books);
+    if (before === after) return false;
+    save();
+    saveBooks();
+    refreshAfterCloudMerge();
+    return true;
+  }
+
+  function applyPublicCatalogData(raw) {
+    var cat = normalizeCatalog(raw);
+    var key = catalogKey(cat);
+    publicCatalog.loaded = true;
+    if (key === publicCatalog.key) return false;
+    publicCatalog.key = key;
+    publicCatalog.addedAds = cat.addedAds;
+    publicCatalog.editedAds = cat.editedAds;
+    publicCatalog.hiddenAdIds = cat.hiddenAdIds;
+    publicCatalog.addedBooks = cat.addedBooks;
+    publicCatalog.editedBooks = cat.editedBooks;
+    publicCatalog.hiddenBookIds = cat.hiddenBookIds;
+    var changed = applyPublicCatalogToState();
+    var modal = $('#adminModal');
+    if (modal && !modal.hidden) renderAdminPane();
+    return changed;
+  }
+
+  function fetchPublicCatalog() {
+    if (!cloud.ready || !cloud.db) return Promise.resolve(false);
+    return cloud.db.collection('public').doc('catalog').get().then(function (snap) {
+      applyPublicCatalogData(snap.exists ? snap.data() : null);
+      return true;
+    }).catch(function () { return false; });
+  }
+
+  function watchPublicCatalog() {
+    if (!cloud.ready || !cloud.db || cloud.catalogUnsub) return;
+    try {
+      cloud.catalogUnsub = cloud.db.collection('public').doc('catalog').onSnapshot(function (snap) {
+        applyPublicCatalogData(snap.exists ? snap.data() : null);
+      }, function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- admin: data records ---------- */
+  function isSeedAdId(id) { for (var i = 0; i < SEED.length; i++) { if (SEED[i].id === id) return true; } return false; }
+  function isSeedBookId(id) { for (var i = 0; i < BOOK_SEED.length; i++) { if (BOOK_SEED[i].id === id) return true; } return false; }
+
+  function makeAdRecord(base, isSeed) {
+    var ov = publicCatalog.editedAds[base.id];
+    var it = cleanItem(Object.assign({}, base, ov || {}, { id: base.id }), base.addedAt || SEED_DATE) || Object.assign({}, base);
+    return { item: it, base: base, isSeed: isSeed, edited: !!(ov && Object.keys(ov).length), hidden: !!publicCatalog.hiddenAdIds[base.id] };
+  }
+  function adminAdRecords() {
+    var out = [], seen = {};
+    publicCatalog.addedAds.slice().sort(function (a, b) { return dateCmp(b, a); }).forEach(function (a) {
+      if (!a || !a.id || seen[a.id] || isSeedAdId(a.id)) return;
+      seen[a.id] = true;
+      out.push(makeAdRecord(a, false));
+    });
+    SEED.forEach(function (s) {
+      if (!s || !s.id || seen[s.id]) return;
+      seen[s.id] = true;
+      out.push(makeAdRecord(s, true));
+    });
+    return out;
+  }
+  function makeBookRecord(base, isSeed) {
+    var ov = publicCatalog.editedBooks[base.id];
+    var bk = cleanBook(Object.assign({}, base, ov || {}, { id: base.id }), base.addedAt || '2026-12-18') || copyBook(base);
+    return { item: bk, base: base, isSeed: isSeed, edited: !!(ov && Object.keys(ov).length), hidden: !!publicCatalog.hiddenBookIds[base.id] };
+  }
+  function adminBookRecords() {
+    var out = [], seen = {};
+    publicCatalog.addedBooks.slice().sort(function (a, b) { return dateCmp(b, a); }).forEach(function (b) {
+      if (!b || !b.id || seen[b.id] || isSeedBookId(b.id)) return;
+      seen[b.id] = true;
+      out.push(makeBookRecord(b, false));
+    });
+    BOOK_SEED.forEach(function (s) {
+      if (!s || !s.id || seen[s.id]) return;
+      seen[s.id] = true;
+      out.push(makeBookRecord(s, true));
+    });
+    return out;
+  }
+
+  /* ---------- admin: members & aggregation ---------- */
+  function adminMemberLastSeenMs(m) {
+    if (!m) return 0;
+    if (typeof m.lastSeenAtMs === 'number' && m.lastSeenAtMs > 0) return m.lastSeenAtMs;
+    var t = m.lastSeenAt;
+    if (t && typeof t.toMillis === 'function') { try { return t.toMillis(); } catch (e) {} }
+    if (t && typeof t.seconds === 'number') return t.seconds * 1000;
+    if (typeof t === 'number') return t;
+    return 0;
+  }
+  function adminFormatDate(ms) {
+    if (!ms) return '—';
+    var d = new Date(ms);
+    if (isNaN(d.getTime())) return '—';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function adminProviderLabel(p) {
+    if (p === 'google.com') return 'Google';
+    if (p === 'password') return '이메일';
+    if (p === 'kakao' || p === 'custom' || p === 'firebase') return '카카오';
+    return p || '기타';
+  }
+  function adminAggregate(members) {
+    var aw = {}, ab = {}, br = {}, bb = {};
+    (members || []).forEach(function (m) {
+      (Array.isArray(m.watchedIds) ? m.watchedIds : []).forEach(function (id) { aw[id] = (aw[id] || 0) + 1; });
+      (Array.isArray(m.adBookmarkIds) ? m.adBookmarkIds : []).forEach(function (id) { ab[id] = (ab[id] || 0) + 1; });
+      (Array.isArray(m.bookReadIds) ? m.bookReadIds : []).forEach(function (id) { br[id] = (br[id] || 0) + 1; });
+      (Array.isArray(m.bookBookmarkIds) ? m.bookBookmarkIds : []).forEach(function (id) { bb[id] = (bb[id] || 0) + 1; });
+    });
+    return { adWatch: aw, adBookmark: ab, bookRead: br, bookBookmark: bb };
+  }
+  function adminTopAds(agg) {
+    var recMap = {};
+    adminAdRecords().forEach(function (r) { recMap[r.item.id] = r; });
+    var ids = {};
+    Object.keys(agg.adWatch).forEach(function (k) { ids[k] = true; });
+    Object.keys(agg.adBookmark).forEach(function (k) { ids[k] = true; });
+    var list = Object.keys(ids).map(function (id) {
+      var rec = recMap[id];
+      return { id: id, item: rec ? rec.item : null, watch: agg.adWatch[id] || 0, bm: agg.adBookmark[id] || 0 };
+    });
+    list.sort(function (a, b) { return (b.watch + b.bm) - (a.watch + a.bm) || b.watch - a.watch || b.bm - a.bm; });
+    return list.slice(0, 5);
+  }
+  function adminTopBooks(agg) {
+    var recMap = {};
+    adminBookRecords().forEach(function (r) { recMap[r.item.id] = r; });
+    var ids = {};
+    Object.keys(agg.bookRead).forEach(function (k) { ids[k] = true; });
+    Object.keys(agg.bookBookmark).forEach(function (k) { ids[k] = true; });
+    var list = Object.keys(ids).map(function (id) {
+      var rec = recMap[id];
+      return { id: id, item: rec ? rec.item : null, read: agg.bookRead[id] || 0, bm: agg.bookBookmark[id] || 0 };
+    });
+    list.sort(function (a, b) { return (b.read + b.bm) - (a.read + a.bm) || b.read - a.read || b.bm - a.bm; });
+    return list.slice(0, 5);
+  }
+
+  /* ---------- admin: modal shell ---------- */
+  function setAdminTab(tab) {
+    if (tab !== 'dash' && tab !== 'ads' && tab !== 'books' && tab !== 'members') tab = 'dash';
+    adminState.tab = tab;
+    adminState.editing = null;
+    $$('#adminModal .admin__tab').forEach(function (b) {
+      var on = b.getAttribute('data-admintab') === tab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderAdminPane();
+    if (tab === 'members' || tab === 'dash') loadAdminMembers();
+  }
+
+  function openAdminModal() {
+    if (!isAdminUser()) return;
+    var modal = $('#adminModal');
+    if (!modal) return;
+    var body = $('#adminBody');
+    if (body) body.scrollTop = 0;
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    setAdminTab(adminState.tab);
+    loadAdminMembers();
+    fetchPublicCatalog();
+    setTimeout(function () { var c = $('.admin__close', modal); if (c) c.focus(); }, 40);
+  }
+  function closeAdminModal() {
+    var modal = $('#adminModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    adminState.editing = null;
+    if ($('#authModal').hidden && $('#addModal').hidden && $('#modal').hidden && $('#reader').hidden) document.body.classList.remove('is-locked');
+  }
+
+  function loadAdminMembers() {
+    if (!cloud.ready || !cloud.db || !isAdminUser()) return Promise.resolve();
+    if (adminState.membersLoading) return Promise.resolve();
+    adminState.membersLoading = true;
+    adminState.membersError = '';
+    var modal = $('#adminModal');
+    if (modal && !modal.hidden) renderAdminPane();
+    return cloud.db.collection('users').get().then(function (qs) {
+      var list = [];
+      qs.forEach(function (doc) {
+        var d = doc.data() || {};
+        d.uid = d.uid || doc.id;
+        list.push(d);
+      });
+      list.sort(function (a, b) { return adminMemberLastSeenMs(b) - adminMemberLastSeenMs(a); });
+      adminState.members = list;
+      adminState.membersLoading = false;
+      var m2 = $('#adminModal');
+      if (m2 && !m2.hidden) renderAdminPane();
+    }).catch(function (err) {
+      adminState.membersLoading = false;
+      adminState.membersError = (err && err.code) || 'error';
+      var m3 = $('#adminModal');
+      if (m3 && !m3.hidden) renderAdminPane();
+    });
+  }
+
+  /* ---------- admin: render ---------- */
+  function renderAdminPane() {
+    var body = $('#adminBody');
+    if (!body) return;
+    var pane = '';
+    if (adminState.tab === 'ads') pane = renderAdminAds();
+    else if (adminState.tab === 'books') pane = renderAdminBooks();
+    else if (adminState.tab === 'members') pane = renderAdminMembers();
+    else pane = renderAdminDash();
+    body.innerHTML = pane;
+    var urlInput = body.querySelector('input[name="url"]');
+    if (urlInput) bindAdminUrlPreview(urlInput);
+  }
+
+  function adminStatCell(k, v, s) {
+    return '<div class="admin-stat"><div class="admin-stat__k">' + adminEsc(k) + '</div><div class="admin-stat__v">' + adminEsc(v) + '</div>' + (s ? '<div class="admin-stat__s">' + adminEsc(s) + '</div>' : '') + '</div>';
+  }
+  function adminTopListHtml(list, type) {
+    if (!list) return '<div class="admin-empty">불러오는 중…</div>';
+    if (!list.length) return '<div class="admin-empty">아직 집계된 기록이 없습니다.</div>';
+    var html = '<ol class="admin-rank">';
+    list.forEach(function (row, i) {
+      var t = row.item ? (type === 'ad' ? (row.item.brand + ' · ' + row.item.title) : (row.item.title + ' · ' + row.item.author)) : row.id;
+      var s = row.item ? (type === 'ad' ? [row.item.category, row.item.country, String(row.item.year)].join(' · ') : [row.item.category, row.item.group, String(row.item.year)].join(' · ')) : '';
+      var v = type === 'ad' ? ('시청 ' + row.watch + ' · 북마크 ' + row.bm) : ('읽음 ' + row.read + ' · 저장 ' + row.bm);
+      html += '<li><span class="admin-rank__no">' + pad2(i + 1) + '</span><div class="admin-rank__main"><div class="admin-rank__t">' + adminEsc(t) + '</div>' + (s ? '<div class="admin-rank__s">' + adminEsc(s) + '</div>' : '') + '</div><span class="admin-rank__v">' + adminEsc(v) + '</span></li>';
+    });
+    html += '</ol>';
+    return html;
+  }
+
+  function renderAdminDash() {
+    var members = adminState.members;
+    var adsRecs = adminAdRecords(), bookRecs = adminBookRecords();
+    var adVisible = adsRecs.filter(function (r) { return !r.hidden; }).length;
+    var adAdded = adsRecs.filter(function (r) { return !r.isSeed; }).length;
+    var bkVisible = bookRecs.filter(function (r) { return !r.hidden; }).length;
+    var bkAdded = bookRecs.filter(function (r) { return !r.isSeed; }).length;
+    var html = '';
+    if (adminState.membersError) html += '<p class="admin-note admin-note--err">회원 목록을 불러오지 못했습니다 (' + adminEsc(adminState.membersError) + ').</p>';
+    if (adminState.catError) html += '<p class="admin-note admin-note--err">' + adminEsc(adminState.catError) + '</p>';
+    var total = members ? members.length : '—';
+    var weekAgo = Date.now() - 7 * 86400000;
+    var active = members ? members.filter(function (m) { return adminMemberLastSeenMs(m) >= weekAgo; }).length : '—';
+    html += '<div class="admin-stats">';
+    html += adminStatCell('총 가입 회원', total, members ? '누적 가입 계정' : '불러오는 중…');
+    html += adminStatCell('최근 7일 활성 회원', active, '최근 7일 내 접속');
+    html += adminStatCell('공용 광고', adVisible, '기본 ' + SEED.length + ' · 추가 ' + adAdded + ' · 숨김 ' + (adsRecs.length - adVisible));
+    html += adminStatCell('공용 책', bkVisible, '기본 ' + BOOK_SEED.length + ' · 추가 ' + bkAdded + ' · 숨김 ' + (bookRecs.length - bkVisible));
+    html += '</div>';
+    var agg = members ? adminAggregate(members) : null;
+    html += '<div class="admin-cols">';
+    html += '<section class="admin-sec"><div class="admin-sec__h"><span class="admin-sec__t">인기 광고 TOP 5</span><span class="admin-sec__n">시청 · 북마크</span></div>' + adminTopListHtml(agg ? adminTopAds(agg) : null, 'ad') + '</section>';
+    html += '<section class="admin-sec"><div class="admin-sec__h"><span class="admin-sec__t">인기 책 TOP 5</span><span class="admin-sec__n">읽음 · 저장</span></div>' + adminTopListHtml(agg ? adminTopBooks(agg) : null, 'book') + '</section>';
+    html += '</div>';
+    return html;
+  }
+
+  /* ---------- admin: ad form & list ---------- */
+  function adminAdFormHtml(mode, rec) {
+    var isEdit = mode === 'edit';
+    var it = rec ? rec.item : { brand: '', title: '', country: '국내', category: CATEGORIES[0], duration: '30초', year: CURRENT_YEAR, insight: '', criticComment: '' };
+    var formId = isEdit ? 'adminEditAdForm' : 'adminAddAdForm';
+    var categoryOpts = CATEGORIES.map(function (c) { return '<option value="' + adminEsc(c) + '"' + (it.category === c ? ' selected' : '') + '>' + adminEsc(c) + '</option>'; }).join('');
+    var html = '';
+    html += '<form class="form admin-form' + (isEdit ? ' admin-form--edit' : '') + '" id="' + formId + '" data-adm-form="ad" data-adm-mode="' + mode + '" data-adm-id="' + adminEsc(isEdit ? it.id : '') + '" novalidate>';
+    html += '<div class="admin-form__h"><div class="admin-form__t">' + (isEdit ? '공용 광고 수정<em>' + adminEsc(it.brand + ' · ' + it.title) + '</em>' : '새 공용 광고 추가') + '</div>';
+    if (isEdit) html += '<button class="abtn" type="button" data-adm-action="cancel-edit">닫기</button>';
+    html += '</div>';
+    if (!isEdit) {
+      html += '<label class="field" for="aUrl"><span>YouTube 주소 또는 영상 ID *</span><input id="aUrl" name="url" type="text" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…  ·  youtu.be/…  ·  shorts/…  ·  11자리 ID"></label>';
+      html += '<div class="preview" id="aPreview" hidden><img id="aThumb" alt=""><span id="aIdLabel"></span></div>';
+    }
+    html += '<div class="admin-form__grid">';
+    html += '<label class="field" for="' + formId + 'Brand"><span>브랜드 *</span><input id="' + formId + 'Brand" name="brand" type="text" maxlength="40" value="' + adminEsc(it.brand) + '" placeholder="예: 배달의민족"></label>';
+    html += '<label class="field" for="' + formId + 'Title"><span>제목 *</span><input id="' + formId + 'Title" name="title" type="text" maxlength="120" value="' + adminEsc(it.title) + '" placeholder="예: 명화 패러디편"></label>';
+    html += '<label class="field" for="' + formId + 'Category"><span>카테고리</span><select id="' + formId + 'Category" name="category">' + categoryOpts + '</select></label>';
+    html += '<label class="field" for="' + formId + 'Country"><span>국가</span><select id="' + formId + 'Country" name="country"><option value="국내"' + (it.country === '국내' ? ' selected' : '') + '>국내</option><option value="해외"' + (it.country === '해외' ? ' selected' : '') + '>해외</option></select></label>';
+    html += '<label class="field" for="' + formId + 'Duration"><span>길이</span><input id="' + formId + 'Duration" name="duration" type="text" maxlength="12" value="' + adminEsc(it.duration) + '" placeholder="예: 30초"></label>';
+    html += '<label class="field" for="' + formId + 'Year"><span>연도</span><input id="' + formId + 'Year" name="year" type="number" min="1990" max="2035" step="1" value="' + adminEsc(it.year) + '"></label>';
+    html += '</div>';
+    html += '<label class="field" for="' + formId + 'Insight"><span>한 줄 인사이트</span><textarea id="' + formId + 'Insight" name="insight" rows="3" maxlength="400" placeholder="이 광고가 던진 아이디어를 한 줄로 적어 주세요.">' + adminEsc(it.insight) + '</textarea></label>';
+    html += '<label class="field" for="' + formId + 'Critic"><span>평론 코멘트</span><textarea id="' + formId + 'Critic" name="critic" rows="3" maxlength="600" placeholder="이 아이디어가 왜 통하는지 — 후킹, 반전, 시각적 은유, 구조를 한두 문장으로.">' + adminEsc(it.criticComment) + '</textarea></label>';
+    html += '<div class="admin-form__actions"><span class="admin-form__msg" data-adm-msg></span>';
+    if (isEdit && rec && rec.edited) html += '<button class="abtn" type="button" data-adm-action="reset-edit" data-type="ad" data-id="' + adminEsc(it.id) + '">수정 되돌리기</button>';
+    if (isEdit) html += '<button class="abtn" type="button" data-adm-action="cancel-edit">취소</button>';
+    html += '<button class="abtn abtn--ink" type="submit"' + (adminState.busy ? ' disabled' : '') + '>' + (isEdit ? '수정 저장' : '공용 광고로 추가') + '</button>';
+    html += '</div></form>';
+    return html;
+  }
+
+  function renderAdminAds() {
+    var recs = adminAdRecords();
+    var visible = recs.filter(function (r) { return !r.hidden; }).length;
+    var html = '';
+    if (adminState.catError) html += '<p class="admin-note admin-note--err">' + adminEsc(adminState.catError) + '</p>';
+    html += '<div class="admin-toolbar"><span class="admin-toolbar__info">공용 광고 ' + recs.length + '편 · 노출 ' + visible + ' · 숨김 ' + (recs.length - visible) + '</span>';
+    if (!adminState.editing || adminState.editing.type !== 'ad') {
+      html += '<button class="abtn abtn--ink" type="button" data-adm-action="toggle-add" data-type="ad">' + (adminState.addOpen.ad ? '추가 폼 닫기' : '＋ 새 공용 광고 추가') + '</button>';
+    }
+    html += '</div>';
+    if (adminState.editing && adminState.editing.type === 'ad') {
+      var erec = recs.filter(function (r) { return r.item.id === adminState.editing.id; })[0];
+      if (erec) html += adminAdFormHtml('edit', erec);
+    } else if (adminState.addOpen.ad) {
+      html += adminAdFormHtml('add', null);
+    }
+    html += '<ul class="admin-list">';
+    recs.forEach(function (r) {
+      var it = r.item;
+      html += '<li class="admin-row' + (r.hidden ? ' is-hidden' : '') + '" data-adm-row="ad" data-id="' + adminEsc(it.id) + '">';
+      html += '<img class="admin-thumb" src="' + adminEsc(thumbUrl(it.id)) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+      html += '<div class="admin-row__main"><div class="admin-row__t">' + adminEsc(it.brand + ' · ' + it.title) + '</div>';
+      html += '<div class="admin-row__s">' + adminEsc([it.category, it.country, it.duration, String(it.year), it.addedAt].join(' · ')) + '</div>';
+      html += '<div class="admin-row__badges">';
+      html += r.isSeed ? '<span class="admin-tag">기본</span>' : '<span class="admin-tag admin-tag--gold">공용 추가</span>';
+      if (r.edited) html += '<span class="admin-tag admin-tag--ink">수정됨</span>';
+      if (r.hidden) html += '<span class="admin-tag admin-tag--warn">숨김</span>';
+      html += '</div></div><div class="admin-row__acts">';
+      html += '<button class="abtn" type="button" data-adm-action="edit" data-type="ad" data-id="' + adminEsc(it.id) + '">수정</button>';
+      if (r.hidden) html += '<button class="abtn abtn--ink" type="button" data-adm-action="restore" data-type="ad" data-id="' + adminEsc(it.id) + '">복구</button>';
+      else html += '<button class="abtn abtn--danger" type="button" data-adm-action="hide" data-type="ad" data-id="' + adminEsc(it.id) + '">숨김</button>';
+      if (!r.isSeed) html += '<button class="abtn abtn--danger" type="button" data-adm-action="delete" data-type="ad" data-id="' + adminEsc(it.id) + '">영구 삭제</button>';
+      html += '</div></li>';
+    });
+    html += '</ul>';
+    return html;
+  }
+
+  /* ---------- admin: book form & list ---------- */
+  function adminBookFormHtml(mode, rec) {
+    var isEdit = mode === 'edit';
+    var it = rec ? rec.item : { title: '', author: '', translator: '', category: BOOK_CATEGORIES[0], group: BOOK_GROUPS[0], oneLiner: '', summary: '', keyInsights: ['', '', ''], recommendFor: '', criticComment: '' };
+    var formId = isEdit ? 'adminEditBookForm' : 'adminAddBookForm';
+    var catOpts = BOOK_CATEGORIES.map(function (c) { return '<option value="' + adminEsc(c) + '"' + (it.category === c ? ' selected' : '') + '>' + adminEsc(c) + '</option>'; }).join('');
+    var grpOpts = BOOK_GROUPS.map(function (c) { return '<option value="' + adminEsc(c) + '"' + (it.group === c ? ' selected' : '') + '>' + adminEsc(c) + '</option>'; }).join('');
+    var insights = it.keyInsights || [];
+    var html = '';
+    html += '<form class="form admin-form' + (isEdit ? ' admin-form--edit' : '') + '" id="' + formId + '" data-adm-form="book" data-adm-mode="' + mode + '" data-adm-id="' + adminEsc(isEdit ? it.id : '') + '" novalidate>';
+    html += '<div class="admin-form__h"><div class="admin-form__t">' + (isEdit ? '공용 책 수정<em>' + adminEsc(it.title + ' · ' + it.author) + '</em>' : '새 공용 책 추가') + '</div>';
+    if (isEdit) html += '<button class="abtn" type="button" data-adm-action="cancel-edit">닫기</button>';
+    html += '</div>';
+    html += '<div class="admin-form__grid">';
+    html += '<label class="field" for="' + formId + 'Title"><span>제목 *</span><input id="' + formId + 'Title" name="title" type="text" maxlength="120" value="' + adminEsc(it.title) + '" placeholder="예: 1984"></label>';
+    html += '<label class="field" for="' + formId + 'Author"><span>저자 *</span><input id="' + formId + 'Author" name="author" type="text" maxlength="80" value="' + adminEsc(it.author) + '" placeholder="예: 조지 오웰"></label>';
+    html += '<label class="field" for="' + formId + 'Translator"><span>역자</span><input id="' + formId + 'Translator" name="translator" type="text" maxlength="80" value="' + adminEsc(it.translator) + '" placeholder="예: 정회성"></label>';
+    html += '<label class="field" for="' + formId + 'Category"><span>분야</span><select id="' + formId + 'Category" name="category">' + catOpts + '</select></label>';
+    html += '<label class="field" for="' + formId + 'Group"><span>구분</span><select id="' + formId + 'Group" name="group">' + grpOpts + '</select></label>';
+    html += '<label class="field" for="' + formId + 'OneLiner"><span>한 줄 소개 <em>선택</em></span><input id="' + formId + 'OneLiner" name="oneLiner" type="text" maxlength="200" value="' + adminEsc(it.oneLiner) + '" placeholder="카드에 보여질 한 줄"></label>';
+    html += '</div>';
+    html += '<label class="field" for="' + formId + 'Summary"><span>3문단 요약 *</span><textarea id="' + formId + 'Summary" name="summary" rows="7" placeholder="첫째 문단&#10;&#10;둘째 문단&#10;&#10;셋째 문단 — 빈 줄로 문단을 구분합니다.">' + adminEsc(it.summary) + '</textarea></label>';
+    html += '<div class="admin-form__grid">';
+    html += '<label class="field" for="' + formId + 'Insight1"><span>핵심 인사이트 1 *</span><textarea id="' + formId + 'Insight1" name="insight1" rows="3" maxlength="300" placeholder="첫 번째 핵심">' + adminEsc(insights[0] || '') + '</textarea></label>';
+    html += '<label class="field" for="' + formId + 'Insight2"><span>핵심 인사이트 2 *</span><textarea id="' + formId + 'Insight2" name="insight2" rows="3" maxlength="300" placeholder="두 번째 핵심">' + adminEsc(insights[1] || '') + '</textarea></label>';
+    html += '<label class="field" for="' + formId + 'Insight3"><span>핵심 인사이트 3 *</span><textarea id="' + formId + 'Insight3" name="insight3" rows="3" maxlength="300" placeholder="세 번째 핵심">' + adminEsc(insights[2] || '') + '</textarea></label>';
+    html += '</div>';
+    html += '<label class="field" for="' + formId + 'Recommend"><span>추천 대상</span><textarea id="' + formId + 'Recommend" name="recommend" rows="2" maxlength="300" placeholder="이 책이 지금 필요한 사람">' + adminEsc(it.recommendFor) + '</textarea></label>';
+    html += '<label class="field" for="' + formId + 'Critic"><span>평론 코멘트</span><textarea id="' + formId + 'Critic" name="critic" rows="3" maxlength="600" placeholder="큐레이터의 평 — 이 책을 지금 읽어야 하는 이유">' + adminEsc(it.criticComment) + '</textarea></label>';
+    html += '<div class="admin-form__actions"><span class="admin-form__msg" data-adm-msg></span>';
+    if (isEdit && rec && rec.edited) html += '<button class="abtn" type="button" data-adm-action="reset-edit" data-type="book" data-id="' + adminEsc(it.id) + '">수정 되돌리기</button>';
+    if (isEdit) html += '<button class="abtn" type="button" data-adm-action="cancel-edit">취소</button>';
+    html += '<button class="abtn abtn--ink" type="submit"' + (adminState.busy ? ' disabled' : '') + '>' + (isEdit ? '수정 저장' : '공용 책으로 추가') + '</button>';
+    html += '</div></form>';
+    return html;
+  }
+
+  function renderAdminBooks() {
+    var recs = adminBookRecords();
+    var visible = recs.filter(function (r) { return !r.hidden; }).length;
+    var html = '';
+    if (adminState.catError) html += '<p class="admin-note admin-note--err">' + adminEsc(adminState.catError) + '</p>';
+    html += '<div class="admin-toolbar"><span class="admin-toolbar__info">공용 책 ' + recs.length + '권 · 노출 ' + visible + ' · 숨김 ' + (recs.length - visible) + '</span>';
+    if (!adminState.editing || adminState.editing.type !== 'book') {
+      html += '<button class="abtn abtn--ink" type="button" data-adm-action="toggle-add" data-type="book">' + (adminState.addOpen.book ? '추가 폼 닫기' : '＋ 새 공용 책 추가') + '</button>';
+    }
+    html += '</div>';
+    if (adminState.editing && adminState.editing.type === 'book') {
+      var erec = recs.filter(function (r) { return r.item.id === adminState.editing.id; })[0];
+      if (erec) html += adminBookFormHtml('edit', erec);
+    } else if (adminState.addOpen.book) {
+      html += adminBookFormHtml('add', null);
+    }
+    html += '<ul class="admin-list">';
+    recs.forEach(function (r) {
+      var b = r.item;
+      html += '<li class="admin-row' + (r.hidden ? ' is-hidden' : '') + '" data-adm-row="book" data-id="' + adminEsc(b.id) + '">';
+      html += '<div class="admin-cover" aria-hidden="true"><span>' + adminEsc(b.group === '베스트셀러' ? 'BEST' : 'CLASSIC') + '</span><b>' + adminEsc(b.title) + '</b><span>' + adminEsc(b.category) + '</span></div>';
+      html += '<div class="admin-row__main"><div class="admin-row__t">' + adminEsc(b.title + ' · ' + b.author) + '</div>';
+      html += '<div class="admin-row__s">' + adminEsc([b.category, b.group, b.translator ? b.translator + ' 옮김' : '', String(b.year), b.addedAt].filter(function (x) { return !!x; }).join(' · ')) + '</div>';
+      html += '<div class="admin-row__badges">';
+      html += r.isSeed ? '<span class="admin-tag">기본</span>' : '<span class="admin-tag admin-tag--gold">공용 추가</span>';
+      if (r.edited) html += '<span class="admin-tag admin-tag--ink">수정됨</span>';
+      if (r.hidden) html += '<span class="admin-tag admin-tag--warn">숨김</span>';
+      html += '</div></div><div class="admin-row__acts">';
+      html += '<button class="abtn" type="button" data-adm-action="edit" data-type="book" data-id="' + adminEsc(b.id) + '">수정</button>';
+      if (r.hidden) html += '<button class="abtn abtn--ink" type="button" data-adm-action="restore" data-type="book" data-id="' + adminEsc(b.id) + '">복구</button>';
+      else html += '<button class="abtn abtn--danger" type="button" data-adm-action="hide" data-type="book" data-id="' + adminEsc(b.id) + '">숨김</button>';
+      if (!r.isSeed) html += '<button class="abtn abtn--danger" type="button" data-adm-action="delete" data-type="book" data-id="' + adminEsc(b.id) + '">영구 삭제</button>';
+      html += '</div></li>';
+    });
+    html += '</ul>';
+    return html;
+  }
+
+  /* ---------- admin: members list ---------- */
+  function renderAdminMembers() {
+    var html = '';
+    html += '<div class="admin-toolbar"><span class="admin-toolbar__info">' + (adminState.members ? '가입 회원 ' + adminState.members.length + '명' : '회원 목록') + '</span>';
+    html += '<button class="abtn" type="button" data-adm-action="members-refresh">' + (adminState.membersLoading ? '불러오는 중…' : '새로고침') + '</button></div>';
+    if (adminState.membersError) html += '<p class="admin-note admin-note--err">회원 목록을 불러오지 못했습니다 (' + adminEsc(adminState.membersError) + ')</p>';
+    if (!adminState.members) {
+      html += '<div class="admin-empty">' + (adminState.membersLoading ? '회원 목록을 불러오는 중…' : '회원 목록이 없습니다.') + '</div>';
+      return html;
+    }
+    if (!adminState.members.length) {
+      html += '<div class="admin-empty">아직 가입한 회원이 없습니다.</div>';
+      return html;
+    }
+    html += '<ul class="admin-list">';
+    adminState.members.forEach(function (m) {
+      var name = m.displayName || (m.email ? String(m.email).split('@')[0] : '회원');
+      var avatar = m.photoURL ? '<img src="' + adminEsc(m.photoURL) + '" alt="" referrerpolicy="no-referrer">' : adminEsc(String(name).trim().charAt(0).toUpperCase() || 'A');
+      html += '<li class="admin-row admin-member" data-adm-row="member" data-id="' + adminEsc(m.uid || '') + '">';
+      html += '<span class="admin-avatar">' + avatar + '</span>';
+      html += '<div class="admin-row__main"><div class="admin-row__t">' + adminEsc(name) + '</div>';
+      html += '<div class="admin-member__sub"><span class="admin-member__mail">' + adminEsc(m.email || '이메일 없음') + '</span><span class="admin-tag">' + adminEsc(adminProviderLabel(m.provider)) + '</span></div>';
+      html += '<div class="admin-row__s">최근 접속 ' + adminEsc(adminFormatDate(adminMemberLastSeenMs(m))) + '</div></div>';
+      html += '<div class="admin-row__acts"><span class="admin-tag">시청 ' + adminEsc(m.adsWatchedCount || 0) + '</span><span class="admin-tag">북마크 ' + adminEsc(m.adsBookmarksCount || 0) + '</span><span class="admin-tag">읽음 ' + adminEsc(m.booksReadCount || 0) + '</span><span class="admin-tag">책 저장 ' + adminEsc(m.booksBookmarksCount || 0) + '</span></div>';
+      html += '</li>';
+    });
+    html += '</ul>';
+    return html;
+  }
+
+  /* ---------- admin: catalog writes ---------- */
+  function catalogWrite(mutator, okMsg) {
+    if (!isAdminUser()) { showToast('관리자만 변경할 수 있습니다'); return Promise.resolve(false); }
+    if (!cloud.ready || !cloud.db) { adminState.catError = 'Firestore에 연결되지 않아 저장할 수 없습니다.'; renderAdminPane(); return Promise.resolve(false); }
+    if (adminState.busy) return Promise.resolve(false);
+    var next = JSON.parse(JSON.stringify({
+      addedAds: publicCatalog.addedAds, editedAds: publicCatalog.editedAds, hiddenAdIds: publicCatalog.hiddenAdIds,
+      addedBooks: publicCatalog.addedBooks, editedBooks: publicCatalog.editedBooks, hiddenBookIds: publicCatalog.hiddenBookIds
+    }));
+    try { if (mutator(next) === false) return Promise.resolve(false); } catch (err) { return Promise.resolve(false); }
+    adminState.busy = true;
+    adminState.catError = '';
+    var payload = catalogToPayload(next);
+    return cloud.db.collection('public').doc('catalog').set(payload, { merge: true }).then(function () {
+      adminState.busy = false;
+      applyPublicCatalogData(payload);
+      showToast(okMsg || '공용 카탈로그를 저장했습니다');
+      var modal = $('#adminModal');
+      if (modal && !modal.hidden) renderAdminPane();
+      return true;
+    }).catch(function (err) {
+      adminState.busy = false;
+      adminState.catError = '저장하지 못했습니다: ' + friendlyAuthError(err);
+      showToast('저장하지 못했습니다: ' + friendlyAuthError(err));
+      var modal = $('#adminModal');
+      if (modal && !modal.hidden) renderAdminPane();
+      return false;
+    });
+  }
+
+  function hideCatalogItem(type, id, hide) {
+    if (type === 'ad') {
+      catalogWrite(function (cat) {
+        if (hide) cat.hiddenAdIds[id] = true; else delete cat.hiddenAdIds[id];
+      }, hide ? '광고를 공용 목록에서 숨겼습니다' : '광고를 공용 목록에 복구했습니다');
+    } else {
+      catalogWrite(function (cat) {
+        if (hide) cat.hiddenBookIds[id] = true; else delete cat.hiddenBookIds[id];
+      }, hide ? '책을 공용 서가에서 숨겼습니다' : '책을 공용 서가에 복구했습니다');
+    }
+  }
+  function deleteCatalogAdded(type, id) {
+    if (!window.confirm((type === 'ad' ? '이 공용 광고를 카탈로그에서 완전히 삭제할까요? 되돌릴 수 없습니다.' : '이 공용 책을 카탈로그에서 완전히 삭제할까요? 되돌릴 수 없습니다.'))) return;
+    catalogWrite(function (cat) {
+      if (type === 'ad') {
+        cat.addedAds = cat.addedAds.filter(function (a) { return a.id !== id; });
+        delete cat.editedAds[id];
+        cat.hiddenAdIds[id] = true;
+      } else {
+        cat.addedBooks = cat.addedBooks.filter(function (b) { return b.id !== id; });
+        delete cat.editedBooks[id];
+        cat.hiddenBookIds[id] = true;
+      }
+    }, '공용 목록에서 삭제했습니다');
+  }
+  function resetCatalogEdit(type, id) {
+    adminState.editing = null;
+    catalogWrite(function (cat) {
+      if (type === 'ad') delete cat.editedAds[id]; else delete cat.editedBooks[id];
+    }, '수정을 되돌렸습니다');
+  }
+
+  /* ---------- admin: forms ---------- */
+  function bindAdminUrlPreview(input) {
+    var preview = $('#aPreview'), img = $('#aThumb'), label = $('#aIdLabel');
+    if (!preview || !img || !label) return;
+    var update = function () {
+      var vid = parseVideoId(input.value);
+      if (vid) {
+        preview.hidden = false;
+        img.src = thumbUrl(vid);
+        label.textContent = vid + ' · 썸네일 미리보기';
+      } else {
+        preview.hidden = true;
+        img.removeAttribute('src');
+        label.textContent = '';
+      }
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  function readAdForm(form) {
+    var f = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+    var y = parseInt(f('year'), 10);
+    return {
+      url: f('url'),
+      brand: f('brand'),
+      title: f('title'),
+      country: f('country') === '해외' ? '해외' : '국내',
+      category: f('category'),
+      duration: f('duration') || '30초',
+      year: isFinite(y) ? y : CURRENT_YEAR,
+      insight: f('insight'),
+      criticComment: f('critic')
+    };
+  }
+  function readBookForm(form) {
+    var f = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+    return {
+      title: f('title'),
+      author: f('author'),
+      translator: f('translator'),
+      category: f('category'),
+      group: f('group'),
+      oneLiner: f('oneLiner'),
+      summary: f('summary').replace(/\r\n/g, '\n'),
+      keyInsights: [f('insight1'), f('insight2'), f('insight3')],
+      recommendFor: f('recommend'),
+      criticComment: f('critic')
+    };
+  }
+  function diffAdOverride(base, cand) {
+    var baseItem = cleanItem(Object.assign({}, base), base.addedAt || SEED_DATE) || {};
+    var ov = {};
+    ['brand', 'title', 'country', 'category', 'duration', 'year', 'insight', 'criticComment'].forEach(function (k) {
+      if (String(cand[k]) !== String(baseItem[k] === undefined ? '' : baseItem[k])) ov[k] = cand[k];
+    });
+    return ov;
+  }
+  function diffBookOverride(base, cand) {
+    var baseItem = cleanBook(Object.assign({}, base), base.addedAt || '2026-12-18') || {};
+    var ov = {};
+    ['title', 'author', 'translator', 'category', 'group', 'oneLiner', 'summary', 'recommendFor', 'criticComment'].forEach(function (k) {
+      if (String(cand[k]) !== String(baseItem[k] === undefined ? '' : baseItem[k])) ov[k] = cand[k];
+    });
+    var a = (baseItem.keyInsights || []).join('\n');
+    var b = (cand.keyInsights || []).join('\n');
+    if (a !== b) ov.keyInsights = (cand.keyInsights || []).slice();
+    return ov;
+  }
+  function newBookId() {
+    return 'b-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function onAdminBodySubmit(e) {
+    var form = e.target;
+    if (!form || !form.getAttribute || !form.getAttribute('data-adm-form')) return;
+    e.preventDefault();
+    if (adminState.busy) return;
+    var type = form.getAttribute('data-adm-form');
+    var mode = form.getAttribute('data-adm-mode');
+    var id = form.getAttribute('data-adm-id');
+    var msgEl = form.querySelector('[data-adm-msg]');
+    var fail = function (msg) { if (msgEl) msgEl.textContent = msg; };
+
+    if (type === 'ad') {
+      var raw = readAdForm(form);
+      if (!raw.brand) { fail('브랜드를 입력해 주세요.'); return; }
+      if (!raw.title) { fail('제목을 입력해 주세요.'); return; }
+      if (mode === 'add') {
+        var vid = parseVideoId(raw.url);
+        if (!vid) { fail('YouTube 주소에서 영상 ID를 찾지 못했습니다. 주소를 다시 확인해 주세요.'); return; }
+        var dup = adminAdRecords().some(function (r) { return r.item.id === vid; });
+        if (dup) { fail('이미 공용 광고 목록에 있는 영상입니다.'); return; }
+        var item = cleanItem(Object.assign({}, raw, { id: vid, addedAt: todayISO() }), todayISO());
+        if (!item) { fail('광고 정보를 확인해 주세요.'); return; }
+        catalogWrite(function (cat) {
+          cat.addedAds.unshift(item);
+          delete cat.hiddenAdIds[item.id];
+        }, '공용 광고를 추가했습니다').then(function (ok) {
+          if (ok) { adminState.addOpen.ad = false; renderAdminPane(); }
+        });
+      } else {
+        var rec = adminAdRecords().filter(function (r) { return r.item.id === id; })[0];
+        if (!rec) { fail('수정할 광고를 찾지 못했습니다.'); return; }
+        var cand = cleanItem(Object.assign({}, rec.base, raw, { id: id }), rec.base.addedAt || SEED_DATE);
+        if (!cand) { fail('광고 정보를 확인해 주세요.'); return; }
+        var override = diffAdOverride(rec.base, cand);
+        catalogWrite(function (cat) {
+          if (Object.keys(override).length) cat.editedAds[id] = override; else delete cat.editedAds[id];
+        }, '공용 광고를 수정했습니다').then(function (ok) {
+          if (ok) { adminState.editing = null; renderAdminPane(); }
+        });
+      }
+      return;
+    }
+
+    if (type === 'book') {
+      var rb = readBookForm(form);
+      if (!rb.title) { fail('제목을 입력해 주세요.'); return; }
+      if (!rb.author) { fail('저자를 입력해 주세요.'); return; }
+      if (!rb.summary) { fail('3문단 요약을 입력해 주세요.'); return; }
+      if (!rb.keyInsights[0] || !rb.keyInsights[1] || !rb.keyInsights[2]) { fail('핵심 인사이트 3개를 모두 입력해 주세요.'); return; }
+      rb.keyInsights = rb.keyInsights.filter(function (s) { return !!s; });
+      if (mode === 'add') {
+        var nid = newBookId();
+        var book = cleanBook(Object.assign({}, rb, {
+          id: nid, addedAt: todayISO(), readTime: '요약 3분', publisher: '', originalTitle: '', year: CURRENT_YEAR, rankNote: ''
+        }), todayISO());
+        if (!book) { fail('책 정보를 확인해 주세요.'); return; }
+        catalogWrite(function (cat) {
+          cat.addedBooks.unshift(book);
+          delete cat.hiddenBookIds[book.id];
+        }, '공용 책을 추가했습니다').then(function (ok) {
+          if (ok) { adminState.addOpen.book = false; renderAdminPane(); }
+        });
+      } else {
+        var brec = adminBookRecords().filter(function (r) { return r.item.id === id; })[0];
+        if (!brec) { fail('수정할 책을 찾지 못했습니다.'); return; }
+        var bcand = cleanBook(Object.assign({}, brec.base, rb, { id: id }), brec.base.addedAt || '2026-12-18');
+        if (!bcand) { fail('책 정보를 확인해 주세요.'); return; }
+        var bov = diffBookOverride(brec.base, bcand);
+        catalogWrite(function (cat) {
+          if (Object.keys(bov).length) cat.editedBooks[id] = bov; else delete cat.editedBooks[id];
+        }, '공용 책을 수정했습니다').then(function (ok) {
+          if (ok) { adminState.editing = null; renderAdminPane(); }
+        });
+      }
+    }
+  }
+
+  function findAdminAction(e) {
+    var el = e.target;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute('data-adm-action')) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function onAdminBodyClick(e) {
+    var el = findAdminAction(e);
+    if (!el) return;
+    var action = el.getAttribute('data-adm-action');
+    var type = el.getAttribute('data-type');
+    var id = el.getAttribute('data-id');
+    if (action === 'toggle-add') {
+      adminState.addOpen[type] = !adminState.addOpen[type];
+      adminState.editing = null;
+      renderAdminPane();
+    } else if (action === 'edit') {
+      adminState.editing = { type: type, id: id };
+      adminState.addOpen[type] = false;
+      renderAdminPane();
+      var body = $('#adminBody');
+      if (body) body.scrollTop = 0;
+    } else if (action === 'cancel-edit') {
+      adminState.editing = null;
+      renderAdminPane();
+    } else if (action === 'hide') {
+      hideCatalogItem(type, id, true);
+    } else if (action === 'restore') {
+      hideCatalogItem(type, id, false);
+    } else if (action === 'delete') {
+      deleteCatalogAdded(type, id);
+    } else if (action === 'reset-edit') {
+      resetCatalogEdit(type, id);
+    } else if (action === 'members-refresh') {
+      adminState.members = null;
+      loadAdminMembers();
+    }
+  }
+
+  function initAdminMode() {
+    if (adminEventsBound) return;
+    var btn = $('#adminBtn');
+    if (btn) btn.addEventListener('click', openAdminModal);
+    var modal = $('#adminModal');
+    if (modal) {
+      $$('[data-adminclose]', modal).forEach(function (el) { el.addEventListener('click', closeAdminModal); });
+      $$('.admin__tab', modal).forEach(function (tabEl) {
+        tabEl.addEventListener('click', function () { setAdminTab(tabEl.getAttribute('data-admintab')); });
+      });
+      var body = $('#adminBody');
+      if (body) {
+        body.addEventListener('click', onAdminBodyClick);
+        body.addEventListener('submit', onAdminBodySubmit);
+      }
+    }
+    adminEventsBound = true;
+  }
+
   /* ---------- init ---------- */
   function init() {
     load();
@@ -4507,6 +5588,7 @@
     bindBooks();
     renderAll();
     setMode(bookState.mode, false);
+    initAdminMode();
     initAuth();
 
     if (location.hash.indexOf('#book=') === 0) {
