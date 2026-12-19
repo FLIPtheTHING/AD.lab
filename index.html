@@ -1213,12 +1213,15 @@
   .gate__inner{
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:clamp(30px,5.2vh,54px); max-width:100%;
-    animation:gateRise .95s var(--ease) both;
   }
   .gate__logo{
     display:block; width:min(74vw,820px); max-width:100%; height:auto;
-    color:#111111; flex:none;
+    color:#111111; flex:none; overflow:visible;
   }
+  /* left → right cursive reveal: feathered SVG mask sweeps across the wordmark */
+  .gate__sweep{transform:translateX(0)}
+  .gate.is-reveal .gate__sweep{animation:gateReveal 1.4s cubic-bezier(.4,0,.2,1) both}
+  .gate.is-reveal .gate__enter{animation:gateEnterIn .55s var(--ease) .95s both}
   .gate__enter{
     display:inline-flex; align-items:center; gap:13px;
     margin:0; padding:9px 6px 11px 8px;
@@ -1237,7 +1240,8 @@
   .gate__enter:focus-visible .gate__arrow{transform:translateX(6px)}
   .gate__enter:focus-visible{outline:1px solid #111111; outline-offset:6px}
   #top:focus{outline:none}
-  @keyframes gateRise{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+  @keyframes gateReveal{from{transform:translateX(-270px)} to{transform:translateX(0)}}
+  @keyframes gateEnterIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
   @media (max-width:680px){
     .gate__logo{width:min(82vw,420px)}
     .gate__inner{gap:36px}
@@ -1247,6 +1251,9 @@
   @media (prefers-reduced-motion:reduce){
     .gate, .gate__arrow, .gate__enter{transition:none !important}
     .gate__inner{animation:none !important}
+    .gate.is-reveal .gate__sweep,
+    .gate.is-reveal .gate__enter{animation:none !important}
+    .gate__enter{opacity:1 !important}
   }
   </style>
   <noscript><style>.gate{display:none !important}html.intro-on,html.intro-on body{overflow:auto !important}</style></noscript>
@@ -1268,17 +1275,29 @@
   </script>
 </head>
 <body>
-<section class="gate" id="introGate" aria-label="AnD.lab 입장">
+<section class="gate is-reveal" id="introGate" aria-label="AnD.lab 입장">
   <div class="gate__inner">
     <svg class="gate__logo" viewBox="0 0 256 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="AnD.lab cursive logo">
-      <path d="M16 51 C 22 41 29 24 35 11 C 37 7 42 7 44 11 C 49 23 54 38 57 49"/>
-      <path d="M26 37 C 36 33 49 34 62 36"/>
-      <path d="M57 49 C 62 46 65 36 68 27 C 70 32 71 40 71 47 C 73 39 77 27 82 27 C 87 26 88 36 88 44 C 88 50 93 49 98 42"/>
-      <path d="M100 48 C 104 42 108 25 113 13 C 119 8 133 8 139 16 C 147 26 145 44 131 52 C 121 57 109 54 105 48 C 103 45 108 43 114 45"/>
-      <circle cx="154" cy="48.5" r="1.8" fill="currentColor" stroke="none"/>
-      <path d="M164 47 C 168 35 173 18 178 9 C 181 4 185 7 183 14 C 180 24 172 38 171 47 C 170 52 176 51 182 42"/>
-      <path d="M198 35 C 192 32 184 37 184 44 C 184 50 191 51 196 47 C 200 44 201 38 199 34 C 198 42 198 49 202 50 C 207 51 211 46 214 41"/>
-      <path d="M214 43 C 217 32 221 16 226 8 C 229 3 233 6 231 13 C 228 23 221 35 220 48 C 220 54 229 54 235 48 C 241 42 240 32 232 31 C 226 31 222 38 225 46 C 228 52 236 52 244 44 C 247 41 250 39 253 37"/>
+      <defs>
+        <linearGradient id="gateRevealGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#000000"/>
+          <stop offset="0.1" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#ffffff"/>
+        </linearGradient>
+        <mask id="gateRevealMask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="256" height="64">
+          <rect class="gate__sweep" x="-36" y="0" width="300" height="64" fill="url(#gateRevealGrad)"/>
+        </mask>
+      </defs>
+      <g mask="url(#gateRevealMask)">
+        <path d="M16 51 C 22 41 29 24 35 11 C 37 7 42 7 44 11 C 49 23 54 38 57 49"/>
+        <path d="M26 37 C 36 33 49 34 62 36"/>
+        <path d="M57 49 C 62 46 65 36 68 27 C 70 32 71 40 71 47 C 73 39 77 27 82 27 C 87 26 88 36 88 44 C 88 50 93 49 98 42"/>
+        <path d="M100 48 C 104 42 108 25 113 13 C 119 8 133 8 139 16 C 147 26 145 44 131 52 C 121 57 109 54 105 48 C 103 45 108 43 114 45"/>
+        <circle cx="154" cy="48.5" r="1.8" fill="currentColor" stroke="none"/>
+        <path d="M164 47 C 168 35 173 18 178 9 C 181 4 185 7 183 14 C 180 24 172 38 171 47 C 170 52 176 51 182 42"/>
+        <path d="M198 35 C 192 32 184 37 184 44 C 184 50 191 51 196 47 C 200 44 201 38 199 34 C 198 42 198 49 202 50 C 207 51 211 46 214 41"/>
+        <path d="M214 43 C 217 32 221 16 226 8 C 229 3 233 6 231 13 C 228 23 221 35 220 48 C 220 54 229 54 235 48 C 241 42 240 32 232 31 C 226 31 222 38 225 46 C 228 52 236 52 244 44 C 247 41 250 39 253 37"/>
+      </g>
     </svg>
     <button class="gate__enter" id="introEnter" type="button" aria-label="AnD.lab 입장">
       <span>Enter</span>
@@ -5906,11 +5925,12 @@
     introRemember(false);
     var gate = $('#introGate');
     if (!gate) return;
-    gate.classList.remove('is-leaving');
-    var inner = gate.querySelector('.gate__inner');
-    if (inner) { inner.style.animation = 'none'; void inner.offsetWidth; inner.style.animation = ''; }
+    gate.classList.remove('is-leaving', 'is-reveal');
     try { window.scrollTo(0, 0); } catch (e) {}
     document.documentElement.classList.add('intro-on');
+    /* restart the left → right logo reveal + Enter fade from the beginning */
+    void gate.offsetWidth;
+    gate.classList.add('is-reveal');
   }
   function initIntro() {
     var gate = $('#introGate');
