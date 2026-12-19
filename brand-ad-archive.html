@@ -897,6 +897,11 @@
     .head__tools .btn__text{display:none}
     .head__tools .btn svg{width:15px;height:15px}
     .btn--reels .reels__out{display:none}
+    .auth__badge{height:32px;padding:0 3px 0 4px;gap:5px}
+    .auth__avatar{width:22px;height:22px;font-size:9.5px}
+    .auth__who{max-width:68px}
+    .auth__out{padding:4px 6px;font-size:10px}
+    .auth .btn--auth{height:32px;padding:0 10px}
     .intro{padding:34px 0 26px;gap:18px}
     .eyebrow{margin-bottom:16px;font-size:9px;letter-spacing:.18em}
     .intro__title{font-size:clamp(30px,8.8vw,40px);line-height:1.18}
@@ -985,6 +990,67 @@
     .head__tools .ibtn{width:30px;height:30px}
     .head__tools .btn{height:30px;padding:0 9px}
   }
+  /* ============================================================
+     account (Firebase Auth)
+     ============================================================ */
+  .auth{display:flex;align-items:center;min-width:0}
+  .btn--auth{gap:6px;padding:0 14px}
+  .btn--auth svg{width:15px;height:15px}
+  .auth__badge{
+    display:flex;align-items:center;gap:7px;min-width:0;height:40px;padding:0 5px 0 6px;
+    border:1px solid var(--line);border-radius:999px;background:var(--paper-2);
+  }
+  .auth__avatar{
+    width:28px;height:28px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:0;overflow:hidden;
+  }
+  .auth__avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .auth__who{display:flex;flex-direction:column;line-height:1.2;min-width:0;max-width:150px}
+  .auth__name{font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .auth__mail{font-family:var(--mono);font-size:8.5px;letter-spacing:.01em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .auth__dot{width:5px;height:5px;border-radius:50%;background:var(--faint);flex:none}
+  .auth__badge[data-sync="loading"] .auth__dot,
+  .auth__badge[data-sync="saving"] .auth__dot{background:var(--gold);animation:authPulse 1.1s ease-in-out infinite}
+  .auth__badge[data-sync="synced"] .auth__dot{background:#3f8f5f}
+  .auth__badge[data-sync="error"] .auth__dot{background:#b23a25}
+  @keyframes authPulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .auth__out{
+    border:0;background:transparent;color:var(--muted);font-size:10.5px;font-weight:500;letter-spacing:.01em;
+    padding:5px 8px;border-radius:999px;white-space:nowrap;transition:background .16s,color .16s;
+  }
+  .auth__out:hover{background:var(--paper-3);color:var(--ink)}
+  .auth__panel{width:min(420px,100%)}
+  .auth__eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .auth__google{
+    width:100%;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;
+    font-size:13px;font-weight:500;letter-spacing:-.01em;transition:background .16s,border-color .16s,opacity .16s;
+  }
+  .auth__google:hover{background:var(--ink-soft);border-color:var(--ink-soft)}
+  .auth__google:disabled{opacity:.55;cursor:default}
+  .auth__google svg{width:17px;height:17px;flex:none}
+  .auth__divider{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--faint);font-size:10.5px;letter-spacing:.02em}
+  .auth__divider::before,.auth__divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .auth__tabs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper-2);margin-bottom:16px}
+  .auth__tab{
+    flex:1;height:32px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+    font-size:12px;font-weight:500;letter-spacing:-.01em;transition:background .16s,color .16s;
+  }
+  .auth__tab:hover{color:var(--ink)}
+  .auth__tab.is-active{background:var(--ink);color:var(--paper)}
+  .auth__panel .field{margin-bottom:12px}
+  .auth__panel .field input{padding:11px 12px}
+  .auth__submit{width:100%;height:44px;margin-top:4px;font-size:12.5px}
+  .auth__submit:disabled{opacity:.55;cursor:default}
+  .auth__notice{margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);background:var(--paper-2);border-radius:2px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .auth__link{display:inline-block;margin:12px 0 0;padding:0;border:0;background:transparent;color:var(--muted);font-size:11.5px;text-decoration:underline;text-underline-offset:3px}
+  .auth__link:hover{color:var(--ink)}
+  .auth__busy{margin:10px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
+  .auth__fine{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;line-height:1.7;letter-spacing:.02em;color:var(--faint)}
+  @media (max-width:880px){
+    .auth__mail{display:none}
+    .auth__who{max-width:84px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
     html{scroll-behavior:auto}
@@ -1038,6 +1104,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span class="btn__text">광고 추가</span>
       </button>
+      <div class="auth" id="authBox">
+        <button class="btn btn--auth" id="authLoginBtn" type="button" title="Google 또는 이메일로 로그인">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 19.5c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5"/></svg>
+          <span class="btn__text">로그인</span>
+        </button>
+        <div class="auth__badge" id="authBadge" hidden data-sync="idle">
+          <span class="auth__avatar" id="authAvatar" aria-hidden="true"></span>
+          <span class="auth__who"><span class="auth__name" id="authName"></span><span class="auth__mail" id="authMail"></span></span>
+          <span class="auth__dot" aria-hidden="true"></span>
+          <button class="auth__out" id="authLogoutBtn" type="button" title="로그아웃">로그아웃</button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -1452,6 +1530,37 @@
         <button class="btn btn--ink btn--sm" type="submit">아카이브에 추가</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="sheet" id="authModal" hidden>
+  <div class="sheet__veil" data-authclose></div>
+  <div class="sheet__panel auth__panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="sheet__close" type="button" data-authclose aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="auth__eyebrow">AnD.lab account</p>
+    <h2 class="form__title" id="authTitle">로그인</h2>
+    <p class="form__hint">로그인하면 <b>시청 기록·북마크·메모</b>와 <b>책 요약 읽음 기록</b>이 계정에 저장되어 다른 기기에서도 이어집니다. 로그인하지 않아도 이 브라우저에 그대로 저장됩니다.</p>
+    <button class="auth__google" id="authGoogleBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.09 3.57-5.16 3.57-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.87-3c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.29a7.2 7.2 0 0 1 0-4.58V6.61H1.29a12 12 0 0 0 0 10.78l4-3.1z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.6 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l4 3.1C6.23 6.87 8.88 4.76 12 4.76z"/></svg>
+      <span>Google로 계속하기</span>
+    </button>
+    <div class="auth__divider"><span>또는 이메일로</span></div>
+    <div class="auth__tabs" role="tablist" aria-label="이메일 로그인 방식">
+      <button class="auth__tab is-active" type="button" role="tab" aria-selected="true" data-authtab="signin">로그인</button>
+      <button class="auth__tab" type="button" role="tab" aria-selected="false" data-authtab="signup">회원가입</button>
+    </div>
+    <form id="authEmailForm" novalidate>
+      <label class="field" for="authEmail"><span>이메일</span><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+      <label class="field" for="authPassword"><span>비밀번호</span><input id="authPassword" type="password" autocomplete="current-password" placeholder="6자 이상"></label>
+      <p class="field__error" id="authError" role="alert" hidden></p>
+      <p class="auth__notice" id="authNotice" role="status" hidden></p>
+      <button class="btn btn--ink auth__submit" id="authSubmit" type="submit">이메일로 로그인</button>
+    </form>
+    <button class="auth__link" id="authForgotBtn" type="button">비밀번호를 잊으셨나요?</button>
+    <p class="auth__busy" id="authBusy" role="status" hidden></p>
+    <p class="auth__fine">로그인 정보는 Firebase Authentication에, 기록은 본인 계정 전용 Firestore 문서에만 저장됩니다. 로그아웃해도 이 브라우저의 기록은 남습니다.</p>
   </div>
 </div>
 
@@ -1877,6 +1986,7 @@
     try { return localStorage.getItem(STORE_KEY); } catch (e) { storageOk = false; return null; }
   }
   function save() {
+    noteLocalChange();
     if (!storageOk) return;
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
@@ -2912,6 +3022,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
+        if (!$('#authModal').hidden) { closeAuthModal(); return; }
         if (!$('#addModal').hidden) { closeAdd(); return; }
         if (!$('#modal').hidden) { closePlayer(); return; }
       }
@@ -2922,16 +3033,16 @@
         stepPlayer(e.key === 'ArrowRight' ? 1 : -1);
         return;
       }
-      if (e.key === '/' && !typing && $('#modal').hidden && $('#addModal').hidden && bookState.mode === 'ads') {
+      if (e.key === '/' && !typing && $('#modal').hidden && $('#addModal').hidden && $('#authModal').hidden && bookState.mode === 'ads') {
         e.preventDefault();
         $('#search').focus();
       }
-      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'n' || e.key === 'N') && !typing && $('#modal').hidden && $('#addModal').hidden && bookState.mode === 'ads') {
+      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'n' || e.key === 'N') && !typing && $('#modal').hidden && $('#addModal').hidden && $('#authModal').hidden && bookState.mode === 'ads') {
         e.preventDefault();
         openAdd();
       }
       if (e.key === 'Tab') {
-        var openModal = !$('#addModal').hidden ? $('#addModal') : (!$('#modal').hidden ? $('#modal') : null);
+        var openModal = !$('#authModal').hidden ? $('#authModal') : (!$('#addModal').hidden ? $('#addModal') : (!$('#modal').hidden ? $('#modal') : null));
         if (openModal) {
           var focusables = $$('a[href], button:not([disabled]), textarea, input, select', openModal).filter(function (el) {
             return el.offsetParent !== null;
@@ -3008,6 +3119,7 @@
     };
   }
   function saveBooks() {
+    noteLocalChange();
     if (!storageOk) return;
     try {
       localStorage.setItem(BOOK_KEY, JSON.stringify({
@@ -3688,6 +3800,591 @@
     });
   }
 
+  /* ============================================================
+     Account — Firebase Auth (Google · Email) + Firestore sync
+     ============================================================ */
+  var FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyD6LaV3PC8SYFzc7vQuz89MsV3WGifdSb8',
+    authDomain: 'and-lab-2314f.firebaseapp.com',
+    projectId: 'and-lab-2314f',
+    storageBucket: 'and-lab-2314f.firebasestorage.app',
+    messagingSenderId: '370381970039',
+    appId: '1:370381970039:web:02ecaf196d924a15888472'
+  };
+  var FIREBASE_SDK_VERSION = '11.10.0';
+  var SYNC_META_KEY = 'andLabCloudMeta.v1';
+  var cloud = {
+    ready: false, failed: false, sdkPromise: null,
+    auth: null, db: null, user: null,
+    loading: false, pushing: false, dirty: false, pushTimer: null,
+    lastError: '', uiBusy: false
+  };
+  var authTabMode = 'signin';
+  var authLastFocused = null;
+
+  function readSyncMeta() {
+    try {
+      var raw = localStorage.getItem(SYNC_META_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return { updatedAt: parsed && typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0 };
+    } catch (e) { return { updatedAt: 0 }; }
+  }
+  function writeSyncMeta(meta) {
+    try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta)); } catch (e) {}
+  }
+  function noteLocalChange() {
+    writeSyncMeta({ updatedAt: Date.now() });
+    scheduleCloudPush();
+  }
+
+  /* ---------- account: UI helpers ---------- */
+  function friendlyAuthError(err) {
+    var code = (err && err.code) || '';
+    var map = {
+      'auth/invalid-email': '이메일 형식이 올바르지 않습니다.',
+      'auth/missing-email': '이메일을 입력해 주세요.',
+      'auth/missing-password': '비밀번호를 입력해 주세요.',
+      'auth/weak-password': '비밀번호는 6자 이상이어야 합니다.',
+      'auth/email-already-in-use': '이미 가입된 이메일입니다. 로그인 탭에서 진행해 주세요.',
+      'auth/invalid-credential': '이메일 또는 비밀번호가 일치하지 않습니다.',
+      'auth/wrong-password': '이메일 또는 비밀번호가 일치하지 않습니다.',
+      'auth/user-not-found': '가입된 계정을 찾을 수 없습니다.',
+      'auth/user-disabled': '사용 중지된 계정입니다.',
+      'auth/too-many-requests': '시도 횟수가 많습니다. 잠시 후 다시 시도해 주세요.',
+      'auth/popup-blocked': '팝업이 차단되었습니다. 리디렉션 방식으로 다시 시도합니다.',
+      'auth/popup-closed-by-user': '로그인 창이 닫혔습니다.',
+      'auth/cancelled-popup-request': '로그인이 취소되었습니다.',
+      'auth/unauthorized-domain': '이 도메인은 Firebase 로그인에 허용되어 있지 않습니다.',
+      'auth/network-request-failed': '네트워크 연결을 확인해 주세요.',
+      'auth/operation-not-allowed': 'Firebase 콘솔에서 이 로그인 방식이 활성화되어 있지 않습니다.',
+      'auth/configuration-not-found': 'Firebase Authentication 설정을 찾을 수 없습니다.',
+      'permission-denied': 'Firestore 접근 권한이 없습니다. 규칙을 확인해 주세요.'
+    };
+    return map[code] || ('처리 중 문제가 발생했습니다.' + (code ? ' (' + code + ')' : ''));
+  }
+
+  function showAuthError(msg) {
+    var el = $('#authError');
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg;
+    el.hidden = false;
+    var notice = $('#authNotice');
+    if (notice) notice.hidden = true;
+  }
+  function showAuthNotice(msg) {
+    var el = $('#authNotice');
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg;
+    el.hidden = false;
+    var err = $('#authError');
+    if (err) err.hidden = true;
+  }
+  function setAuthBusy(busy, label) {
+    cloud.uiBusy = !!busy;
+    var submit = $('#authSubmit');
+    var google = $('#authGoogleBtn');
+    if (submit) submit.disabled = !!busy;
+    if (google) google.disabled = !!busy;
+    var status = $('#authBusy');
+    if (status) {
+      status.hidden = !(busy && label);
+      status.textContent = (busy && label) ? label : '';
+    }
+    if (!busy) syncAuthTabUI();
+  }
+  function syncAuthTabUI() {
+    $$('#authModal .auth__tab').forEach(function (b) {
+      var on = b.getAttribute('data-authtab') === authTabMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var submit = $('#authSubmit');
+    if (submit && !cloud.uiBusy) submit.textContent = authTabMode === 'signup' ? '회원가입하고 시작하기' : '이메일로 로그인';
+    var pass = $('#authPassword');
+    if (pass) pass.setAttribute('autocomplete', authTabMode === 'signup' ? 'new-password' : 'current-password');
+    var forgot = $('#authForgotBtn');
+    if (forgot) forgot.hidden = authTabMode === 'signup';
+  }
+  function openAuthModal(tab) {
+    var modal = $('#authModal');
+    if (!modal) return;
+    authLastFocused = document.activeElement;
+    authTabMode = tab === 'signup' ? 'signup' : 'signin';
+    syncAuthTabUI();
+    showAuthError('');
+    showAuthNotice('');
+    setAuthBusy(false);
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    if (!cloud.ready) ensureFirebase();
+    setTimeout(function () { var el = $('#authEmail'); if (el) el.focus(); }, 40);
+  }
+  function closeAuthModal() {
+    var modal = $('#authModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    if ($('#addModal').hidden && $('#modal').hidden && $('#reader').hidden) document.body.classList.remove('is-locked');
+    if (authLastFocused && authLastFocused.focus) authLastFocused.focus();
+  }
+  function renderAuthUI() {
+    var loginBtn = $('#authLoginBtn');
+    var badge = $('#authBadge');
+    if (!loginBtn || !badge) return;
+    var user = cloud.user;
+    if (user) {
+      loginBtn.hidden = true;
+      badge.hidden = false;
+      var email = user.email || '';
+      var name = user.displayName || (email ? email.split('@')[0] : '회원');
+      var nameEl = $('#authName');
+      var mailEl = $('#authMail');
+      var avatar = $('#authAvatar');
+      if (nameEl) nameEl.textContent = name;
+      if (mailEl) mailEl.textContent = email;
+      if (avatar) {
+        avatar.innerHTML = '';
+        if (user.photoURL) {
+          var img = document.createElement('img');
+          img.src = user.photoURL; img.alt = ''; img.referrerPolicy = 'no-referrer';
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = String(name || 'A').trim().charAt(0).toUpperCase() || 'A';
+        }
+      }
+      badge.title = (email ? email + ' · ' : '') + (cloud.lastError ? '동기화 오류가 있었습니다' : '이 계정에 기록이 동기화됩니다');
+    } else {
+      loginBtn.hidden = false;
+      badge.hidden = true;
+    }
+  }
+  function setAuthStatus(state) {
+    var badge = $('#authBadge');
+    if (badge) badge.setAttribute('data-sync', state || 'idle');
+  }
+
+  /* ---------- account: Firebase SDK loading ---------- */
+  function loadSdkScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('script load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensureFirebase() {
+    if (cloud.ready) return Promise.resolve(true);
+    if (cloud.sdkPromise) return cloud.sdkPromise;
+    if (cloud.failed) return Promise.resolve(false);
+    var base = 'https://www.gstatic.com/firebasejs/' + FIREBASE_SDK_VERSION + '/';
+    cloud.sdkPromise = loadSdkScript(base + 'firebase-app-compat.js')
+      .then(function () { return loadSdkScript(base + 'firebase-auth-compat.js'); })
+      .then(function () { return loadSdkScript(base + 'firebase-firestore-compat.js'); })
+      .then(function () {
+        if (!window.firebase) throw new Error('firebase global missing');
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        cloud.auth = firebase.auth();
+        cloud.db = firebase.firestore();
+        if (cloud.auth.setPersistence && firebase.auth.Auth && firebase.auth.Auth.Persistence) {
+          cloud.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
+        }
+        cloud.ready = true;
+        cloud.failed = false;
+        cloud.auth.onAuthStateChanged(handleAuthState);
+        cloud.auth.getRedirectResult().catch(function (err) {
+          var code = (err && err.code) || '';
+          if (code && code !== 'auth/cancelled-popup-request' && code !== 'auth/popup-closed-by-user') showAuthError(friendlyAuthError(err));
+        });
+        renderAuthUI();
+        return true;
+      })
+      .catch(function () {
+        cloud.failed = true;
+        cloud.sdkPromise = null;
+        renderAuthUI();
+        return false;
+      });
+    return cloud.sdkPromise;
+  }
+
+  /* ---------- account: sign in / out ---------- */
+  function handleAuthState(user) {
+    cloud.user = user || null;
+    cloud.lastError = '';
+    renderAuthUI();
+    if (!user) {
+      setAuthStatus('idle');
+      return;
+    }
+    closeAuthModal();
+    setAuthStatus('loading');
+    loadCloudState(user);
+  }
+
+  function signInWithGoogle() {
+    if (cloud.uiBusy) return;
+    if (!cloud.ready) {
+      ensureFirebase().then(function (ok) {
+        if (ok) signInWithGoogle();
+        else showAuthError('Firebase SDK를 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.');
+      });
+      return;
+    }
+    var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    showAuthError('');
+    showAuthNotice('');
+    setAuthBusy(true, 'Google 로그인 창을 여는 중…');
+    cloud.auth.signInWithPopup(provider).then(function () {
+      setAuthBusy(false);
+    }).catch(function (err) {
+      var code = (err && err.code) || '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported') {
+        setAuthBusy(true, '리디렉션 방식으로 이동합니다…');
+        cloud.auth.signInWithRedirect(provider).catch(function (e2) {
+          setAuthBusy(false);
+          showAuthError(friendlyAuthError(e2));
+        });
+        return;
+      }
+      setAuthBusy(false);
+      if (code === 'auth/cancelled-popup-request') return;
+      showAuthError(friendlyAuthError(err));
+    });
+  }
+
+  function submitEmailAuth(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (cloud.uiBusy) return;
+    if (!cloud.ready) {
+      ensureFirebase().then(function (ok) {
+        if (ok) submitEmailAuth(null);
+        else showAuthError('Firebase SDK를 불러오지 못했습니다. 네트워크 연결을 확인해 주세요.');
+      });
+      return;
+    }
+    var email = ($('#authEmail').value || '').trim();
+    var pass = $('#authPassword').value || '';
+    if (!email) { showAuthError('이메일을 입력해 주세요.'); $('#authEmail').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAuthError('이메일 형식이 올바르지 않습니다.'); $('#authEmail').focus(); return; }
+    if (!pass) { showAuthError('비밀번호를 입력해 주세요.'); $('#authPassword').focus(); return; }
+    if (authTabMode === 'signup' && pass.length < 6) { showAuthError('비밀번호는 6자 이상이어야 합니다.'); $('#authPassword').focus(); return; }
+    showAuthError('');
+    showAuthNotice('');
+    setAuthBusy(true, authTabMode === 'signup' ? '가입하는 중…' : '로그인하는 중…');
+    var task;
+    if (authTabMode === 'signup') {
+      task = cloud.auth.createUserWithEmailAndPassword(email, pass).then(function (cred) {
+        var u = cred && cred.user;
+        if (u && !u.displayName) {
+          return u.updateProfile({ displayName: email.split('@')[0] }).catch(function () {});
+        }
+      });
+    } else {
+      task = cloud.auth.signInWithEmailAndPassword(email, pass);
+    }
+    task.then(function () {
+      setAuthBusy(false);
+      var pw = $('#authPassword');
+      if (pw) pw.value = '';
+    }).catch(function (err) {
+      setAuthBusy(false);
+      showAuthError(friendlyAuthError(err));
+    });
+  }
+
+  function sendPasswordReset() {
+    if (cloud.uiBusy) return;
+    if (!cloud.ready) { showAuthError('로그인 준비 중입니다. 잠시 후 다시 시도해 주세요.'); ensureFirebase(); return; }
+    var email = ($('#authEmail').value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAuthError('비밀번호를 재설정할 이메일을 먼저 입력해 주세요.');
+      $('#authEmail').focus();
+      return;
+    }
+    showAuthError('');
+    cloud.auth.sendPasswordResetEmail(email).then(function () {
+      showAuthNotice('비밀번호 재설정 메일을 ' + email + '로 보냈습니다. 받은편지함을 확인해 주세요.');
+    }).catch(function (err) {
+      showAuthError(friendlyAuthError(err));
+    });
+  }
+
+  function signOutNow() {
+    if (!cloud.ready || !cloud.auth) return;
+    if (cloud.pushTimer) { clearTimeout(cloud.pushTimer); cloud.pushTimer = null; }
+    var finish = function () {
+      showToast('로그아웃했습니다 · 기록은 이 브라우저에 그대로 남습니다');
+    };
+    var fail = function () { showToast('로그아웃하지 못했습니다'); };
+    var go = function () {
+      cloud.auth.signOut().then(finish).catch(fail);
+    };
+    if (cloud.user) {
+      pushCloudNow().then(go, go);
+    } else {
+      go();
+    }
+  }
+
+  /* ---------- account: Firestore sync ---------- */
+  function cloudDocRef() {
+    if (!cloud.db || !cloud.user) return null;
+    return cloud.db.collection('users').doc(cloud.user.uid).collection('data').doc('andlab');
+  }
+  function localSnapshot() {
+    return {
+      ads: {
+        version: 2,
+        items: state.items,
+        bookmarks: state.bookmarks,
+        memos: state.memos,
+        watched: state.watched,
+        dropped: state.dropped,
+        theme: state.theme,
+        fileNoticeDismissed: state.fileNoticeDismissed
+      },
+      books: {
+        version: 1,
+        books: bookState.books,
+        bookmarks: bookState.bookmarks,
+        notes: bookState.notes,
+        read: bookState.read,
+        dropped: bookState.dropped,
+        mode: bookState.mode
+      }
+    };
+  }
+  function buildCloudPayload(user) {
+    var local = localSnapshot();
+    return {
+      schema: 1,
+      updatedAtMs: Date.now(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      profile: {
+        uid: user.uid,
+        email: user.email || '',
+        displayName: user.displayName || '',
+        photoURL: user.photoURL || '',
+        provider: (user.providerData && user.providerData[0] && user.providerData[0].providerId) || ''
+      },
+      ads: local.ads,
+      books: local.books
+    };
+  }
+  function truthyMap(a, b) {
+    var out = {};
+    [a, b].forEach(function (o) {
+      if (!o || typeof o !== 'object') return;
+      Object.keys(o).forEach(function (k) { if (o[k]) out[k] = o[k]; });
+    });
+    return out;
+  }
+  function mergeValueMap(localMap, remoteMap, preferLocal) {
+    var out = {};
+    if (remoteMap && typeof remoteMap === 'object') {
+      Object.keys(remoteMap).forEach(function (k) { if (remoteMap[k]) out[k] = remoteMap[k]; });
+    }
+    if (localMap && typeof localMap === 'object') {
+      Object.keys(localMap).forEach(function (k) {
+        if (!localMap[k]) return;
+        if (preferLocal || !out[k]) out[k] = localMap[k];
+      });
+    }
+    return out;
+  }
+
+  /* 계정 문서와 이 브라우저 기록을 합친다. 같은 항목은 최근에 바뀐 쪽(updatedAtMs)을 우선한다. */
+  function mergeCloudRemote(remote) {
+    if (!remote || typeof remote !== 'object') return false;
+    var rAds = (remote.ads && typeof remote.ads === 'object') ? remote.ads : null;
+    var rBooks = (remote.books && typeof remote.books === 'object') ? remote.books : null;
+    if (!rAds && !rBooks) return false;
+    var localAt = readSyncMeta().updatedAt || 0;
+    var remoteAt = Number(remote.updatedAtMs) || 0;
+    var preferLocal = localAt >= remoteAt;
+    var changed = false;
+
+    if (rAds) {
+      var dropped = truthyMap(state.dropped, rAds.dropped);
+      var merged = [];
+      var seen = {};
+      var lists = preferLocal ? [state.items, rAds.items] : [rAds.items, state.items];
+      lists.forEach(function (list) {
+        if (!Array.isArray(list)) return;
+        list.forEach(function (raw) {
+          var it = cleanItem(raw, SEED_DATE);
+          if (!it || seen[it.id] || dropped[it.id]) return;
+          seen[it.id] = true;
+          merged.push(it);
+        });
+      });
+      if (merged.length) {
+        state.items = merged;
+        changed = true;
+      }
+      state.dropped = dropped;
+      state.bookmarks = truthyMap(state.bookmarks, rAds.bookmarks);
+      state.watched = truthyMap(state.watched, rAds.watched);
+      state.memos = mergeValueMap(state.memos, rAds.memos, preferLocal);
+      if (!preferLocal && (rAds.theme === 'dark' || rAds.theme === 'light')) state.theme = rAds.theme;
+      state.fileNoticeDismissed = !!(state.fileNoticeDismissed || rAds.fileNoticeDismissed);
+      syncSeed();
+    }
+
+    if (rBooks) {
+      var bdropped = truthyMap(bookState.dropped, rBooks.dropped);
+      var bmerged = [];
+      var bseen = {};
+      var blists = preferLocal ? [bookState.books, rBooks.books] : [rBooks.books, bookState.books];
+      blists.forEach(function (list) {
+        if (!Array.isArray(list)) return;
+        list.forEach(function (raw) {
+          var bk = cleanBook(raw, '2026-12-18');
+          if (!bk || bseen[bk.id] || bdropped[bk.id]) return;
+          bseen[bk.id] = true;
+          bmerged.push(bk);
+        });
+      });
+      if (bmerged.length) {
+        bookState.books = bmerged;
+        changed = true;
+      }
+      bookState.dropped = bdropped;
+      bookState.bookmarks = truthyMap(bookState.bookmarks, rBooks.bookmarks);
+      bookState.read = truthyMap(bookState.read, rBooks.read);
+      bookState.notes = mergeValueMap(bookState.notes, rBooks.notes, preferLocal);
+      if (!preferLocal && (rBooks.mode === 'books' || rBooks.mode === 'ads')) bookState.mode = rBooks.mode;
+      syncBookSeed();
+    }
+
+    return changed;
+  }
+
+  function refreshAfterCloudMerge() {
+    applyTheme(state.theme, false);
+    renderStats();
+    renderTabs();
+    renderSpotlight();
+    renderGrid();
+    renderBookStats();
+    setMode(bookState.mode, false);
+    if (current) { syncModalBookmark(); syncModalWatched(); }
+    if (bookCurrent) { syncReaderBookmark(); syncReaderRead(); }
+  }
+
+  function loadCloudState(user) {
+    var ref = cloud.db.collection('users').doc(user.uid).collection('data').doc('andlab');
+    cloud.loading = true;
+    setAuthStatus('loading');
+    ref.get().then(function (snap) {
+      var merged = false;
+      if (snap.exists) merged = mergeCloudRemote(snap.data());
+      if (merged) {
+        save();
+        saveBooks();
+        refreshAfterCloudMerge();
+        showToast('계정 기록을 불러와 이 브라우저 기록과 합쳤습니다');
+      } else {
+        showToast(snap.exists ? '로그인했습니다 · 계정 기록과 같습니다' : '로그인했습니다 · 이 브라우저 기록을 계정에 저장합니다');
+      }
+      cloud.loading = false;
+      return pushCloudNow();
+    }).catch(function (err) {
+      cloud.loading = false;
+      cloud.lastError = (err && err.code) || 'error';
+      setAuthStatus('error');
+      renderAuthUI();
+      showToast('계정 기록을 불러오지 못했습니다: ' + friendlyAuthError(err));
+    });
+  }
+
+  function scheduleCloudPush(delay) {
+    if (!cloud.ready || !cloud.user || cloud.loading) return;
+    clearTimeout(cloud.pushTimer);
+    setAuthStatus(cloud.pushing ? 'saving' : 'loading');
+    cloud.pushTimer = setTimeout(pushCloudNow, typeof delay === 'number' ? delay : 900);
+  }
+
+  function pushCloudNow() {
+    if (!cloud.ready || !cloud.user || cloud.loading) return Promise.resolve(false);
+    var ref = cloudDocRef();
+    if (!ref) return Promise.resolve(false);
+    if (cloud.pushing) { cloud.dirty = true; return Promise.resolve(false); }
+    cloud.pushing = true;
+    cloud.dirty = false;
+    setAuthStatus('saving');
+    var payload = buildCloudPayload(cloud.user);
+    return ref.set(payload, { merge: true }).then(function () {
+      cloud.pushing = false;
+      cloud.lastError = '';
+      setAuthStatus('synced');
+      renderAuthUI();
+      if (cloud.dirty) scheduleCloudPush(250);
+      return true;
+    }).catch(function (err) {
+      cloud.pushing = false;
+      cloud.lastError = (err && err.code) || 'error';
+      setAuthStatus('error');
+      renderAuthUI();
+      if (cloud.dirty) scheduleCloudPush(1500);
+      return false;
+    });
+  }
+
+  /* ---------- account: wiring ---------- */
+  function bindAuth() {
+    var loginBtn = $('#authLoginBtn');
+    if (loginBtn) loginBtn.addEventListener('click', function () { openAuthModal('signin'); });
+    var logoutBtn = $('#authLogoutBtn');
+    if (logoutBtn) logoutBtn.addEventListener('click', signOutNow);
+    var modal = $('#authModal');
+    if (modal) {
+      $$('[data-authclose]', modal).forEach(function (el) { el.addEventListener('click', closeAuthModal); });
+    }
+    var g = $('#authGoogleBtn');
+    if (g) g.addEventListener('click', signInWithGoogle);
+    var form = $('#authEmailForm');
+    if (form) form.addEventListener('submit', submitEmailAuth);
+    $$('#authModal .auth__tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        authTabMode = btn.getAttribute('data-authtab') === 'signup' ? 'signup' : 'signin';
+        showAuthError('');
+        showAuthNotice('');
+        syncAuthTabUI();
+      });
+    });
+    var forgot = $('#authForgotBtn');
+    if (forgot) forgot.addEventListener('click', sendPasswordReset);
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden' && cloud.user && cloud.pushTimer) {
+        clearTimeout(cloud.pushTimer);
+        cloud.pushTimer = null;
+        pushCloudNow();
+      }
+    });
+    window.addEventListener('pagehide', function () {
+      if (cloud.user && cloud.pushTimer) {
+        clearTimeout(cloud.pushTimer);
+        cloud.pushTimer = null;
+        pushCloudNow();
+      }
+    });
+  }
+
+  function initAuth() {
+    bindAuth();
+    syncAuthTabUI();
+    renderAuthUI();
+    ensureFirebase();
+  }
+
   /* ---------- init ---------- */
   function init() {
     load();
@@ -3700,6 +4397,7 @@
     bindBooks();
     renderAll();
     setMode(bookState.mode, false);
+    initAuth();
 
     if (location.hash.indexOf('#book=') === 0) {
       var bid = '';
